@@ -1,0 +1,217 @@
+name: lab5-rideshare
+
+x-env: &env
+  HOST: 0.0.0.0
+  REGISTRY_URL: http://registry:8500
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:-lab3-local-internal}
+  AUTH_SECRET: ${AUTH_SECRET:-lab3-demo-change-before-public-use}
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+
+x-service: &service
+  image: lab5-rideshare:local
+  build: .
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 10s
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 5s
+    timeout: 3s
+    retries: 12
+    start_period: 5s
+
+services:
+  registry:
+    <<: *service
+    command: ["node", "services/registry/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 8500
+      DB_PATH: ":memory:"
+      OTEL_SERVICE_NAME: registry
+    ports: ["127.0.0.1:${REGISTRY_PORT:-8500}:8500"]
+
+  order:
+    <<: *service
+    command: ["node", "services/order/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 3101
+      SERVICE_NAME: order
+      OTEL_SERVICE_NAME: order
+      DB_PATH: /data/order.sqlite
+    volumes: ["order-data:/data"]
+    depends_on:
+      registry: { condition: service_healthy }
+
+  order-query:
+    <<: *service
+    command: ["node", "services/query/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 3102
+      SERVICE_NAME: order-query
+      OTEL_SERVICE_NAME: order-query
+      DB_PATH: /data/query.sqlite
+      DRIVER_TIMEOUT_MS: ${DRIVER_TIMEOUT_MS:-600}
+      DRIVER_ATTEMPTS: ${DRIVER_ATTEMPTS:-2}
+      CIRCUIT_FAILURE_THRESHOLD: ${CIRCUIT_FAILURE_THRESHOLD:-5}
+      CIRCUIT_OPEN_MS: ${CIRCUIT_OPEN_MS:-8000}
+      QUERY_RATE_CAPACITY: ${QUERY_RATE_CAPACITY:-60}
+      QUERY_RATE_REFILL: ${QUERY_RATE_REFILL:-30}
+    # No shared volume: each read-model replica owns a private projection,
+    # seeded from Order's API at startup and kept current by event fan-out.
+    depends_on:
+      registry: { condition: service_healthy }
+      order: { condition: service_started }
+
+  driver:
+    <<: *service
+    command: ["node", "services/driver/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 3103
+      SERVICE_NAME: driver
+      OTEL_SERVICE_NAME: driver
+      DB_PATH: /data/driver.sqlite
+      FAULT_DELAY_MS: ${FAULT_DELAY_MS:-0}
+    volumes: ["driver-data:/data"]
+    depends_on:
+      registry: { condition: service_healthy }
+
+  dispatch:
+    <<: *service
+    command: ["node", "services/dispatch/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 3104
+      SERVICE_NAME: dispatch
+      OTEL_SERVICE_NAME: dispatch
+      DB_PATH: /data/dispatch.sqlite
+      OFFER_TTL_MS: ${OFFER_TTL_MS:-15000}
+      DISPATCH_WAIT_MS: ${DISPATCH_WAIT_MS:-45000}
+      DISPATCH_TICK_MS: ${DISPATCH_TICK_MS:-300}
+    volumes: ["dispatch-data:/data"]
+    depends_on:
+      registry: { condition: service_healthy }
+
+  pricing:
+    <<: *service
+    command: ["node", "services/pricing/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 3105
+      SERVICE_NAME: pricing
+      OTEL_SERVICE_NAME: pricing
+      DB_PATH: /data/pricing.sqlite
+    volumes: ["pricing-data:/data"]
+    depends_on:
+      registry: { condition: service_healthy }
+
+  gateway:
+    <<: *service
+    command: ["node", "services/gateway/main.mjs"]
+    environment:
+      <<: *env
+      PORT: 8083
+      SERVICE_NAME: gateway
+      OTEL_SERVICE_NAME: gateway
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8083}:8083"]
+    depends_on:
+      registry: { condition: service_healthy }
+      order: { condition: service_started }
+      order-query: { condition: service_started }
+      driver: { condition: service_started }
+      dispatch: { condition: service_started }
+      pricing: { condition: service_started }
+
+  # ---------------- observability stack ----------------
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.109.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes: ["./deploy/observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
+    depends_on: [tempo]
+    restart: unless-stopped
+
+  tempo:
+    image: grafana/tempo:2.6.0
+    command: ["-config.file=/etc/tempo/tempo.yaml"]
+    volumes:
+      - ./deploy/observability/tempo.yaml:/etc/tempo/tempo.yaml:ro
+      - tempo-data:/var/tempo
+    ports: ["127.0.0.1:${TEMPO_PORT:-3200}:3200"]
+    restart: unless-stopped
+
+  loki:
+    image: grafana/loki:3.1.1
+    command: ["-config.file=/etc/loki/loki.yaml"]
+    volumes:
+      - ./deploy/observability/loki.yaml:/etc/loki/loki.yaml:ro
+      - loki-data:/loki
+    ports: ["127.0.0.1:${LOKI_PORT:-3100}:3100"]
+    restart: unless-stopped
+
+  promtail:
+    image: grafana/promtail:3.1.1
+    command: ["-config.file=/etc/promtail/promtail.yaml"]
+    volumes:
+      - ./deploy/observability/promtail.yaml:/etc/promtail/promtail.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on: [loki]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    volumes:
+      - ./deploy/observability/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
+      - prometheus-data:/prometheus
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    depends_on:
+      - order
+      - order-query
+      - driver
+      - dispatch
+      - pricing
+      - gateway
+    restart: unless-stopped
+
+  grafana:
+    image: lab5-grafana:11.2.0
+    build:
+      context: ./deploy/grafana
+    # The upstream image's /run.sh relies on busybox; run the verified amd64
+    # Grafana binary directly so the container is independent of that shell.
+    entrypoint: ["/usr/share/grafana/bin/grafana"]
+    command: ["server", "--homepath=/usr/share/grafana", "--config=/etc/grafana/grafana.ini"]
+    user: "0"
+    environment:
+      GF_PATHS_PROVISIONING: /etc/grafana/provisioning
+      GF_PATHS_DATA: /var/lib/grafana
+      GF_PATHS_LOGS: /var/log/grafana
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_USERS_DEFAULT_THEME: light
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/lab5-observability.json
+    volumes:
+      - ./deploy/observability/grafana/grafana.ini:/etc/grafana/grafana.ini:ro
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    depends_on: [prometheus, loki, tempo]
+    restart: unless-stopped
+
+volumes:
+  order-data:
+  driver-data:
+  dispatch-data:
+  pricing-data:
+  prometheus-data:
+  loki-data:
+  tempo-data:
+  grafana-data:

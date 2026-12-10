@@ -1,0 +1,199 @@
+{
+  "started_at": "2026-12-10T11:39:27.443Z",
+  "order_id": "ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
+  "fault": "driver profile delay 2000ms",
+  "phases": {
+    "baseline": {
+      "load": {
+        "requests": 234,
+        "ok": 234,
+        "partial": 0,
+        "failed": 0,
+        "partial_ratio": 0,
+        "client_p50_ms": 16,
+        "client_p95_ms": 35,
+        "client_max_ms": 51,
+        "sample_trace_id": "7d74c768a5047f3c95505f854b2b5463",
+        "slowest_trace_id": "aa7f78053eec9544fa17462ee18943e3",
+        "slowest_elapsed_ms": 51
+      },
+      "snapshot": {
+        "label": "baseline",
+        "captured_at": "2026-12-10T11:39:45.014Z",
+        "slo_full_ratio_1m": 1,
+        "request_rate_1m": 4.103067230492299,
+        "p95_latency_seconds": 0.01973269637079035,
+        "full_ratio_5m": 1,
+        "partial_rate_1m": null,
+        "circuit_open_rate_1m": null,
+        "driver_failure_rate_1m": null,
+        "driver_timeout_rate_1m": null,
+        "rss_bytes": null,
+        "alerts": []
+      }
+    },
+    "fault": {
+      "load": {
+        "requests": 1145,
+        "ok": 1145,
+        "partial": 1145,
+        "failed": 0,
+        "partial_ratio": 1,
+        "client_p50_ms": 7,
+        "client_p95_ms": 42,
+        "client_max_ms": 1362,
+        "sample_trace_id": "fc7d95e5e6b962eaad16347e394bfe26",
+        "slowest_trace_id": "d294c714b97901217432470f294c0d45",
+        "slowest_elapsed_ms": 1362
+      },
+      "snapshot": {
+        "label": "fault",
+        "captured_at": "2026-12-10T11:41:03.548Z",
+        "slo_full_ratio_1m": 0,
+        "request_rate_1m": 15.746313435278289,
+        "p95_latency_seconds": 0.009636876114568519,
+        "full_ratio_5m": 0.17276162180358204,
+        "partial_rate_1m": 0,
+        "circuit_open_rate_1m": 15.746313435278289,
+        "driver_failure_rate_1m": 0.21819371965743586,
+        "driver_timeout_rate_1m": 0.43638743931487173,
+        "rss_bytes": null,
+        "alerts": [
+          {
+            "name": "OrderQuerySLOBreach",
+            "state": "active",
+            "service": "order-query",
+            "summary": "订单详情完整查询占比低于 SLO 99%"
+          }
+        ]
+      },
+      "fault_response": "{\"fault\":{\"delay_ms\":2000,\"fail\":false}}",
+      "alert_fired": [
+        {
+          "name": "OrderQuerySLOBreach",
+          "state": "active",
+          "service": "order-query",
+          "summary": "订单详情完整查询占比低于 SLO 99%"
+        }
+      ],
+      "trace": {
+        "trace_id": "d294c714b97901217432470f294c0d45",
+        "client_elapsed_ms": 1362,
+        "spans": [
+          {
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "span_id": "KqUtvD5e1a8=",
+            "parent": "dgLiHJn1V6c=",
+            "duration_ms": 2007,
+            "status": "STATUS_CODE_OK",
+            "http_status": "200"
+          },
+          {
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "span_id": "TM4HCarxJAo=",
+            "parent": "gaM0Ps7WLFc=",
+            "duration_ms": 2002,
+            "status": "STATUS_CODE_OK",
+            "http_status": "200"
+          },
+          {
+            "service": "gateway",
+            "name": "GET order-query:orders",
+            "span_id": "rO+r1/Z3M00=",
+            "parent": null,
+            "duration_ms": 1332,
+            "status": "STATUS_CODE_OK",
+            "http_status": "200"
+          },
+          {
+            "service": "gateway",
+            "name": "GET order-query/orders/ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
+            "span_id": "G1A7tUsgVg0=",
+            "parent": "rO+r1/Z3M00=",
+            "duration_ms": 1330,
+            "status": "STATUS_CODE_OK",
+            "http_status": "200"
+          },
+          {
+            "service": "order-query",
+            "name": "GET /orders/:id",
+            "span_id": "y4Kx9GhPmUc=",
+            "parent": "rO+r1/Z3M00=",
+            "duration_ms": 1312,
+            "status": "STATUS_CODE_OK",
+            "order_id": "ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
+            "result": "circuit_open",
+            "http_status": "200"
+          },
+          {
+            "service": "order-query",
+            "name": "GET driver/internal/drivers/driver-1",
+            "span_id": "gaM0Ps7WLFc=",
+            "parent": "y4Kx9GhPmUc=",
+            "duration_ms": 602,
+            "status": "STATUS_CODE_ERROR",
+            "http_status": "0",
+            "error": "TimeoutError"
+          },
+          {
+            "service": "order-query",
+            "name": "GET driver/internal/drivers/driver-1",
+            "span_id": "dgLiHJn1V6c=",
+            "parent": "y4Kx9GhPmUc=",
+            "duration_ms": 601,
+            "status": "STATUS_CODE_ERROR",
+            "http_status": "0",
+            "error": "TimeoutError"
+          }
+        ]
+      },
+      "logs": [
+        {
+          "ts": "1796902844759000000",
+          "line": "{\"time\":\"2026-12-10T11:40:44.759Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"driver_fallback\",\"message\":\"driver_fallback\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"driver_id\":\"driver-1\",\"code\":\"DEPENDENCY_UNAVAILABLE\",\"attempts\":2,\"elapsed_ms\":1304,\"circuit\":\"OPEN\"}"
+        },
+        {
+          "ts": "1796902844057000000",
+          "line": "{\"time\":\"2026-12-10T11:40:44.057Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"driver_retry\",\"message\":\"服务 driver 暂时不可用，请稍后重试\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"driver_id\":\"driver-1\",\"attempt\":1,\"code\":\"DEPENDENCY_UNAVAILABLE\"}"
+        },
+        {
+          "ts": "1796902844759000000",
+          "line": "{\"time\":\"2026-12-10T11:40:44.759Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"query_result\",\"message\":\"query_result\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"order_id\":\"ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4\",\"result\":\"circuit_open\",\"partial\":true,\"driver_id\":\"driver-1\",\"duration_ms\":1305,\"attempts\":2,\"circuit\":\"OPEN\",\"warning\":\"CIRCUIT_OPEN\"}"
+        }
+      ]
+    },
+    "recovery": {
+      "load": {
+        "requests": 961,
+        "ok": 961,
+        "partial": 0,
+        "failed": 0,
+        "partial_ratio": 0,
+        "client_p50_ms": 8,
+        "client_p95_ms": 14,
+        "client_max_ms": 40,
+        "sample_trace_id": "727edbadbd729e0d79744b0d18555d8c",
+        "slowest_trace_id": "7bb4157c94a574360305ea5da4a660c4",
+        "slowest_elapsed_ms": 40
+      },
+      "snapshot": {
+        "label": "recovery-final",
+        "captured_at": "2026-12-10T11:42:35.313Z",
+        "slo_full_ratio_1m": 1,
+        "request_rate_1m": 8.309846349668152,
+        "p95_latency_seconds": 0.00902267961077341,
+        "full_ratio_5m": 0.5108340347396542,
+        "partial_rate_1m": 0,
+        "circuit_open_rate_1m": 0,
+        "driver_failure_rate_1m": 0,
+        "driver_timeout_rate_1m": 0,
+        "rss_bytes": null,
+        "alerts": []
+      },
+      "alert_resolved": true
+    }
+  },
+  "finished_at": "2026-12-10T11:42:36.372Z"
+}

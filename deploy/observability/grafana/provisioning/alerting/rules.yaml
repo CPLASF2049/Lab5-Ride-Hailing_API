@@ -1,0 +1,103 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: lab5-order-query
+    folder: Lab5
+    interval: 30s
+    rules:
+      - uid: lab5-order-query-slo
+        title: OrderQuerySLOBreach
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: sum(rate(order_query_slo_total{outcome="good"}[1m])) / clamp_min(sum(rate(order_query_slo_total[1m])), 0.001)
+              instant: true
+              intervalMs: 1000
+              legendFormat: __auto
+              refId: A
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 0.99
+                    type: lt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              expression: A
+              refId: C
+              type: threshold
+        for: 30s
+        labels:
+          severity: warning
+          service: order-query
+          slo: full_query_ratio
+        annotations:
+          summary: 订单详情完整查询占比低于 SLO 99%
+          description: 最近 1 分钟完整查询占比为 {{ $values.A }}，低于目标 0.99；请检查 order-query 对 driver-service 的依赖。
+        noDataState: NoData
+        execErrState: Error
+        isPaused: false
+
+      - uid: lab5-order-query-latency
+        title: OrderQueryP95LatencyHigh
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{service="order-query",route="/orders/:id"}[5m])))
+              instant: true
+              intervalMs: 1000
+              legendFormat: __auto
+              refId: A
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 1.5
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              expression: A
+              refId: C
+              type: threshold
+        for: 2m
+        labels:
+          severity: warning
+          service: order-query
+          slo: latency
+        annotations:
+          summary: 订单详情 P95 延迟超过 1.5 秒
+          description: 最近 5 分钟 P95 延迟为 {{ $values.A }} 秒，目标为 1.5 秒以内。
+        noDataState: NoData
+        execErrState: Error
+        isPaused: false

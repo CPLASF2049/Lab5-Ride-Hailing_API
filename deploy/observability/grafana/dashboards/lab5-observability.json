@@ -1,0 +1,142 @@
+{
+  "uid": "lab5-observability",
+  "title": "Lab5 · 网约车订单查询可观测性",
+  "tags": ["lab5", "order-query"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-15m", "to": "now" },
+  "editable": true,
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "SLO：完整查询占比（1 分钟，目标 99%）",
+      "gridPos": { "h": 5, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(order_query_slo_total{outcome=\"good\"}[1m])) / clamp_min(sum(rate(order_query_slo_total[1m])), 0.001)",
+          "instant": true,
+          "legendFormat": "SLI"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 0.99 } ] },
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area", "textMode": "value_and_name" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "订单详情请求速率（/orders/:id，1 分钟）",
+      "gridPos": { "h": 5, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum(rate(http_requests_total{service=\"order-query\",route=\"/orders/:id\"}[1m]))", "instant": true, "legendFormat": "req/s" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "decimals": 2, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } }, "overrides": [] },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "延迟：P95 与平均值（/orders/:id）",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{service=\"order-query\",route=\"/orders/:id\"}[5m])))", "legendFormat": "p95" },
+        { "refId": "B", "expr": "sum(rate(http_request_duration_seconds_sum{service=\"order-query\",route=\"/orders/:id\"}[5m])) / clamp_min(sum(rate(http_request_duration_seconds_count{service=\"order-query\",route=\"/orders/:id\"}[5m])), 0.001)", "legendFormat": "平均" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s", "decimals": 2 }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "流量与错误：请求速率、5xx 比例",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum(rate(http_requests_total{service=\"order-query\"}[1m]))", "legendFormat": "全部请求" },
+        { "refId": "B", "expr": "sum(rate(http_requests_total{service=\"order-query\",status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total{service=\"order-query\"}[5m])), 0.001)", "legendFormat": "5xx 比例" }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 8 }, "unit": "short" },
+        "overrides": [ { "matcher": { "id": "byName", "options": "5xx 比例" }, "properties": [ { "id": "unit", "value": "percentunit" }, { "id": "custom.axisPlacement", "value": "right" } ] } ]
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "业务结果：完整 / 部分 / 熔断（/orders/:id）",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (result) (rate(order_query_requests_total{route=\"/orders/:id\"}[1m]))", "legendFormat": "{{result}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps", "decimals": 2, "custom": { "lineWidth": 2, "fillOpacity": 12 } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "饱和度：order-query 常驻内存与 CPU",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 13 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "process_resident_memory_bytes{service=\"order-query\"}", "legendFormat": "RSS {{instance}}" },
+        { "refId": "B", "expr": "rate(process_cpu_seconds_total{service=\"order-query\"}[1m])", "legendFormat": "CPU {{instance}}" }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 8 } },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "/RSS.*/" }, "properties": [ { "id": "unit", "value": "bytes" } ] },
+          { "matcher": { "id": "byName", "options": "/CPU.*/" }, "properties": [ { "id": "unit", "value": "percentunit" }, { "id": "custom.axisPlacement", "value": "right" } ] }
+        ]
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "依赖：driver 调用结果与耗时",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 21 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "refId": "A", "expr": "sum by (outcome) (rate(order_query_driver_calls_total[1m]))", "legendFormat": "{{outcome}}" },
+        { "refId": "B", "expr": "sum(rate(order_query_driver_duration_seconds_sum[5m])) / clamp_min(sum(rate(order_query_driver_duration_seconds_count[5m])), 0.001)", "legendFormat": "平均耗时" }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 2, "fillOpacity": 8 } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "平均耗时" }, "properties": [ { "id": "unit", "value": "s" }, { "id": "custom.axisPlacement", "value": "right" } ] } ]
+      },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi" } }
+    },
+    {
+      "id": 8,
+      "type": "logs",
+      "title": "订单查询日志（含 trace_id，可按 Trace ID 过滤）",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 21 },
+      "datasource": { "type": "loki", "uid": "loki" },
+      "targets": [
+        { "refId": "A", "expr": "{service=\"order-query\"} | json | action=`query_result`", "legendFormat": "" }
+      ],
+      "options": { "showTime": true, "showLabels": false, "wrapLogMessage": true, "sortOrder": "Descending", "enableLogDetails": true, "dedupStrategy": "none" }
+    }
+  ],
+  "links": [
+    { "title": "Tempo 调用链检索", "url": "/explore?left=%7B%22datasource%22%3A%22tempo%22%2C%22queries%22%3A%5B%7B%22query%22%3A%22%7B%20service.name%20%3D%20%5C%22order-query%5C%22%20%7D%22%7D%5D%7D", "type": "link", "icon": "external link", "targetBlank": false },
+    { "title": "Loki 日志检索", "url": "/explore?left=%7B%22datasource%22%3A%22loki%22%2C%22queries%22%3A%5B%7B%22expr%22%3A%22%7Bservice%3D%5C%22order-query%5C%22%7D%20%7C%20json%22%7D%5D%7D", "type": "link", "icon": "external link", "targetBlank": false }
+  ]
+}

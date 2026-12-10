@@ -5,7 +5,7 @@
 - 业务入口：**http://localhost:8083**
 - Grafana：**http://localhost:3000**（匿名只读/管理，见下文）
 - Prometheus：**http://localhost:9090**　Loki：**http://localhost:3100**　Tempo：**http://localhost:3200**
-- 仓库：**https://github.com/CPLASF2049/Lab5-Ride-Hailing_API**（初始提交 ,c2c8d\）
+- 仓库：**https://github.com/CPLASF2049/Lab5-Ride-Hailing_API**（初始提交 `54c2c8d`）
 
 ![Lab5 可观测性架构](docs/architecture.png)
 

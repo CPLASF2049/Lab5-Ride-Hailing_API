@@ -336,7 +336,7 @@ Lab4 的 DDD、CQRS、Saga、容错、契约测试全部保留并通过。
 - 观测配置：Prometheus 抓取、Loki/Promtail、Tempo、Collector、Grafana 数据源/仪表盘/告警；
 - 测试：`tests/`、`contracts/`；
 - 证据：`docs/evidence/`、`docs/images/`；
-- 仓库：`https://github.com/CPLASF2049/Lab5-Ride-Hailing_API`。
+- 仓库：`https://github.com/CPLASF2049/Lab5-Ride-Hailing_API`，初始提交 `54c2c8d`。
 
 ### 6.4 局限
 

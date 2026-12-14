@@ -1,1064 +1,617 @@
-﻿TAP version 13
-{"time":"2026-12-10T11:52:38.345Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"506c730361883edb14c10c2b3eb1fd94","span_id":"e1bec8eca338c7ea","request_id":"8707ee93-f8b6-4a93-9a6c-035c70de3728","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":11}
-{"time":"2026-12-10T11:52:38.366Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"94cf61b573939dcc257e87c1294f257e","span_id":"0789a599ea246b71","request_id":"4c6e0e31-e3db-49c7-ad62-29b7721fb20b","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":4}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_5cec97ef-4b0b-499e-9e63-e13b459f7ac9"}
-{"time":"2026-12-10T11:52:38.378Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"4f96643fd5227108c26dce6299c449eb","span_id":"305f14d01f6dad97","request_id":"bf399858-3da6-412a-84f9-3923caa66d97","method":"POST","path":"/orders/estimate","status":200,"duration_ms":6}
-{"time":"2026-12-10T11:52:38.405Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"78d71ecd7bc5903926498759a31b7420","span_id":"3b2bce5fdfc8e6a1","request_id":"249812b8-091a-4feb-96e4-ef7743cec45b","method":"POST","path":"/orders","status":201,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":16}
-{"service":"dispatch","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:38.424Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"a2783370fda34cd17f32679378af2268","span_id":"90c9cc8900588a17","request_id":"85b220c7-b1dc-4851-a1f3-a02e26964257","method":"POST","path":"/internal/events","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":5}
-{"service":"dispatch","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","action":"offer_created","offer_id":"offer_6edc46fb-95fa-4ab4-b577-70dd2f45e9bb","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","action":"event_applied","version":2,"status":"ASSIGNING"}
-{"time":"2026-12-10T11:52:38.472Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"dc09a3a3bad3a24d3c74b6475ccac3e4","span_id":"401acb86cbcb12cc","request_id":"f5b723ad-11ca-41b5-9f29-587f030becbb","method":"POST","path":"/internal/events","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":6}
-node.exe : {"time":"2026-12-10T11:52:38.484Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":
-"request_error","message":"派单已过期，请刷新列表","trace_id":"b5f5f09d0d9e2d5c1dbaa2fc0173b067","span_id":"b7bf9f19a4d058d8","req
-uest_id":"3cf56b6e-fc27-43e8-820e-c3b4e10dc4b1","method":"POST","path":"/internal/offers/offer_6edc46fb-95fa-4ab4-b577-
-70dd2f45e9bb/claim","status":409,"code":"OFFER_EXPIRED","duration_ms":5}
-所在位置 行:1 字符: 129
-+ ... ew($false); & 'C:\Users\31826\.dsh\dsh-runtimes\dsh-primary-runtime\d ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ({"time":"2026-1...duration_ms":5}:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-{"time":"2026-12-10T11:52:38.489Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","trace_id":"e18e678932f8af7961fd5b58b0e9e0d2","span_id":"c53629f1f78a0d70","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","job_id":"reserve:asg_2ca7414a-12fb-4f4b-bf5e-780a2a5a2e72","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:38.489Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"e18e678932f8af7961fd5b58b0e9e0d2","span_id":"c53629f1f78a0d70","request_id":"3538359b-e4fa-430f-a344-e00c1621c875","method":"POST","path":"/internal/orders/ord_29f1f279-969e-4400-9942-f8de2c92ae88/accept","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":43}
-{"time":"2026-12-10T11:52:38.492Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e18e678932f8af7961fd5b58b0e9e0d2","span_id":"f85c7942e7c776cd","request_id":"3538359b-e4fa-430f-a344-e00c1621c875","method":"POST","path":"/offers/offer_6edc46fb-95fa-4ab4-b577-70dd2f45e9bb/accept","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":51}
-{"time":"2026-12-10T11:52:38.503Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"abff304c7fcc5c2085929da85711a544","span_id":"51c182b4d19b7b36","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88"}
-{"time":"2026-12-10T11:52:38.504Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"abff304c7fcc5c2085929da85711a544","span_id":"51c182b4d19b7b36","request_id":"864d0e32-9f33-4835-a151-d1a391e02125","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":4}
-{"time":"2026-12-10T11:52:38.505Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"该司机分配标识不属于当前派单","trace_id":"577605dd438715906ed2c142b8995d6e","span_id":"e1a2960849225957","request_id"
-:"cc0f505e-ac1d-47fa-ab69-d8a8779f09f7","method":"POST","path":"/internal/offers/offer_6edc46fb-95fa-4ab4-b577-70dd2f45
-e9bb/resolve","status":409,"code":"OFFER_UNAVAILABLE","duration_ms":2}
-{"time":"2026-12-10T11:52:38.508Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","job_id":"release:asg_2ca7414a-12fb-4f4b-bf5e-780a2a5a2e72","type":"RELEASE_DRIVER"}
-{"time":"2026-12-10T11:52:38.512Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","job_id":"resolve:asg_2ca7414a-12fb-4f4b-bf5e-780a2a5a2e72:FAILED","type":"RESOLVE_OFFER"}
-{"time":"2026-12-10T11:52:38.518Z","level":"info","service":"order","instance":"order-22092","action":"outbox_retry","message":"outbox_retry","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","event_id":"evt_7eebc4b7-185a-4c1c-a61e-aad3f7ee7832","destination":"dispatch","attempt":1,"code":"INJECTED_EVENT_DELAY"}
-{"time":"2026-12-10T11:52:38.520Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"4a92d2f408731c50d322c8d3936ba03f","span_id":"ab42785d00d2391b","request_id":"3aab0e8f-c30e-4240-a20e-e5ac9e304348","method":"POST","path":"/internal/events","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":1}
-{"service":"dispatch","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","action":"event_applied","version":3,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:38.536Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"16abe7280552b0f14172cef33c0336f5","span_id":"37903b0250bb78fa","request_id":"36f0f16f-2a70-4f45-bbeb-813fd17a6c67","method":"POST","path":"/internal/events","status":200,"order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","duration_ms":3}
-{"service":"dispatch","order_id":"ord_29f1f279-969e-4400-9942-f8de2c92ae88","action":"offer_created","offer_id":"offer_f19cef67-de0c-4308-abeb-0c039c4080da","driver_id":"driver-2"}
+TAP version 13
 # Subtest: cross-service: ASSIGNING projected before an expired claim recovers when durable MATCHING event retries
 ok 1 - cross-service: ASSIGNING projected before an expired claim recovers when durable MATCHING event retries
   ---
-  duration_ms: 411.4638
+  duration_ms: 45.94375
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:38.708Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"44fc2bb8284d00bc655df122fabe9cfc","span_id":"0b516c3841b21a99","request_id":"27f9518f-c65f-4566-88ad-07df270b1544","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:38.716Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"321156e6c97a18e7dcab8e82a6af1209","span_id":"1d54b0959a2b0efa","request_id":"bb8dccef-b208-41a3-afdb-328b42032b3d","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":3}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_492ff08d-c2e0-4ea8-9457-1c76af856988"}
-{"time":"2026-12-10T11:52:38.723Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"c982ba07a66c93569471cc457ccf91da","span_id":"ab0084e0eb510e86","request_id":"d6e5a2be-260b-496a-8607-d9664068ed03","method":"POST","path":"/orders/estimate","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:38.734Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"0f80b3de9b566205e40936518bb3eb54","span_id":"de4fc4cd91c6b9c5","request_id":"2c600dcc-cbd0-4fc5-a948-341b36598ebe","method":"POST","path":"/orders","status":201,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":7}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:38.742Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"ff536c625500b2dc59171547bc924128","span_id":"f2fb93591e5529c8","request_id":"e21aec1c-c6ea-492e-bb74-7635197e02d5","method":"POST","path":"/internal/events","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":3}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"offer_created","offer_id":"offer_863441da-7df9-4655-8bbc-b9bf848465b6","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"offer_claimed","offer_id":"offer_863441da-7df9-4655-8bbc-b9bf848465b6","assignment_id":"asg_c73252c1-e21a-48bb-bb9a-9ad1c40bfa75"}
-{"time":"2026-12-10T11:52:38.772Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"63753acfcac1e80d1f0694f1a20484e9","span_id":"e2aeab2f74a6eecd","request_id":"a2ae9f91-2e22-4b30-9464-700ee8f3198b","method":"POST","path":"/internal/offers/offer_863441da-7df9-4655-8bbc-b9bf848465b6/claim","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":4}
-{"time":"2026-12-10T11:52:38.781Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"5f1bb15dac09a3af3a8125d31809bd23","span_id":"2ff32e825fdfb009","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b"}
-{"time":"2026-12-10T11:52:38.782Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"5f1bb15dac09a3af3a8125d31809bd23","span_id":"2ff32e825fdfb009","request_id":"8a1e12bc-e861-4b92-b59f-d895439257d6","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":5}
-{"time":"2026-12-10T11:52:38.786Z","level":"info","service":"order","instance":"order-22092","action":"job_retry","message":"job_retry","trace_id":"e916960483e9486eb0481bd26725f471","span_id":"957870acaf129419","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","job_id":"reserve:asg_c73252c1-e21a-48bb-bb9a-9ad1c40bfa75","code":"INJECTED_RESPONSE_LOST","attempt":1}
-{"time":"2026-12-10T11:52:38.787Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"e916960483e9486eb0481bd26725f471","span_id":"957870acaf129419","request_id":"45531a52-e020-4a76-beeb-ea3f21c4c3ef","method":"POST","path":"/internal/orders/ord_463f6663-24a8-4048-a447-521650f02d3b/accept","status":202,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":33}
-{"time":"2026-12-10T11:52:38.789Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e916960483e9486eb0481bd26725f471","span_id":"b8b123b8f2b7de71","request_id":"45531a52-e020-4a76-beeb-ea3f21c4c3ef","method":"POST","path":"/offers/offer_863441da-7df9-4655-8bbc-b9bf848465b6/accept","status":202,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":37}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"event_applied","version":2,"status":"ASSIGNING"}
-{"time":"2026-12-10T11:52:38.801Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"1746f9ff7ed14ca22255e745cb9e5b1d","span_id":"da85b9a89ac28a1f","request_id":"ea798314-237d-473a-9e36-4aa8ad8aa74c","method":"POST","path":"/internal/events","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":5}
-{"time":"2026-12-10T11:52:38.809Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"468d663a00bf477c611b1cb0e905c6aa","span_id":"c9692e92d4726d8f","request_id":"68ca19df-57f6-4eb3-9845-c85ecba4934c","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":4}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"offer_claimed","offer_id":"offer_863441da-7df9-4655-8bbc-b9bf848465b6","assignment_id":"asg_c73252c1-e21a-48bb-bb9a-9ad1c40bfa75"}
-{"time":"2026-12-10T11:52:38.866Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"58899b8cdc1f2b0758b00b145d944021","span_id":"37b1c91e666c9d21","request_id":"d23b788f-d584-46fa-adff-4f2e8f43b5c6","method":"POST","path":"/internal/offers/offer_863441da-7df9-4655-8bbc-b9bf848465b6/claim","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":2}
-{"time":"2026-12-10T11:52:38.874Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"c77ec48b382146dfc3a8409a021db43b","span_id":"0e0c753164cd7d58","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b"}
-{"time":"2026-12-10T11:52:38.875Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"c77ec48b382146dfc3a8409a021db43b","span_id":"0e0c753164cd7d58","request_id":"8b3ab804-8a6d-422c-a7cc-7929513edb4f","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":2}
-{"time":"2026-12-10T11:52:38.881Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","job_id":"reserve:asg_c73252c1-e21a-48bb-bb9a-9ad1c40bfa75","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:38.898Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"8f5a6c1a737ccf483bbfdec27074088b","span_id":"940b284e7438a577","request_id":"1a089414-ba88-4e8f-a20c-5b72b48a6070","method":"POST","path":"/internal/events","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":1}
-{"service":"dispatch","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","action":"event_applied","version":3,"status":"ACCEPTED"}
-{"time":"2026-12-10T11:52:38.909Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"793fe55bb49d6161e2b566124dd6fd0e","span_id":"a60e9fa16dc1b970","request_id":"d78882ca-e463-45be-9238-9b9d59ca29e0","method":"POST","path":"/internal/events","status":200,"order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","duration_ms":11}
-{"time":"2026-12-10T11:52:38.920Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"d1b182a38b9d36e6307a10f5ed67ec0a","span_id":"0da5194a0ae93e8b","request_id":"7538f516-5ee2-4af1-b037-c4ba93c4fe5e","method":"POST","path":"/internal/offers/offer_863441da-7df9-4655-8bbc-b9bf848465b6/resolve","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:38.923Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_463f6663-24a8-4048-a447-521650f02d3b","job_id":"resolve:asg_c73252c1-e21a-48bb-bb9a-9ad1c40bfa75:ACCEPTED","type":"RESOLVE_OFFER"}
 # Subtest: cross-service: reserve committed but response lost recovers after restart, offline and both deadlines
 ok 2 - cross-service: reserve committed but response lost recovers after restart, offline and both deadlines
   ---
-  duration_ms: 369.9475
+  duration_ms: 22.360583
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:39.061Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"6a51843d20a711387fcf27e8bf9a418d","span_id":"c5691ad181c10dbd","request_id":"82c00337-2d4c-4111-b399-bc0fddf6b274","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:39.068Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"90ef41714d5f3f3d71daba769404fb8b","span_id":"f15acecbc49d1a7b","request_id":"64dccb64-2122-4743-b3ca-88f318c372f6","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":2}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_f743c79e-cc10-4af6-90e4-831108c3bc99"}
-{"time":"2026-12-10T11:52:39.074Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"76560c73d23630c36c728471a8c5dbc4","span_id":"20ff73bd51562611","request_id":"dc131aed-9635-4617-835c-f943db97b97c","method":"POST","path":"/orders/estimate","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:39.084Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"d090f75a017dc1f198677519a9186da5","span_id":"a96c55ae304e0844","request_id":"efa3120c-27a9-481a-9270-fdc018d54ad0","method":"POST","path":"/orders","status":201,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":7}
-{"service":"dispatch","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.091Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"84a15cc6e605a82a2bcfdd03bc644bd3","span_id":"05f0291f675e9782","request_id":"7ff5f506-ead0-44c2-a768-eec3d503f4a7","method":"POST","path":"/internal/events","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"service":"dispatch","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","action":"offer_created","offer_id":"offer_2de055d0-fc55-4b70-9958-afdb3cc769da","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","action":"offer_claimed","offer_id":"offer_2de055d0-fc55-4b70-9958-afdb3cc769da","assignment_id":"asg_6ca71146-10f4-4992-9a2d-82c6d5580e3f"}
-{"time":"2026-12-10T11:52:39.116Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"f4fc3c7021f62475c892b2fab6786e54","span_id":"a2d95ee4422d295c","request_id":"6b9a911d-21ef-43ce-8b71-6c90bb83c9d6","method":"POST","path":"/internal/offers/offer_2de055d0-fc55-4b70-9958-afdb3cc769da/claim","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"time":"2026-12-10T11:52:39.123Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"62950933aabd12dd32d3ee691c45aeba","span_id":"d695f3b5eda5c0b7","request_id":"81880cf1-fb3b-4c52-a2eb-05b073532a55","method":"POST","path":"/orders/ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677/cancel","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"time":"2026-12-10T11:52:39.130Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"a17781df12162242f94840d0ef0de61b","span_id":"80b675d3bd406714","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677"}
-{"time":"2026-12-10T11:52:39.130Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"a17781df12162242f94840d0ef0de61b","span_id":"80b675d3bd406714","request_id":"9ff2951e-3804-4e8e-afd3-149adb68ece6","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"time":"2026-12-10T11:52:39.133Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","job_id":"release:asg_6ca71146-10f4-4992-9a2d-82c6d5580e3f","type":"RELEASE_DRIVER"}
-{"service":"dispatch","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","action":"event_applied","version":2,"status":"ASSIGNING"}
-{"time":"2026-12-10T11:52:39.141Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"c9cbc5e78a2fcaee1523b16159f5f045","span_id":"714af4aa5a2c8281","request_id":"17df8eae-8e5a-498a-9a69-8b504a0f40ce","method":"POST","path":"/internal/events","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"service":"dispatch","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","action":"event_applied","version":3,"status":"CANCELLED"}
-{"time":"2026-12-10T11:52:39.144Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"a53e20ff222bd32494405b4a422d5170","span_id":"af84072cb93bfd5f","request_id":"fcc6a688-54aa-4271-b80e-2963120070eb","method":"POST","path":"/internal/events","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":3}
-{"time":"2026-12-10T11:52:39.152Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"该司机占用已释放，不能重复预占","trace_id":"1ebf979518f6438d01d41c1961a7e17c","span_id":"442f2e9f0c3c535c","request_id":"5
-b423265-4bd9-4d4c-a473-7f43bb05e2f7","method":"POST","path":"/internal/drivers/driver-1/reserve","status":409,"code":"R
-ESERVATION_RELEASED","duration_ms":1}
-{"time":"2026-12-10T11:52:39.154Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","trace_id":"e4af716e58e24bcc4e93f9c5b1191ee2","span_id":"77e2ac9e82e95923","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","job_id":"reserve:asg_6ca71146-10f4-4992-9a2d-82c6d5580e3f","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:39.155Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"e4af716e58e24bcc4e93f9c5b1191ee2","span_id":"77e2ac9e82e95923","request_id":"e1cf5e44-f9e7-447d-8665-0423896ba9f2","method":"POST","path":"/internal/orders/ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677/accept","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":51}
-{"time":"2026-12-10T11:52:39.156Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e4af716e58e24bcc4e93f9c5b1191ee2","span_id":"2ff0131061ee7239","request_id":"e1cf5e44-f9e7-447d-8665-0423896ba9f2","method":"POST","path":"/offers/offer_2de055d0-fc55-4b70-9958-afdb3cc769da/accept","status":200,"order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","duration_ms":54}
-{"time":"2026-12-10T11:52:39.162Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"f4119ffe324975956600ccf48c9c1909","span_id":"f30c269e1c8d0524","request_id":"1975e82e-e3d8-464e-9811-8eced499c076","method":"POST","path":"/internal/offers/offer_2de055d0-fc55-4b70-9958-afdb3cc769da/resolve","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:39.164Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_3e113872-fc4f-42f8-b1ca-f395a5dcd677","job_id":"resolve:asg_6ca71146-10f4-4992-9a2d-82c6d5580e3f:FAILED","type":"RESOLVE_OFFER"}
 # Subtest: cross-service: cancellation release overtakes delayed reserve and its tombstone prevents occupation
 ok 3 - cross-service: cancellation release overtakes delayed reserve and its tombstone prevents occupation
   ---
-  duration_ms: 236.3873
+  duration_ms: 16.551541
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:39.292Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"161f713174907dbc6b9bee85fedc96da","span_id":"340cf8e0114e0cfb","request_id":"ff2c1852-9cd2-434a-8b80-0aa8bd84daa9","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:39.300Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"69b02cde6e7a4f4972f03a75caf2bda6","span_id":"cb0b808699aedce3","request_id":"c3db7952-94d5-450b-844d-96a51785c06f","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":3}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_3997e183-d97c-4081-8752-c9a28d5a28f2"}
-{"time":"2026-12-10T11:52:39.305Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"2523209f79416d7c0ab11a8fe9a80769","span_id":"531f9be552d4de71","request_id":"ae9450ec-afbb-4160-aa2d-fe80ecff6766","method":"POST","path":"/orders/estimate","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:39.314Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"62d6a1fe8e06ea035ea60606bcf856a2","span_id":"c1de10980e8618c7","request_id":"38e0f507-b470-4ca8-a7e0-44c9fa1b4a18","method":"POST","path":"/orders","status":201,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":6}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.322Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"a9b020f46fddf3529a01868516e410d1","span_id":"55ee44d2b9db83fb","request_id":"1ef937d0-853e-4769-ac7c-51f5c9ae4f1f","method":"POST","path":"/internal/events","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"offer_created","offer_id":"offer_31876d05-9002-4a06-b9ff-cde058eef692","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"offer_claimed","offer_id":"offer_31876d05-9002-4a06-b9ff-cde058eef692","assignment_id":"asg_89149c92-d4b8-4363-a1ef-3718c48b9ca4"}
-{"time":"2026-12-10T11:52:39.344Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"a1752a0fe316113fd041de9009fd053b","span_id":"57dcffb9584121df","request_id":"20311884-5058-4cac-9010-9851242758d4","method":"POST","path":"/internal/offers/offer_31876d05-9002-4a06-b9ff-cde058eef692/claim","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"time":"2026-12-10T11:52:39.348Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"7575fae99f975c03d1bdb3edd3287f1d","span_id":"7bf7a2b69fc9a5a8","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c"}
-{"time":"2026-12-10T11:52:39.349Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"7575fae99f975c03d1bdb3edd3287f1d","span_id":"7bf7a2b69fc9a5a8","request_id":"7aa6e1ec-a56c-4937-8400-50bff833d931","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"time":"2026-12-10T11:52:39.351Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","trace_id":"53db14454dc61dd6da0be3cb6ac1c2cf","span_id":"b997ba90d43c884b","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","job_id":"reserve:asg_89149c92-d4b8-4363-a1ef-3718c48b9ca4","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:39.352Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"53db14454dc61dd6da0be3cb6ac1c2cf","span_id":"b997ba90d43c884b","request_id":"d99d732d-9727-4c79-94ae-471ee7336fe9","method":"POST","path":"/internal/orders/ord_bb3526ef-e434-425e-ab50-0fc4a80d611c/accept","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":18}
-{"time":"2026-12-10T11:52:39.353Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"53db14454dc61dd6da0be3cb6ac1c2cf","span_id":"8bbdfb30e703f4d2","request_id":"d99d732d-9727-4c79-94ae-471ee7336fe9","method":"POST","path":"/offers/offer_31876d05-9002-4a06-b9ff-cde058eef692/accept","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":20}
-{"time":"2026-12-10T11:52:39.357Z","level":"info","service":"order","instance":"order-22092","action":"request","message":"request","trace_id":"3b21f887f59677e98975ef76ea3b86fa","span_id":"d70811dde7c84e3c","request_id":"3594d6d4-41de-4cde-8ec1-2c2be844c347","method":"POST","path":"/orders/ord_bb3526ef-e434-425e-ab50-0fc4a80d611c/cancel","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"time":"2026-12-10T11:52:39.362Z","level":"info","service":"order","instance":"order-22092","action":"job_retry","message":"job_retry","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","job_id":"resolve:asg_89149c92-d4b8-4363-a1ef-3718c48b9ca4:ACCEPTED","code":"INJECTED_RESOLVE_DELAY","attempt":1}
-{"time":"2026-12-10T11:52:39.364Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"b7918cd77a400134d45308f73fdc8a27","span_id":"3e506629a957ffb9","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c"}
-{"time":"2026-12-10T11:52:39.365Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"b7918cd77a400134d45308f73fdc8a27","span_id":"3e506629a957ffb9","request_id":"25921a00-6c38-4e9a-b286-3c496058faf1","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"time":"2026-12-10T11:52:39.367Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","job_id":"release:asg_89149c92-d4b8-4363-a1ef-3718c48b9ca4","type":"RELEASE_DRIVER"}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"event_applied","version":2,"status":"ASSIGNING"}
-{"time":"2026-12-10T11:52:39.378Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"182e81f457f19c24053a489f1ffcbc5d","span_id":"4b35faefff3782d5","request_id":"eb332fd4-af32-4c6f-b735-c424f2cc2001","method":"POST","path":"/internal/events","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"event_applied","version":3,"status":"ACCEPTED"}
-{"time":"2026-12-10T11:52:39.381Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"6dc0d539f685d3f196e5efd3e2ca8cfe","span_id":"24e996a9edbd6cb4","request_id":"29af658e-2b5e-48dc-bede-669ec753493e","method":"POST","path":"/internal/events","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"service":"dispatch","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","action":"event_applied","version":4,"status":"CANCELLED"}
-{"time":"2026-12-10T11:52:39.385Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"3dcc87254a7cede38abcf72a12818d64","span_id":"37769fe1e2eb6910","request_id":"071ec3fe-4cae-431a-8893-eed54f42f131","method":"POST","path":"/internal/events","status":200,"order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","duration_ms":3}
-{"time":"2026-12-10T11:52:39.396Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"派单已失效，请刷新列表","trace_id":"eff0e601b205568793165dcc614865a8","span_id":"968a67ed40274a01","request_id":"4
-3bfe55a-b671-40f9-b1b2-9ba159d15ad9","method":"POST","path":"/offers/offer_31876d05-9002-4a06-b9ff-cde058eef692/accept"
-,"status":409,"code":"OFFER_UNAVAILABLE","duration_ms":1}
-{"time":"2026-12-10T11:52:39.403Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"cc1c8ea9d4dd3558ca17e02da0dd5d04","span_id":"466a1abd9b8602d0","request_id":"9d76ccd9-0d05-4674-a9d1-74d5f655424f","method":"POST","path":"/internal/offers/offer_31876d05-9002-4a06-b9ff-cde058eef692/resolve","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:39.405Z","level":"info","service":"order","instance":"order-22092","action":"job_done","message":"job_done","order_id":"ord_bb3526ef-e434-425e-ab50-0fc4a80d611c","job_id":"resolve:asg_89149c92-d4b8-4363-a1ef-3718c48b9ca4:ACCEPTED","type":"RESOLVE_OFFER"}
 # Subtest: cross-service: a delayed successful resolve after cancellation remains harmless and frees the driver
 ok 4 - cross-service: a delayed successful resolve after cancellation remains harmless and frees the driver
   ---
-  duration_ms: 243.676
+  duration_ms: 17.206333
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.450Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e690341cd350fd7c4184f63defd4c5f6","span_id":"464da3b53d767c6c","request_id":"39efa237-c808-4737-b231-dc758852ce61","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9","driver_id":"driver-1"}
-{"time":"2026-12-10T11:52:39.468Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"只能操作派发给自己的订单","trace_id":"a1e1e191beae1ae8ae028a998aeead98","span_id":"7729fde7dd0ebf29","request_id":"
-ccd1d098-2c37-4b45-849d-34c5d8e12c4c","method":"POST","path":"/offers/offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9/reject
-","status":403,"code":"FORBIDDEN","duration_ms":1}
-{"time":"2026-12-10T11:52:39.471Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"只能操作派发给自己的订单","trace_id":"382ebc58293d18d37c2772c449eef750","span_id":"a40bf55ad1f52a49","request_id":"
-1e3f81ea-6ecf-466c-aa33-b5a907e6e724","method":"POST","path":"/offers/offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9/accept
-","status":403,"code":"FORBIDDEN","duration_ms":1}
-{"time":"2026-12-10T11:52:39.473Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"当前身份无权执行此操作","trace_id":"b0044817c3599b853386a0ba2085daf3","span_id":"c2b3841735124fc9","request_id":"1
-441885a-cd9e-4383-92a3-49948a91bf96","method":"GET","path":"/drivers/me/offers","status":403,"code":"FORBIDDEN","durati
-on_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_rejected","offer_id":"offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9","driver_id":"driver-1"}
-{"time":"2026-12-10T11:52:39.478Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"754366a0e10cb2854026398e07d4c8fe","span_id":"fe86ce036b2f926c","request_id":"3f5836c0-094d-4ec7-bf34-2c9e60475a8a","method":"POST","path":"/offers/offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9/reject","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:39.481Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"只能拒绝尚未确认的派单","trace_id":"9c30a009c21e3eca5d41fba20024fc0d","span_id":"f8cf7c8aa871cf34","request_id":"1
-fe29dd3-285d-4fc6-8a90-fcf53ab80894","method":"POST","path":"/offers/offer_f07f4c7d-7747-4472-9b50-b1c3ebbb69d9/reject"
-,"status":409,"code":"OFFER_UNAVAILABLE","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_113a4b34-4337-4baf-946e-356f96d486b8","driver_id":"driver-2"}
-{"service":"dispatch","order_id":"order-1","action":"offer_rejected","offer_id":"offer_113a4b34-4337-4baf-946e-356f96d486b8","driver_id":"driver-2"}
-{"time":"2026-12-10T11:52:39.488Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"6b63e66a2d107e0f151ea2b4582b1368","span_id":"313d6abc8a8ee390","request_id":"0cf66aef-ac04-43f9-8df9-74f3856c00df","method":"POST","path":"/offers/offer_113a4b34-4337-4baf-946e-356f96d486b8/reject","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:39.497Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"0d211ec3d15fe7bfcc823f3ab15e4ea7","span_id":"c6fa342949f1cedc","request_id":"4823107b-4086-4f6e-b422-ca06d987e4ad","method":"POST","path":"/internal/orders/order-1/fail-matching","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"matching_failed","reason":"ALL_REJECTED"}
 # Subtest: offers follow sorted driver IDs once each; rejects exhaust candidates without waiting forever
 ok 5 - offers follow sorted driver IDs once each; rejects exhaust candidates without waiting forever
   ---
-  duration_ms: 72.0055
+  duration_ms: 7.048792
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.517Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"1e626bd1ff6ab18d53fac1fb640b0f36","span_id":"fd31973c20a166cf","request_id":"2cb5f5a6-5309-4d8c-b7b9-391d7ff00483","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.522Z","level":"error","service":"mock-driver","instance":"mock-driver-22092","action":"req
-uest_error","message":"Unavailable","trace_id":"316b5d78a84459b6a0beddea4c44ebb1","span_id":"3df323314440a57c","request
-_id":"bd9d3811-de8d-4f54-9d76-ba942e21bfbd","method":"GET","path":"/internal/drivers","status":503,"code":"DRIVER_DOWN"
-,"duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"worker_retry","code":"DRIVER_DOWN"}
-{"time":"2026-12-10T11:52:39.543Z","level":"error","service":"mock-order","instance":"mock-order-22092","action":"reque
-st_error","message":"Unavailable","trace_id":"9d7139f92746e49bc1c71137f71c0d43","span_id":"572cc1d36a1d8f8a","request_i
-d":"19cdece7-c200-40bd-9224-f8bda4d92686","method":"POST","path":"/internal/orders/order-1/fail-matching","status":503,
-"code":"ORDER_DOWN","duration_ms":10}
-{"service":"dispatch","order_id":"order-1","action":"worker_retry","code":"ORDER_DOWN"}
-{"time":"2026-12-10T11:52:39.554Z","level":"warn","service":"mock-order","instance":"mock-order-22092","action":"reques
-t_error","message":"Saga is confirming","trace_id":"85403917f3628d0c442682982e9986ea","span_id":"9a83da568a5140c9","req
-uest_id":"85020f71-6cc1-4d95-a16e-09735557d4d9","method":"POST","path":"/internal/orders/order-1/fail-matching","status
-":409,"code":"ORDER_ASSIGNING","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"worker_retry","code":"ORDER_ASSIGNING"}
-{"time":"2026-12-10T11:52:39.563Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"647e8a82f25dc6fe18f1fb1e5deb19e7","span_id":"71292694be6763fe","request_id":"e18aa582-5fc9-48bd-884a-5dc5615ffb76","method":"POST","path":"/internal/orders/order-1/fail-matching","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"matching_failed","reason":"NO_DRIVER"}
 # Subtest: no available driver fails immediately, and failed dependency calls retain retryable work
 ok 6 - no available driver fails immediately, and failed dependency calls retain retryable work
   ---
-  duration_ms: 65.2536
+  duration_ms: 4.546083
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.587Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"ea8de6e17605f9e82fb232d38e2c34a8","span_id":"96e90e339453f3e8","request_id":"abafdf94-daa7-4796-bef7-d28f05f4bcc8","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_5ed683b3-e378-47a0-8ff6-71dc4787588c","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"offer_expired","offer_id":"offer_5ed683b3-e378-47a0-8ff6-71dc4787588c"}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_ac098343-6647-4f44-a358-9590c0207802","driver_id":"driver-2"}
-{"time":"2026-12-10T11:52:39.603Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"93e9da7eb82a27e5c9beadb85519a5e9","span_id":"ded9e41ae0a1609a","request_id":"4096ac7e-d863-473a-899f-aef884546231","method":"POST","path":"/internal/orders/order-1/fail-matching","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"matching_failed","reason":"MATCH_TIMEOUT"}
 # Subtest: pending expiration advances once and the overall deadline produces MATCH_TIMEOUT
 ok 7 - pending expiration advances once and the overall deadline produces MATCH_TIMEOUT
   ---
-  duration_ms: 37.8985
+  duration_ms: 3.044542
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.651Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"6a68e5526828a142151a38abb6db92a1","span_id":"bf17b8b9191fc63a","request_id":"92c5cd79-13c4-4b72-aa50-f50073785b1e","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":4}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a","driver_id":"driver-1"}
-{"time":"2026-12-10T11:52:39.664Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"派单不属于指定订单或司机","trace_id":"c9dbcb55917bda269d84890de1ff297a","span_id":"99f1919807e13198","request_id":"
-8abd17dc-6c69-480e-b7fc-fcb626e0c594","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a915
-2a/claim","status":409,"code":"OFFER_UNAVAILABLE","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.672Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"bf7c7c6fb65c9fcb07817a9b5efb0b9d","span_id":"a94218be6952d5b3","request_id":"23f17e0d-89ca-4ab7-a93d-e3e5e857af27","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a/claim","status":200,"order_id":"order-1","duration_ms":4}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.700Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"0e488324d2622afaf5418853506149e2","span_id":"2261fef18df08d1e","request_id":"c4c92f37-65d5-4d56-9db1-ca78ec4e516b","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a/claim","status":200,"order_id":"order-1","duration_ms":2}
-{"time":"2026-12-10T11:52:39.704Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"派单已失效，请刷新列表","trace_id":"73a14250043e7a506ad083d0c7ced08e","span_id":"e28bd28ca5e6a1bf","request_id":"1
-721117e-1a10-42fd-b45a-18f03fc69c4f","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152
-a/claim","status":409,"code":"OFFER_UNAVAILABLE","duration_ms":2}
-{"time":"2026-12-10T11:52:39.709Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"只能拒绝尚未确认的派单","trace_id":"40d62563c001e9aaaadf15cad96ac0ae","span_id":"0ab5f69d0fc7f20e","request_id":"9
-91812e2-dd19-47b4-b066-5c22a7c13cad","method":"POST","path":"/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a/reject"
-,"status":409,"code":"OFFER_UNAVAILABLE","duration_ms":2}
-{"time":"2026-12-10T11:52:39.714Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"该司机分配标识不属于当前派单","trace_id":"35404b9c9d8ec8b0303b9c0be47d48eb","span_id":"549da0f680bba7a4","request_id"
-:"d29a3cfc-8017-402f-99ab-6df4451d8a22","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9
-152a/resolve","status":409,"code":"OFFER_UNAVAILABLE","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_resolved","offer_id":"offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a","status":"FAILED"}
-{"time":"2026-12-10T11:52:39.724Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"ada37b95f59c8d60f6d98e67775ace1d","span_id":"4c7431e01382ce85","request_id":"3bfe279b-2e05-4d5c-90c0-c64a3b0908cd","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152a/resolve","status":200,"duration_ms":7}
-{"time":"2026-12-10T11:52:39.729Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"派单已失效，请刷新列表","trace_id":"b20e103bee79cf2776c0633f59ca05ff","span_id":"eff0dc0893290acc","request_id":"0
-eb43a18-2a35-4c95-baee-2cb5ce3757a9","method":"POST","path":"/internal/offers/offer_dc3e507f-786f-40e6-9bfa-b780a5a9152
-a/claim","status":409,"code":"OFFER_UNAVAILABLE","duration_ms":2}
-{"time":"2026-12-10T11:52:39.734Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"a268e0d63628e653f1309ca6f00d7c22","span_id":"cb2786ef28a4bab4","request_id":"bb38cc60-e6a2-466a-a5c4-e26d9234411f","method":"POST","path":"/internal/orders/order-1/fail-matching","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"matching_failed","reason":"MATCH_TIMEOUT"}
 # Subtest: claims bind identity atomically, survive restart and ignore elapsed offer/overall deadlines
 ok 8 - claims bind identity atomically, survive restart and ignore elapsed offer/overall deadlines
   ---
-  duration_ms: 139.5909
+  duration_ms: 8.660334
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.763Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"d7326480992f6cd3766e6296046f930f","span_id":"9e7cd416ecf3c6f0","request_id":"c1ded083-b1a7-4fb6-952c-2f51c7f03cdb","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_68b663fc-823b-42f2-906d-f632ba40e50e","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":3,"status":"CANCELLED"}
-{"time":"2026-12-10T11:52:39.772Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"5fc3f74342740cd4d08454823db5b5a6","span_id":"d6638176979633f1","request_id":"4b688eb8-ce0b-4227-93fd-956c1b5e114e","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.775Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"5203e616745cfdfbc262c964914b61ac","span_id":"0e871edd14b8de60","request_id":"05a5608d-315c-412d-a118-e956720d1967","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.780Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"21e5cae94f0fa11df74956c43dd10034","span_id":"de5b9b9025522b50","request_id":"ead84610-9b4f-4f49-8f70-0f65ee09c8ad","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":4,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.783Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"3dd5f19feb954cf2116954ad50866489","span_id":"5ae303011f354d3a","request_id":"ffa06ccf-f623-4366-b141-d379b4f2d516","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
 # Subtest: inbox duplicate and stale versions cannot undo cancellation or resurrect matching
 ok 9 - inbox duplicate and stale versions cannot undo cancellation or resurrect matching
   ---
-  duration_ms: 42.028
+  duration_ms: 5.787709
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.801Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"ea2367c982d1f1f91837a734e6d1635c","span_id":"aa02424b3e29eb58","request_id":"563ec262-db7d-4b5a-8702-e0de0a8f4170","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_a4292318-1446-48da-a36b-cf2899cdfddd","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_a4292318-1446-48da-a36b-cf2899cdfddd","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.808Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"04c639cc5a4fffe73ea26ac5a1b99861","span_id":"d583e24c3b4c79b1","request_id":"b1aaec6a-0399-4e28-973d-0515ac2758fa","method":"POST","path":"/internal/offers/offer_a4292318-1446-48da-a36b-cf2899cdfddd/claim","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":2,"status":"CANCELLED"}
-{"time":"2026-12-10T11:52:39.816Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"082526f0a4fd3501448959b24f735c63","span_id":"fa0f817c3e24653d","request_id":"2cf8597a-5b6c-4421-8f4b-dcb0dbaf0176","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.820Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"f84e2b2fd997b62a752215857a96fe67","span_id":"f3dd3de619614bda","request_id":"00909b4f-2911-48ad-b76d-1bc78d9468f7","method":"POST","path":"/internal/offers/offer_a4292318-1446-48da-a36b-cf2899cdfddd/resolve","status":200,"duration_ms":1}
 # Subtest: CANCELLED before saga resolution invalidates a claim and resolution never resumes search
 ok 10 - CANCELLED before saga resolution invalidates a claim and resolution never resumes search
   ---
-  duration_ms: 34.2222
+  duration_ms: 4.659625
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.837Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"48cf3c8b4c6be4783bb1d034c57fe3a7","span_id":"807180bf58805b65","request_id":"ed456fa7-6e5f-4142-8afb-48824d988fad","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_5845239c-76ae-4e1c-b5a5-42b43a27292d","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_5845239c-76ae-4e1c-b5a5-42b43a27292d","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.850Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"289762ea2680fe481ba083d6709a6bb8","span_id":"e5c1bc96bc14cd02","request_id":"e774ddda-f337-46ab-ba1a-3727436b7f7e","method":"POST","path":"/internal/offers/offer_5845239c-76ae-4e1c-b5a5-42b43a27292d/claim","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":2,"status":"FAILED"}
-{"time":"2026-12-10T11:52:39.855Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"7eb533dfd7c9c1286a9031684fe42e3c","span_id":"8c0c6be62f9113e5","request_id":"45954991-c09b-416d-bc8c-a2542d0b1cee","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"time":"2026-12-10T11:52:39.860Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"addf816f9a5b96d9f981009f58fe5a74","span_id":"96fd507e38be9a50","request_id":"53c3bf74-41c1-49a8-aa38-aa410450c73a","method":"POST","path":"/internal/offers/offer_5845239c-76ae-4e1c-b5a5-42b43a27292d/resolve","status":200,"duration_ms":3}
 # Subtest: FAILED before saga resolution invalidates a claim and resolution never resumes search
 ok 11 - FAILED before saga resolution invalidates a claim and resolution never resumes search
   ---
-  duration_ms: 41.6666
+  duration_ms: 2.681792
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.883Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"f43242009690d40562d3bf5f54a056e2","span_id":"0f15d092666aa504","request_id":"2c242256-e77d-4331-8bb6-ecbbe7a707a4","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_d8120358-d21e-4404-9714-b691ef52b384","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_d8120358-d21e-4404-9714-b691ef52b384","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.891Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"0ddbdce5b949d770bc781f9b3ad66b8f","span_id":"adb0c0cdb9ba131c","request_id":"ec4dfc7d-5161-4c71-bc1b-6f58fcd6d652","method":"POST","path":"/internal/offers/offer_d8120358-d21e-4404-9714-b691ef52b384/claim","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":3,"status":"ACCEPTED"}
-{"time":"2026-12-10T11:52:39.898Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"1163d20eabd3ee55785b3be466bfcccd","span_id":"5a2d20e0fc3eaf0a","request_id":"027b0cfa-2e71-4a01-ae08-b986b5694f6e","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"time":"2026-12-10T11:52:39.901Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"c8a17e93e0c1a277aa54a98d461be557","span_id":"bbdf6bff34f57a2f","request_id":"a00bb81f-a5dd-4337-9137-5161ca7d52b6","method":"POST","path":"/internal/offers/offer_d8120358-d21e-4404-9714-b691ef52b384/resolve","status":200,"duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_d8120358-d21e-4404-9714-b691ef52b384","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.905Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e2616b1c4d59220d45fee1d5bc0e3a2c","span_id":"ba2b4352b7b4e1ed","request_id":"423b14f5-0611-4d36-8693-7988732325df","method":"POST","path":"/internal/offers/offer_d8120358-d21e-4404-9714-b691ef52b384/claim","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.909Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"fb8c2305d9f487b17f86877b4fbb0895","span_id":"d59cdf28a348dce0","request_id":"f7ad2681-11f1-456e-93e3-18fdd638e4cb","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.918Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"15c77394eb807469a2cf5c35e55d63f5","span_id":"2d50b60219b39d56","request_id":"908b956b-6a90-4766-a8f0-6f9852224196","method":"POST","path":"/internal/orders/order-1/accept","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:39.919Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"15c77394eb807469a2cf5c35e55d63f5","span_id":"2e6e4ee932b572b9","request_id":"908b956b-6a90-4766-a8f0-6f9852224196","method":"POST","path":"/offers/offer_d8120358-d21e-4404-9714-b691ef52b384/accept","status":200,"order_id":"order-1","duration_ms":7}
 # Subtest: accepted event may arrive before resolve, and repeats remain harmless after original expiry
 ok 12 - accepted event may arrive before resolve, and repeats remain harmless after original expiry
   ---
-  duration_ms: 58.8022
+  duration_ms: 4.084458
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.941Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"d54ce14cec39402942d420f1c4e3674f","span_id":"d28b3c6fc85b5642","request_id":"94869dc1-cd89-48d0-8f71-dd8985afd70a","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_425b29b8-ab34-4c16-a219-c6ba3b639d30","driver_id":"driver-1"}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":2,"status":"ASSIGNING"}
-{"time":"2026-12-10T11:52:39.954Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"77732c0a4ec0a168f562028d7d7e7bee","span_id":"afb30959e0cefa83","request_id":"9124932e-5d04-410a-91dc-954eab600916","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_claimed","offer_id":"offer_425b29b8-ab34-4c16-a219-c6ba3b639d30","assignment_id":"assignment-1"}
-{"time":"2026-12-10T11:52:39.959Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"b75b69ad6e96ff5bc19f20af2b1ea59f","span_id":"78c78e693204a970","request_id":"65c027d2-1623-41d3-ae44-603d6ce883b9","method":"POST","path":"/internal/offers/offer_425b29b8-ab34-4c16-a219-c6ba3b639d30/claim","status":200,"order_id":"order-1","duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"offer_resolved","offer_id":"offer_425b29b8-ab34-4c16-a219-c6ba3b639d30","status":"FAILED"}
-{"time":"2026-12-10T11:52:39.965Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"baa7d3bbadf57a8d060481a8ededb517","span_id":"c5edc761b3dc15b7","request_id":"96524238-82b1-4753-bb5f-51ce5b847196","method":"POST","path":"/internal/offers/offer_425b29b8-ab34-4c16-a219-c6ba3b639d30/resolve","status":200,"duration_ms":2}
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":3,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:39.969Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"87da58d4aa13411485171da14a041197","span_id":"24f2a8fed04ba0d8","request_id":"7355faf4-ab2e-44ef-b394-23c441ce96ea","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_03daf6e1-1ba9-4ee3-b3d9-ae4c16e46e74","driver_id":"driver-2"}
 # Subtest: failed saga resolution resumes searching only after newer MATCHING projection
 ok 13 - failed saga resolution resumes searching only after newer MATCHING projection
   ---
-  duration_ms: 52.684
+  duration_ms: 3.33975
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:40.018Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"3e0d9bec831d166e00944448aab227c3","span_id":"9bbfbdb59cd9f848","request_id":"6a1e2dfc-82b6-4834-853b-5ac64799f39c","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":3}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_1ccce9e9-2f10-4441-a188-626b2d2ecd65","driver_id":"driver-1"}
-{"time":"2026-12-10T11:52:40.033Z","level":"warn","service":"dispatch","instance":"dispatch-22092","action":"request_er
-ror","message":"派单已过期，请刷新列表","trace_id":"af8519c5aabf5116e784a967f3451952","span_id":"c3ccee794c491d98","request_id":"4
-d736253-25f5-447b-88b2-97faf5ad311a","method":"POST","path":"/internal/offers/offer_1ccce9e9-2f10-4441-a188-626b2d2ecd6
-5/claim","status":409,"code":"OFFER_EXPIRED","duration_ms":3}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_87846933-fb67-4a22-b860-8ddd78627a31","driver_id":"driver-2"}
 # Subtest: expired claim rejection commits EXPIRED and tried drivers persist across restart
 ok 14 - expired claim rejection commits EXPIRED and tried drivers persist across restart
   ---
-  duration_ms: 83.2661
+  duration_ms: 5.351542
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:40.072Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"510a1acbcb87143e532a3d4d800072bd","span_id":"ecbd1636dd330672","request_id":"dc6bd3e6-70c6-4488-a5af-ae1170cc027c","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_2a00af45-0637-4dbc-89ca-55fff3c8b9b1","driver_id":"driver-1"}
-{"time":"2026-12-10T11:52:40.085Z","level":"info","service":"mock-order","instance":"mock-order-22092","action":"request","message":"request","trace_id":"01a44888b0645ff65d14f7833d09f65e","span_id":"20a1190bc63516cc","request_id":"2c1dec23-e51d-4851-8f12-e8c2425b6952","method":"POST","path":"/internal/orders/order-1/accept","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:40.087Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"01a44888b0645ff65d14f7833d09f65e","span_id":"91df8f8c93e321b2","request_id":"2c1dec23-e51d-4851-8f12-e8c2425b6952","method":"POST","path":"/offers/offer_2a00af45-0637-4dbc-89ca-55fff3c8b9b1/accept","status":202,"order_id":"order-1","duration_ms":6}
 # Subtest: accept forwards identity and upstream body, including asynchronous 202 confirmation
 ok 15 - accept forwards identity and upstream body, including asynchronous 202 confirmation
   ---
-  duration_ms: 29.8504
+  duration_ms: 2.275291
   type: 'test'
   ...
-{"service":"dispatch","order_id":"order-1","action":"event_applied","version":1,"status":"MATCHING"}
-{"time":"2026-12-10T11:52:40.103Z","level":"info","service":"dispatch","instance":"dispatch-22092","action":"request","message":"request","trace_id":"e152f84dc757ccc4efb863e238ba3005","span_id":"c74fd918f5f608be","request_id":"ec116cb4-b4bb-4c15-84d7-0665bb760a7c","method":"POST","path":"/internal/events","status":200,"order_id":"order-1","duration_ms":1}
-{"service":"dispatch","order_id":"order-1","action":"offer_created","offer_id":"offer_e49e50b9-b63d-4abc-a586-ac15af3232f0","driver_id":"driver-1"}
 # Subtest: overlapping worker ticks share one execution and do not produce duplicate offers
 ok 16 - overlapping worker ticks share one execution and do not produce duplicate offers
   ---
-  duration_ms: 23.458
+  duration_ms: 1.466125
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.128Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"当前身份无权执行此操作","trace_id":"f5c69435c6ccb89209a29ad70045bbce","span_id":"106f213bccaa8a92","request_id":"cba83
-102-65a8-4fd2-8d22-c2006cbd2aac","method":"GET","path":"/drivers/me","status":403,"code":"FORBIDDEN","duration_ms":1}
-{"time":"2026-12-10T11:52:40.132Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"内部调用认证失败","trace_id":"11e7516a24aab26fdad68ae7ebaecf05","span_id":"b0c05cedbd1f4a85","request_id":"2b0a6984
--8f5d-4e3d-b427-04a5f368a1d4","method":"GET","path":"/internal/drivers","status":401,"code":"UNAUTHORIZED","duration_ms
-":1}
-{"time":"2026-12-10T11:52:40.135Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"上线状态须为布尔值（true或false）","trace_id":"27a92b3a77e652bce1cbce7cf275e1ed","span_id":"044df0425ee0e4b3","request_
-id":"492a18f0-9d7d-4074-8b89-c37bd18b0acb","method":"PUT","path":"/drivers/me/status","status":400,"code":"INVALID_REQU
-EST","duration_ms":1}
-{"time":"2026-12-10T11:52:40.139Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"司机当前离线，无法接单","trace_id":"d6b06a44b7ffbee279ad2000b7d3c21a","span_id":"5e39efa8f4c3a0f2","request_id":"f7e79
-fbf-ec84-4989-a88f-6db1062cf2b2","method":"POST","path":"/internal/drivers/driver-1/reserve","status":409,"code":"DRIVE
-R_OFFLINE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.142Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"183364a314b8d55adf10c1488d8c8443","span_id":"004aa1fea3e54b96","request_id":"387115ca-e73f-418c-967c-e95bd964d74f","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:40.147Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"95b47dd81c0a541b77b31f435474d4be","span_id":"f8d3efbce0e4e1fc","order_id":"order-1"}
-{"time":"2026-12-10T11:52:40.147Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"95b47dd81c0a541b77b31f435474d4be","span_id":"f8d3efbce0e4e1fc","request_id":"bc8e27d8-df58-488c-b6ce-72f3acc94d18","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"order-1","duration_ms":2}
-{"time":"2026-12-10T11:52:40.151Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"5e6b93b34f5e30888c1a4559d094c015","span_id":"2054a5c98ab2209b","request_id":"662da19d-3d9c-43be-b4e2-548ea8086d83","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.158Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"b9c50705b3cefb58cf747b0f49604426","span_id":"e496452688bd7d87","order_id":"order-1"}
-{"time":"2026-12-10T11:52:40.159Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"b9c50705b3cefb58cf747b0f49604426","span_id":"e496452688bd7d87","request_id":"5a5adba2-0cc8-42aa-9428-16fd0484b193","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"order-1","duration_ms":1}
-{"time":"2026-12-10T11:52:40.164Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"8f1369e879446ac0a609802031f55756","span_id":"a199b14d6b21b668","order_id":"order-1"}
-{"time":"2026-12-10T11:52:40.165Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"8f1369e879446ac0a609802031f55756","span_id":"a199b14d6b21b668","request_id":"423f27c3-4f16-4c02-852f-b8bfaf25fcec","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"order-1","duration_ms":2}
 # Subtest: drivers begin offline; status validates role and boolean while preserving occupation
 ok 17 - drivers begin offline; status validates role and boolean while preserving occupation
   ---
-  duration_ms: 52.127
+  duration_ms: 3.234666
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.172Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"3dccf2107fa6dc44a1ea15cd19aab582","span_id":"666d1ec27f4bfe2a","request_id":"661baa2a-8ad4-433c-be0e-556825e2fd80","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.177Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"fc7e19d703396883f5b5279a6fffcb79","span_id":"6ff55047c96c1bf9","request_id":"e78155ad-ec00-4919-bdcc-59f961f2ced1","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:40.184Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"7231940f0a73f68bdf45b6fbccbb90a8","span_id":"d8301cdbfb634972","order_id":"order-a"}
-{"time":"2026-12-10T11:52:40.185Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"7231940f0a73f68bdf45b6fbccbb90a8","span_id":"d8301cdbfb634972","request_id":"c7771567-3dcc-4ccb-be8b-595f121b6dda","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"order-a","duration_ms":1}
-{"time":"2026-12-10T11:52:40.186Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"司机已有进行中的订单","trace_id":"fee61f2d389e99359b919c803f92d4dc","span_id":"e36c194590ab7bdc","request_id":"93c532
-31-86ca-4bd6-8c64-fa85fc38ce35","method":"POST","path":"/internal/drivers/driver-1/reserve","status":409,"code":"DRIVER
-_BUSY","duration_ms":1}
-{"time":"2026-12-10T11:52:40.189Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"该订单已预占其他司机","trace_id":"470c17aefaf9505b3b1c0804b704c088","span_id":"77f2e37b38a44d23","request_id":"7fe92c
-b9-4748-4386-92c4-15d98526ae61","method":"POST","path":"/internal/drivers/driver-2/reserve","status":409,"code":"DRIVER
-_BUSY","duration_ms":1}
 # Subtest: reservation races enforce one active order per driver and one driver per order
 ok 18 - reservation races enforce one active order per driver and one driver per order
   ---
-  duration_ms: 25.7622
+  duration_ms: 2.120416
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.224Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"b5a09f9bb8730423e9b6256310dcf1bf","span_id":"7440d3a64fc59c11","request_id":"264887fb-d3c0-46af-96b5-11787247c81b","method":"PUT","path":"/drivers/me/status","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:40.231Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"63b25405230901dc023078c48ce4677d","span_id":"275d717f3be84beb","order_id":"cancelled"}
-{"time":"2026-12-10T11:52:40.231Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"63b25405230901dc023078c48ce4677d","span_id":"275d717f3be84beb","request_id":"daa761a7-64f5-47f4-a9a8-c887c5f12249","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"cancelled","duration_ms":3}
-{"time":"2026-12-10T11:52:40.242Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"该司机占用已释放，不能重复预占","trace_id":"1c1a6caf6bce786e02d28333fbef79ae","span_id":"bb37862f767126ea","request_id":"e
-447ab6b-dc45-4b69-81a1-f938a464d2d2","method":"POST","path":"/internal/drivers/driver-1/reserve","status":409,"code":"R
-ESERVATION_RELEASED","duration_ms":1}
-{"time":"2026-12-10T11:52:40.251Z","level":"info","service":"driver","instance":"driver-22092","action":"reserved","message":"reserved","trace_id":"37bfec7d8dec5385d89bfe14cd3fc3b0","span_id":"d9bb09715120b8f2","order_id":"new-order"}
-{"time":"2026-12-10T11:52:40.252Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"37bfec7d8dec5385d89bfe14cd3fc3b0","span_id":"d9bb09715120b8f2","request_id":"8140e617-d1e3-43c3-86e3-d920cf5037fd","method":"POST","path":"/internal/drivers/driver-1/reserve","status":200,"order_id":"new-order","duration_ms":5}
-{"time":"2026-12-10T11:52:40.254Z","level":"info","service":"driver","instance":"driver-22092","action":"released","message":"released","trace_id":"ce92c269bceced75bd59b5f4806e681c","span_id":"f0906d32df2c253f","order_id":"cancelled"}
-{"time":"2026-12-10T11:52:40.255Z","level":"info","service":"driver","instance":"driver-22092","action":"request","message":"request","trace_id":"ce92c269bceced75bd59b5f4806e681c","span_id":"f0906d32df2c253f","request_id":"70af2523-e9e9-48e5-a74a-99cf275d7b0d","method":"POST","path":"/internal/drivers/driver-1/release","status":200,"order_id":"cancelled","duration_ms":1}
-{"time":"2026-12-10T11:52:40.257Z","level":"warn","service":"driver","instance":"driver-22092","action":"request_error"
-,"message":"该司机分配标识已用于其他订单或司机","trace_id":"8f3d4f63b06af69786fb89e3b195e462","span_id":"6d4d396cb2e446de","request_id":
-"453e03d3-1895-4268-910d-20882df4fbb1","method":"POST","path":"/internal/drivers/driver-2/release","status":409,"code":
-"ASSIGNMENT_CONFLICT","duration_ms":1}
 # Subtest: release-before-reserve tombstones and conditional old releases survive restart
 ok 19 - release-before-reserve tombstones and conditional old releases survive restart
   ---
-  duration_ms: 71.3807
+  duration_ms: 4.4725
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.274Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"请先选择账号登录","trace_id":"e2d8630d30f9bfe47019c0511ed9a9cc","span_id":"d7c0499c14968bac","request_id":"7c3675
-3a-6f96-4cb9-a0bc-eb36b60828f3","method":"POST","path":"/orders/estimate","status":401,"code":"UNAUTHORIZED","duration_
-ms":1}
-{"time":"2026-12-10T11:52:40.278Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"当前身份无权执行此操作","trace_id":"c08af8bc9a712ea48c19275f68fc03c3","span_id":"831e9da454e918a0","request_id":"323
-c303e-e0e0-4561-aecc-8ce468e89334","method":"POST","path":"/orders/estimate","status":403,"code":"FORBIDDEN","duration_
-ms":1}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_d063ec59-9871-4f95-9207-3cf295278eff"}
-{"time":"2026-12-10T11:52:40.281Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"937fbdb9d6ee793234078f043ee82d50","span_id":"32eaad35eace6b22","request_id":"5a350909-d091-4066-b406-e426f7069faf","method":"POST","path":"/orders/estimate","status":200,"duration_ms":1}
 # Subtest: Shanghai WGS84 presets generate persistent estimated quotes tied to the rider
 ok 20 - Shanghai WGS84 presets generate persistent estimated quotes tied to the rider
   ---
-  duration_ms: 21.2194
+  duration_ms: 1.747334
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.293Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"请选择系统提供的上海预设地点","trace_id":"5d5142302a6fdf85d6f5eee24e67bad3","span_id":"a5260f867bcc554f","request_id":"
-378608d1-8427-4638-b69b-aa4cc564b691","method":"POST","path":"/orders/estimate","status":400,"code":"INVALID_PLACE","du
-ration_ms":1}
-{"time":"2026-12-10T11:52:40.299Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"请选择系统提供的上海预设地点","trace_id":"432177c37e9297d3ff6cfae86e2a7a7c","span_id":"279dfb45369c66ea","request_id":"
-bfe517d3-a60a-42e6-91cb-4ba5eb644064","method":"POST","path":"/orders/estimate","status":400,"code":"INVALID_PLACE","du
-ration_ms":1}
-{"time":"2026-12-10T11:52:40.302Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"起点和终点不能相同","trace_id":"1c69d3599a7823bf9f5c013b6590a597","span_id":"37b4ac198914b235","request_id":"03789
-f96-bb92-4258-87a6-c6637e910da0","method":"POST","path":"/orders/estimate","status":400,"code":"SAME_PLACE","duration_m
-s":1}
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_261336a4-0fe2-487f-b3eb-8afbdd40671f"}
-{"time":"2026-12-10T11:52:40.305Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"c3ed129696ea8bd4dc12e9fe09bd22bf","span_id":"3cb0b97d89b94314","request_id":"81bcbfbb-044c-413f-b365-5cd090c998d2","method":"POST","path":"/orders/estimate","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.308Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"预估报价不存在","trace_id":"b529c32f8c4649b94282fb1414a49662","span_id":"d57bddc1daae10eb","request_id":"89389ee
-a-f451-49e0-87d4-47912c5d8be1","method":"POST","path":"/internal/fare","status":404,"code":"ESTIMATE_NOT_FOUND","durati
-on_ms":1}
-{"time":"2026-12-10T11:52:40.311Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"cca68226461750da1b2807c0e1c8f07b","span_id":"433e87a05fdea605","request
-_id":"0a26479b-ee44-4845-815a-f6b21c1dd78f","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.314Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"7e7577971756967e36f86f7f4c8ffbb9","span_id":"447d917971ff53e8","request
-_id":"cfd31381-09dd-4473-a180-68dc3a3c26ef","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.317Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"78f3141cba3851c9a3b9db6348a574d0","span_id":"4eebfdf87de4deda","request
-_id":"45604221-02bb-49d5-8616-c6dae3871c7c","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.320Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"1617af20bd72c683699bb8e4db02ef18","span_id":"403fb044f8ed060e","request
-_id":"edf8928f-a06e-485d-951f-e0f150cabbc0","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.324Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"d7ba915eb8584eb055f7b3030d2d5577","span_id":"21e63aced347b8a1","request
-_id":"dff2375e-8657-4e3f-a6ca-e7e3e20aa90d","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.327Z","level":"warn","service":"pricing","instance":"pricing-22092","action":"request_erro
-r","message":"模拟里程须为1–200000米之间的整数","trace_id":"77659b7e1a66ade02c5367b25d8509da","span_id":"eef1738c97269424","request
-_id":"e5d7bbd4-66f3-4942-80eb-b2a75396fb7b","method":"POST","path":"/internal/fare","status":400,"code":"INVALID_DISTAN
-CE","duration_ms":1}
-{"time":"2026-12-10T11:52:40.331Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"b6197141731fac14e4c4337959d92d1e","span_id":"0e4320d07303cdec","request_id":"3cd197b6-1396-403b-8ca9-3398550c7bce","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.333Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"afb69e9333a57c9893654b7f108e75b3","span_id":"ff2c27132fe2bdb4","request_id":"15252ae5-6084-4e68-81a6-41f6107e6c10","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.335Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"67e8a3b475458b585ebf87a84657fac2","span_id":"6a1feab11acb7521","request_id":"d86179fa-8428-41d9-8dc4-2e8e0d5d339e","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.337Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"e44c3264002a2557d0b440efe35f8695","span_id":"363ffbe186630d85","request_id":"8f856858-8624-4658-935f-408f0775d681","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.338Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"e65294ec3c0023f1c314000481795123","span_id":"a2ea1d936babb3c6","request_id":"e7025f7f-2050-46e0-b5b7-68cb261cc719","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
 # Subtest: quote validation rejects unknown or identical places and fare inputs are bounded integer meters
 ok 21 - quote validation rejects unknown or identical places and fare inputs are bounded integer meters
   ---
-  duration_ms: 54.1535
+  duration_ms: 4.22475
   type: 'test'
   ...
-{"service":"pricing","order_id":null,"action":"estimated","estimate_id":"estimate_10982bcd-3e9a-4639-a168-b2e6ac443739"}
-{"time":"2026-12-10T11:52:40.369Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"04574693d68f01b1f5edb44461bea62e","span_id":"e57a39288e42b407","request_id":"0f330fb1-1ff2-47dc-afab-1514c1bf537f","method":"POST","path":"/orders/estimate","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:40.390Z","level":"info","service":"pricing","instance":"pricing-22092","action":"request","message":"request","trace_id":"b3ecbf18a012dba65eec9827904ee717","span_id":"d0e7b7103b17c7dc","request_id":"af58f9c7-2b8b-45db-aa6a-c927755645ff","method":"POST","path":"/internal/fare","status":200,"duration_ms":1}
 # Subtest: expired estimates survive restart and remain usable for an existing ride final fare
 ok 22 - expired estimates survive restart and remain usable for an existing ride final fare
   ---
-  duration_ms: 55.5326
+  duration_ms: 2.888416
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.450Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"6c2b5f22391d7d538a892eb64a517efc","span_id":"88e282ba5f82de0f","instance_id":"order-DESKTOP-KAIKQB9-58502","address":"127.0.0.1","port":58502}
-{"time":"2026-12-10T11:52:40.451Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"6c2b5f22391d7d538a892eb64a517efc","span_id":"88e282ba5f82de0f","request_id":"95d753c0-367f-491d-b187-6cd0a38044ac","method":"PUT","path":"/v1/instances/order-DESKTOP-KAIKQB9-58502","status":200,"duration_ms":3}
-{"time":"2026-12-10T11:52:40.454Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"registered","message":"registered","instance_id":"order-DESKTOP-KAIKQB9-58502","address":"127.0.0.1","port":58502,"ttl_ms":10000}
-{"time":"2026-12-10T11:52:40.461Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"95600bd97eecc41bee63cc15af77f99b","span_id":"4f389740edddcd07","instance_id":"driver-DESKTOP-KAIKQB9-58504","address":"127.0.0.1","port":58504}
-{"time":"2026-12-10T11:52:40.462Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"95600bd97eecc41bee63cc15af77f99b","span_id":"4f389740edddcd07","request_id":"8f819900-08be-4b67-8f73-e098eb272612","method":"PUT","path":"/v1/instances/driver-DESKTOP-KAIKQB9-58504","status":200,"duration_ms":2}
-{"time":"2026-12-10T11:52:40.463Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"registered","message":"registered","instance_id":"driver-DESKTOP-KAIKQB9-58504","address":"127.0.0.1","port":58504,"ttl_ms":10000}
-{"time":"2026-12-10T11:52:40.502Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"bootstrap_ready","message":"bootstrap_ready","orders":1,"applied":1}
-{"time":"2026-12-10T11:52:40.605Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"ec04b49560490294766430f95927cbc0","span_id":"a4b21e62faba640d","order_id":"order-bootstrap","result":"full","partial":false,"driver_id":"driver-1","duration_ms":8}
-{"time":"2026-12-10T11:52:40.616Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_deregistered","message":"instance_deregistered","trace_id":"af979b361d5c3f0359a4b8d01b1303bd","span_id":"f37ba6580c9454e4","instance_id":"driver-DESKTOP-KAIKQB9-58504"}
-{"time":"2026-12-10T11:52:40.616Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"af979b361d5c3f0359a4b8d01b1303bd","span_id":"f37ba6580c9454e4","request_id":"ed09a1eb-94e2-445c-8abf-348215ae6342","method":"DELETE","path":"/v1/instances/driver-DESKTOP-KAIKQB9-58504","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.617Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"deregistered","message":"deregistered","instance_id":"driver-DESKTOP-KAIKQB9-58504"}
-{"time":"2026-12-10T11:52:40.618Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_deregistered","message":"instance_deregistered","trace_id":"ee60ee8a63534f7c6b87853204a3107b","span_id":"deacde08763d89f3","instance_id":"order-DESKTOP-KAIKQB9-58502"}
-{"time":"2026-12-10T11:52:40.619Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"ee60ee8a63534f7c6b87853204a3107b","span_id":"deacde08763d89f3","request_id":"f1f2c417-7354-485b-9223-0ae926708c93","method":"DELETE","path":"/v1/instances/order-DESKTOP-KAIKQB9-58502","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.619Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"deregistered","message":"deregistered","instance_id":"order-DESKTOP-KAIKQB9-58502"}
 # Subtest: New read replica bootstraps its private projection from Order API, not from Order DB
 ok 23 - New read replica bootstraps its private projection from Order API, not from Order DB
   ---
-  duration_ms: 231.9308
+  duration_ms: 110.327292
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.667Z","level":"warn","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":
-"request_error","message":"司机不存在","trace_id":"1cd06a104676a6e35cd92ff9949d06d7","span_id":"3bba2fd4e3093156","request_i
-d":"07021074-fea3-4aac-b4d8-bb7cd1402c7f","method":"GET","path":"/internal/drivers/driver-404","status":404,"code":"DRI
-VER_NOT_FOUND","duration_ms":1}
+# Subtest: Scale-out skips an unready replica and reconciles writes omitted by a cached catalog
+ok 24 - Scale-out skips an unready replica and reconciles writes omitted by a cached catalog
+  ---
+  duration_ms: 186.989875
+  type: 'test'
+  ...
+# Subtest: Order snapshot cursor reads bounded pages and deduplicates successive versions within a page
+ok 25 - Order snapshot cursor reads bounded pages and deduplicates successive versions within a page
+  ---
+  duration_ms: 31.078833
+  type: 'test'
+  ...
 # Subtest: Provider contract: driver-service responses satisfy every interaction
-{"time":"2026-12-10T11:52:40.703Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"order-contract","event_id":"seed-contract","version":3,"applied":true}
-ok 24 - Provider contract: driver-service responses satisfy every interaction
+ok 26 - Provider contract: driver-service responses satisfy every interaction
   ---
-  duration_ms: 45.8492
+  duration_ms: 7.426375
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.715Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"d7a27117f54d01b1315cb0e7a4ab9854","span_id":"bf39260435c2212e","order_id":"order-contract","result":"full","partial":false,"driver_id":"driver-1","duration_ms":5}
 # Subtest: Consumer contract: order-query calls the agreed driver endpoint and composes its fields
-{"time":"2026-12-10T11:52:40.753Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"order-contract","event_id":"seed-contract","version":3,"applied":true}
-ok 25 - Consumer contract: order-query calls the agreed driver endpoint and composes its fields
+ok 27 - Consumer contract: order-query calls the agreed driver endpoint and composes its fields
   ---
-  duration_ms: 48.767
+  duration_ms: 3.55975
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.765Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"driver_fallback","message":"driver_fallback","trace_id":"6016a6b50a9e0ea075c9e271d39c2485","span_id":"3d4d16c7472fb1d0","driver_id":"driver-1","code":"DRIVER_NOT_FOUND","attempts":1,"elapsed_ms":5,"circuit":"CLOSED"}
-{"time":"2026-12-10T11:52:40.765Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"6016a6b50a9e0ea075c9e271d39c2485","span_id":"3d4d16c7472fb1d0","order_id":"order-contract","result":"partial","partial":true,"driver_id":"driver-1","duration_ms":7,"attempts":1,"circuit":"CLOSED","warning":"DRIVER_UNAVAILABLE"}
 # Subtest: Consumer contract: a provider 404 becomes an explicit partial response, not a crash
-ok 26 - Consumer contract: a provider 404 becomes an explicit partial response, not a crash
+ok 28 - Consumer contract: a provider 404 becomes an explicit partial response, not a crash
   ---
-  duration_ms: 49.7503
+  duration_ms: 3.056375
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:40.787Z","level":"info","service":"demo","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"69f87e23ba10ae6c9adc856246a069de","span_id":"78c6a62b9d5b15c0","instance_id":"demo-0","address":"127.0.0.1","port":9}
-{"time":"2026-12-10T11:52:40.787Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"69f87e23ba10ae6c9adc856246a069de","span_id":"78c6a62b9d5b15c0","request_id":"172bbe8d-484b-4566-9070-c5256a4cd7ec","method":"PUT","path":"/v1/instances/demo-0","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.791Z","level":"info","service":"demo","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"20dfa85c8e8c992bc8ace489458ee43d","span_id":"afc76a58ebfbcd70","instance_id":"demo-a","address":"127.0.0.1","port":58524}
-{"time":"2026-12-10T11:52:40.792Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"20dfa85c8e8c992bc8ace489458ee43d","span_id":"afc76a58ebfbcd70","request_id":"bc8742d6-dbe5-411e-a2cd-60938858e662","method":"PUT","path":"/v1/instances/demo-a","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.796Z","level":"info","service":"demo","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"87f43dc68ea6a351ed985b934f31c30b","span_id":"68a881009f07bf1d","instance_id":"demo-b","address":"127.0.0.1","port":58525}
-{"time":"2026-12-10T11:52:40.796Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"87f43dc68ea6a351ed985b934f31c30b","span_id":"68a881009f07bf1d","request_id":"aa71204a-d54e-40d7-a1b6-9e7d45893e4d","method":"PUT","path":"/v1/instances/demo-b","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:40.865Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_deregistered","message":"instance_deregistered","trace_id":"1f23bc7a99b026b1b66ddd00d1d74cc4","span_id":"482d55f7a21054aa","instance_id":"demo-a"}
-{"time":"2026-12-10T11:52:40.866Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"1f23bc7a99b026b1b66ddd00d1d74cc4","span_id":"482d55f7a21054aa","request_id":"dbd52030-1122-4f93-8a21-3454b959ae7e","method":"DELETE","path":"/v1/instances/demo-a","status":200,"duration_ms":2}
 # Subtest: Discovery: resolves all instances, load balances, and fails over to a live replica
-ok 27 - Discovery: resolves all instances, load balances, and fails over to a live replica
+ok 29 - Discovery: resolves all instances, load balances, and fails over to a live replica
   ---
-  duration_ms: 701.9733
+  duration_ms: 611.11
   type: 'test'
   ...
 # Subtest: Discovery: static fallback keeps component tests independent of a registry
-ok 28 - Discovery: static fallback keeps component tests independent of a registry
+ok 30 - Discovery: static fallback keeps component tests independent of a registry
   ---
-  duration_ms: 0.3473
+  duration_ms: 0.208292
+  type: 'test'
+  ...
+# Subtest: Query: invalid event envelopes cannot consume an event id or poison a projection
+ok 31 - Query: invalid event envelopes cannot consume an event id or poison a projection
+  ---
+  duration_ms: 17.183167
+  type: 'test'
+  ...
+# Subtest: Dispatch: invalid event envelopes cannot consume an event id or poison a projection
+ok 32 - Dispatch: invalid event envelopes cannot consume an event id or poison a projection
+  ---
+  duration_ms: 8.776
   type: 'test'
   ...
 # Subtest: an older projection cannot roll back a successful mutation; equal version clears syncing
-ok 29 - an older projection cannot roll back a successful mutation; equal version clears syncing
+ok 33 - an older projection cannot roll back a successful mutation; equal version clears syncing
   ---
-  duration_ms: 3.7637
+  duration_ms: 1.931167
   type: 'test'
   ...
 # Subtest: 202 without a projected order keeps the authoritative order and shows syncing
-ok 30 - 202 without a projected order keeps the authoritative order and shows syncing
+ok 34 - 202 without a projected order keeps the authoritative order and shows syncing
   ---
-  duration_ms: 1.3824
+  duration_ms: 0.60975
   type: 'test'
   ...
 # Subtest: a stale current lookup for another order does not replace an active local order
-ok 31 - a stale current lookup for another order does not replace an active local order
+ok 35 - a stale current lookup for another order does not replace an active local order
   ---
-  duration_ms: 1.2262
+  duration_ms: 0.579291
   type: 'test'
   ...
 # Subtest: history never overwrites the current order with an older snapshot
-ok 32 - history never overwrites the current order with an older snapshot
+ok 36 - history never overwrites the current order with an older snapshot
   ---
-  duration_ms: 93.788
+  duration_ms: 6.97775
   type: 'test'
   ...
 # Subtest: a lost creation response retains the same UUID idempotency key for retry
-ok 33 - a lost creation response retains the same UUID idempotency key for retry
+ok 37 - a lost creation response retains the same UUID idempotency key for retry
   ---
-  duration_ms: 13.3098
+  duration_ms: 2.264292
   type: 'test'
   ...
 # Subtest: repeated create clicks while a request is pending issue only one request
-ok 34 - repeated create clicks while a request is pending issue only one request
+ok 38 - repeated create clicks while a request is pending issue only one request
   ---
-  duration_ms: 5.4347
+  duration_ms: 1.055209
   type: 'test'
   ...
 # Subtest: HTTP 200 with MATCHING after a failed assignment is not treated as a driver current order
-ok 35 - HTTP 200 with MATCHING after a failed assignment is not treated as a driver current order
+ok 39 - HTTP 200 with MATCHING after a failed assignment is not treated as a driver current order
   ---
-  duration_ms: 4.04
+  duration_ms: 0.884917
   type: 'test'
   ...
 # Subtest: 202 ASSIGNING retains a real pending order without enabling trip progression
-ok 36 - 202 ASSIGNING retains a real pending order without enabling trip progression
+ok 40 - 202 ASSIGNING retains a real pending order without enabling trip progression
   ---
-  duration_ms: 3.647
+  duration_ms: 0.785834
   type: 'test'
   ...
 # Subtest: closing new offers while busy preserves the trip and still allows finishing with actual meters
-ok 37 - closing new offers while busy preserves the trip and still allows finishing with actual meters
+ok 41 - closing new offers while busy preserves the trip and still allows finishing with actual meters
   ---
-  duration_ms: 5.7249
+  duration_ms: 1.14425
   type: 'test'
   ...
 # Subtest: an invalid final distance never submits a finish request
-ok 38 - an invalid final distance never submits a finish request
+ok 42 - an invalid final distance never submits a finish request
   ---
-  duration_ms: 2.1138
+  duration_ms: 0.417
   type: 'test'
   ...
 # Subtest: an old projection 403 cannot clear a pending assignment while driver occupation exists
-ok 39 - an old projection 403 cannot clear a pending assignment while driver occupation exists
+ok 43 - an old projection 403 cannot clear a pending assignment while driver occupation exists
   ---
-  duration_ms: 5.8733
+  duration_ms: 1.149833
   type: 'test'
   ...
 # Subtest: a CLAIMED offer prevents premature clearing even before occupation is visible
-ok 40 - a CLAIMED offer prevents premature clearing even before occupation is visible
+ok 44 - a CLAIMED offer prevents premature clearing even before occupation is visible
   ---
-  duration_ms: 4.3988
+  duration_ms: 0.8905
   type: 'test'
   ...
 # Subtest: unavailable offer or driver data cannot be mistaken for a failed assignment
-ok 41 - unavailable offer or driver data cannot be mistaken for a failed assignment
+ok 45 - unavailable offer or driver data cannot be mistaken for a failed assignment
   ---
-  duration_ms: 9.1723
+  duration_ms: 1.400667
   type: 'test'
   ...
 # Subtest: two complete checks of no ownership, occupation or active offer recover a rejected assignment
-ok 42 - two complete checks of no ownership, occupation or active offer recover a rejected assignment
+ok 46 - two complete checks of no ownership, occupation or active offer recover a rejected assignment
   ---
-  duration_ms: 4.5546
+  duration_ms: 0.790916
   type: 'test'
   ...
 # Subtest: polling never overlaps even if a scheduled or manual refresh fires during a request
-ok 43 - polling never overlaps even if a scheduled or manual refresh fires during a request
+ok 47 - polling never overlaps even if a scheduled or manual refresh fires during a request
   ---
-  duration_ms: 3.1116
+  duration_ms: 0.539583
   type: 'test'
   ...
 # Subtest: a response arriving after logout cannot restore the previous actor or order
-ok 44 - a response arriving after logout cannot restore the previous actor or order
+ok 48 - a response arriving after logout cannot restore the previous actor or order
   ---
-  duration_ms: 3.5224
+  duration_ms: 0.777792
   type: 'test'
   ...
 # Subtest: a slower estimate response cannot replace the quote for a newer selection
-ok 45 - a slower estimate response cannot replace the quote for a newer selection
+ok 49 - a slower estimate response cannot replace the quote for a newer selection
   ---
-  duration_ms: 3.7239
+  duration_ms: 0.675458
   type: 'test'
   ...
 # Subtest: Gateway HTTP boundary and service routing
     # Subtest: health is local and public accounts contain no authentication secrets
     ok 1 - health is local and public accounts contain no authentication secrets
       ---
-      duration_ms: 31.9623
+      duration_ms: 3.81775
       type: 'test'
       ...
     # Subtest: login issues shared signed tokens and role checks reject unauthenticated or wrong-role requests
     ok 2 - login issues shared signed tokens and role checks reject unauthenticated or wrong-role requests
       ---
-      duration_ms: 15.406
+      duration_ms: 4.557959
       type: 'test'
       ...
     # Subtest: public paths reach the correct backend and only allowed headers cross the boundary
     ok 3 - public paths reach the correct backend and only allowed headers cross the boundary
       ---
-      duration_ms: 35.4165
+      duration_ms: 8.162709
       type: 'test'
       ...
     # Subtest: lagging projections and business errors preserve status, query string and JSON body
     ok 4 - lagging projections and business errors preserve status, query string and JSON body
       ---
-      duration_ms: 8.2839
+      duration_ms: 1.49625
       type: 'test'
       ...
     # Subtest: internal routes, unknown assets and path traversal are inaccessible
     ok 5 - internal routes, unknown assets and path traversal are inaccessible
       ---
-      duration_ms: 15.0334
+      duration_ms: 2.854042
       type: 'test'
       ...
     # Subtest: frontend assets are local, version-pinned, correctly typed and protected by a CSP
     ok 6 - frontend assets are local, version-pinned, correctly typed and protected by a CSP
       ---
-      duration_ms: 109.607
+      duration_ms: 4.454916
       type: 'test'
       ...
     # Subtest: invalid JSON is rejected before being proxied
     ok 7 - invalid JSON is rejected before being proxied
       ---
-      duration_ms: 5.9591
+      duration_ms: 1.4745
       type: 'test'
       ...
-    1..7
-ok 46 - Gateway HTTP boundary and service routing
+    # Subtest: non-object JSON, invalid UTF-8 and oversized bodies never reach a backend
+    ok 8 - non-object JSON, invalid UTF-8 and oversized bodies never reach a backend
+      ---
+      duration_ms: 2.277125
+      type: 'test'
+      ...
+    1..8
+ok 50 - Gateway HTTP boundary and service routing
   ---
-  duration_ms: 232.1935
+  duration_ms: 30.20475
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:41.885Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"439a00d6eada895ab3196d1262d8d386","span_id":"0300781a997af628","instance_id":"query-0","address":"127.0.0.1","port":58547}
-{"time":"2026-12-10T11:52:41.885Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"439a00d6eada895ab3196d1262d8d386","span_id":"0300781a997af628","request_id":"dcb86537-95c1-450e-b060-e077dd8ba6ab","method":"PUT","path":"/v1/instances/query-0","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:41.887Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"74f69a3a38801a3b64b52d4a9811bd03","span_id":"19d919be8e6fc908","instance_id":"query-1","address":"127.0.0.1","port":58548}
-{"time":"2026-12-10T11:52:41.887Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"74f69a3a38801a3b64b52d4a9811bd03","span_id":"19d919be8e6fc908","request_id":"c937f2b4-90df-47f9-8e48-4e5b4ffaa272","method":"PUT","path":"/v1/instances/query-1","status":200,"duration_ms":0}
-{"time":"2026-12-10T11:52:41.903Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_deregistered","message":"instance_deregistered","trace_id":"31b64d4a1f0e00e448cbcebf4b68b9d7","span_id":"ea982f473dc85430","instance_id":"query-0"}
-{"time":"2026-12-10T11:52:41.903Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"31b64d4a1f0e00e448cbcebf4b68b9d7","span_id":"ea982f473dc85430","request_id":"cecae0e1-43a4-4fde-b260-8af5579e3238","method":"DELETE","path":"/v1/instances/query-0","status":200,"duration_ms":1}
 # Subtest: Gateway: routes /api/orders by service discovery and fails over between read replicas
-ok 47 - Gateway: routes /api/orders by service discovery and fails over between read replicas
+ok 51 - Gateway: routes /api/orders by service discovery and fails over between read replicas
   ---
-  duration_ms: 1852.5809
+  duration_ms: 1815.280791
+  type: 'test'
+  ...
+# Subtest: HTTP: UTF-8 characters split between TCP chunks survive JSON parsing
+ok 52 - HTTP: UTF-8 characters split between TCP chunks survive JSON parsing
+  ---
+  duration_ms: 43.905208
+  type: 'test'
+  ...
+# Subtest: HTTP: oversized streaming bodies return a JSON 413 instead of resetting the connection
+ok 53 - HTTP: oversized streaming bodies return a JSON 413 instead of resetting the connection
+  ---
+  duration_ms: 23.059208
+  type: 'test'
+  ...
+# Subtest: HTTP: malformed percent encoding is a client error
+ok 54 - HTTP: malformed percent encoding is a client error
+  ---
+  duration_ms: 2.268083
+  type: 'test'
+  ...
+# Subtest: HTTP: invalid UTF-8 and non-object JSON are rejected
+ok 55 - HTTP: invalid UTF-8 and non-object JSON are rejected
+  ---
+  duration_ms: 108.633875
   type: 'test'
   ...
 # Subtest: Tracing: W3C traceparent parsing, parent inheritance and trace id response header
-ok 48 - Tracing: W3C traceparent parsing, parent inheritance and trace id response header
+ok 56 - Tracing: W3C traceparent parsing, parent inheritance and trace id response header
   ---
-  duration_ms: 8.07
+  duration_ms: 3.651125
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:43.784Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"order-metrics","event_id":"seed-metrics","version":3,"applied":true}
 # Subtest: Metrics: counters, histograms and HTTP /metrics exposition
-ok 49 - Metrics: counters, histograms and HTTP /metrics exposition
+ok 57 - Metrics: counters, histograms and HTTP /metrics exposition
   ---
-  duration_ms: 22.4639
+  duration_ms: 20.7485
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:43.789Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"b2cd665b6756a0dc39b956abce0b9171","span_id":"3f0edc9ae8a02008","order_id":"order-metrics","result":"full","partial":false,"driver_id":"driver-1","duration_ms":1}
 # Subtest: Order-query business metrics: full query and SLO outcome are recorded
-ok 50 - Order-query business metrics: full query and SLO outcome are recorded
+ok 58 - Order-query business metrics: full query and SLO outcome are recorded
   ---
-  duration_ms: 43.5477
+  duration_ms: 11.950584
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:43.829Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"fault_changed","message":"fault_changed","trace_id":"b3261b42d8703b96bf7db0afee41f177","span_id":"6a3edc286fd3bf3f","delay_ms":120,"fail":false}
-{"time":"2026-12-10T11:52:43.830Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"b3261b42d8703b96bf7db0afee41f177","span_id":"6a3edc286fd3bf3f","request_id":"751409cf-8995-46c0-9285-74a0518d670f","method":"POST","path":"/internal/fault","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:43.957Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"fault_changed","message":"fault_changed","trace_id":"f1a9d3cd795c83bf21265d78349dcaa7","span_id":"9abc6e69689f713e","delay_ms":120,"fail":true}
-{"time":"2026-12-10T11:52:43.957Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"f1a9d3cd795c83bf21265d78349dcaa7","span_id":"9abc6e69689f713e","request_id":"a4dc4184-2384-45d7-84ec-701fe2936bf5","method":"POST","path":"/internal/fault","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:44.093Z","level":"error","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action"
-:"request_error","message":"司机资料服务模拟故障","trace_id":"853907fa00b339fec8ac58fbfa2c304d","span_id":"44eac2e427969aed","req
-uest_id":"270880a8-b2bf-4980-a3d7-f72fbc2dcacf","method":"GET","path":"/internal/drivers/driver-1","status":500,"code":
-"DRIVER_FAULT","duration_ms":135}
-{"time":"2026-12-10T11:52:44.096Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"fault_changed","message":"fault_changed","trace_id":"b28f229d4166314b015e4227b818b738","span_id":"c4f7fb09ca6276a5","delay_ms":0,"fail":false}
-{"time":"2026-12-10T11:52:44.096Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"b28f229d4166314b015e4227b818b738","span_id":"c4f7fb09ca6276a5","request_id":"8b85fc02-bf2d-4eeb-a91b-f7af9e96e6d2","method":"POST","path":"/internal/fault","status":200,"duration_ms":1}
 # Subtest: Driver fault switch: delay and failure are applied only to the profile dependency
-ok 51 - Driver fault switch: delay and failure are applied only to the profile dependency
+ok 59 - Driver fault switch: delay and failure are applied only to the profile dependency
   ---
-  duration_ms: 298.5282
+  duration_ms: 260.540083
   type: 'test'
   ...
 # Subtest: Gateway exposes Prometheus metrics without authentication
-ok 52 - Gateway exposes Prometheus metrics without authentication
+ok 60 - Gateway exposes Prometheus metrics without authentication
   ---
-  duration_ms: 8.4681
+  duration_ms: 7.051667
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.143Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"7d3a4d74d862de32a38e6d42635eceb3","span_id":"1e003997f6131cc9","request_id":"4e2b4a3f-d093-4bea-8da2-ad6abd01c65e","method":"POST","path":"/orders","status":201,"order_id":"ord_4f4fd720-7e48-4738-a276-277ca205deab","duration_ms":3}
-{"time":"2026-12-10T11:52:44.146Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"请先选择账号登录","trace_id":"c7f9bece622adda1f976491b0a2da4ec","span_id":"06fba136d6e082a8","request
-_id":"e93cc5c4-59c9-438c-a6fd-8db70124b1fc","method":"POST","path":"/orders","status":401,"code":"UNAUTHORIZED","durati
-on_ms":0}
-{"time":"2026-12-10T11:52:44.148Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"只能操作自己的订单","trace_id":"2dc75378e5e2adedb64cfecb64a2d6ab","span_id":"4d5f686b9ebca35d","reques
-t_id":"c2e6aa6d-e7e1-4428-88cd-d71519ad3302","method":"POST","path":"/orders/ord_4f4fd720-7e48-4738-a276-277ca205deab/c
-ancel","status":403,"code":"NOT_YOUR_ORDER","duration_ms":1}
-{"time":"2026-12-10T11:52:44.149Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"只能处理自己承接的订单","trace_id":"dff0467b9d7577f01de6b4b7209ed018","span_id":"56b3640ece411b08","requ
-est_id":"27023af9-18da-4793-81f0-a7963fa38fe3","method":"POST","path":"/orders/ord_4f4fd720-7e48-4738-a276-277ca205deab
-/start","status":403,"code":"NOT_YOUR_ORDER","duration_ms":1}
-{"time":"2026-12-10T11:52:44.151Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"内部调用认证失败","trace_id":"90d085e0f0b139abd5ff7f04b9218b91","span_id":"7b08cb93d8e6dfd0","request
-_id":"1c108d1d-b536-449d-89f2-eb4b374961c1","method":"GET","path":"/internal/orders/ord_4f4fd720-7e48-4738-a276-277ca20
-5deab","status":401,"code":"UNAUTHORIZED","duration_ms":0}
+# Subtest: SLI: each pending, missing, invalid, limited and unready detail counts once, current orders excluded
+ok 61 - SLI: each pending, missing, invalid, limited and unready detail counts once, current orders excluded
+  ---
+  duration_ms: 19.323083
+  type: 'test'
+  ...
+# Subtest: SLI: a complete result slower than one second remains full but misses the objective
+ok 62 - SLI: a complete result slower than one second remains full but misses the objective
+  ---
+  duration_ms: 1065.646375
+  type: 'test'
+  ...
+# Subtest: SLI: a failed call that opens the circuit differs from a short-circuited query, even with HTTP 200
+ok 63 - SLI: a failed call that opens the circuit differs from a short-circuited query, even with HTTP 200
+  ---
+  duration_ms: 20.674667
+  type: 'test'
+  ...
+# Subtest: Tracing: concurrent gateway requests propagate independent W3C contexts to order-query
+ok 64 - Tracing: concurrent gateway requests propagate independent W3C contexts to order-query
+  ---
+  duration_ms: 4.74375
+  type: 'test'
+  ...
 # Subtest: Component: authenticated create, isolated DB persistence, transactional outbox and permissions
-ok 53 - Component: authenticated create, isolated DB persistence, transactional outbox and permissions
+ok 65 - Component: authenticated create, isolated DB persistence, transactional outbox and permissions
   ---
-  duration_ms: 47.8889
+  duration_ms: 8.449083
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.187Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"03eb22f3156e7ebbf524ae116eeba83d","span_id":"d60990f8f1faa5d8","request_id":"b5b1b733-59e0-4ff2-817d-0e41433c1354","method":"POST","path":"/orders","status":201,"order_id":"ord_8ffc6284-b673-47a8-8223-9ffc34053eea","duration_ms":2}
-{"time":"2026-12-10T11:52:44.190Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"7585891f40596dff7dc961de5277b0b1","span_id":"168d109bcf0f5496","request_id":"b9c6b488-7cf1-4c6d-b143-28a6c5dd2e1f","method":"POST","path":"/orders","status":201,"order_id":"ord_8ffc6284-b673-47a8-8223-9ffc34053eea","duration_ms":1}
-{"time":"2026-12-10T11:52:44.191Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"同一请求标识不能用于不同的叫车内容","trace_id":"a993829f569aa1d7003c2dd090800a59","span_id":"83d1ab4ef163202e"
-,"request_id":"f81eeb20-d751-45dc-ad69-fe2d87b5f8f2","method":"POST","path":"/orders","status":409,"code":"IDEMPOTENCY_
-CONFLICT","duration_ms":1}
-{"time":"2026-12-10T11:52:44.195Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"你已有进行中的叫车或行程","trace_id":"1ce19c57c84309acb75df260f69c0c86","span_id":"269ea563590b9f52","req
-uest_id":"b4ab9dc1-ed7a-45bb-88bc-1f6b111e2e1f","method":"POST","path":"/orders","status":409,"code":"ACTIVE_ORDER_EXIS
-TS","duration_ms":1}
-{"time":"2026-12-10T11:52:44.198Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"d8a293fb56a398d685f99a688c98a360","span_id":"98bd9030b9dfb793","request_id":"2bbbef1c-497d-45d3-a293-b24d07a81116","method":"POST","path":"/orders/ord_8ffc6284-b673-47a8-8223-9ffc34053eea/cancel","status":200,"order_id":"ord_8ffc6284-b673-47a8-8223-9ffc34053eea","duration_ms":2}
-{"time":"2026-12-10T11:52:44.202Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"64543007a6ca5ff1f5bbfe594eef7acf","span_id":"216e937c89c5afc9","request_id":"1c407d95-5445-4160-9b12-5970507723c7","method":"POST","path":"/orders","status":201,"order_id":"ord_9fb37b70-326a-4c39-8259-d47275626198","duration_ms":3}
 # Subtest: Component: request key replay creates one order and a new key cannot bypass one active order
-ok 54 - Component: request key replay creates one order and a new key cannot bypass one active order
+ok 66 - Component: request key replay creates one order and a new key cannot bypass one active order
   ---
-  duration_ms: 47.7912
+  duration_ms: 6.551583
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.263Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"c91f5633a6ebbada92a73b6868298edd","span_id":"c0e87863873e1af3","request_id":"0d07dff2-b09c-4576-ad10-038511330950","method":"POST","path":"/orders","status":201,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":27}
-{"time":"2026-12-10T11:52:44.270Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","trace_id":"762676e04f97955a5e6baf1863fb120b","span_id":"89b86d395cf02a18","order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","job_id":"reserve:asg_0e6242fb-4549-401d-a5cb-45180386bc7d","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:44.270Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"762676e04f97955a5e6baf1863fb120b","span_id":"89b86d395cf02a18","request_id":"f86b29a1-27a3-4473-9f83-d271ecb42a40","method":"POST","path":"/internal/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/accept","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":5}
-{"time":"2026-12-10T11:52:44.273Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"d9b51ba0ebf076ad5cc507195a7ff4b3","span_id":"6038346c5c41e0b9","request_id":"aab8b9bf-3afc-4810-a53c-07f03f1fdd6c","method":"POST","path":"/internal/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/accept","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":1}
-{"time":"2026-12-10T11:52:44.275Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"请先确认到达上车点，再开始行程","trace_id":"f52ddba620d1e91c64745eb014f5f26b","span_id":"a960ad4ee6bac8db","
-request_id":"3601c68f-2bd3-4fc8-884d-c45bfb1db9db","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f
-8e47/start","status":409,"code":"INVALID_STATE","duration_ms":1}
-{"time":"2026-12-10T11:52:44.280Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"2b4ad31f726b9c049e8b26f6defc66e3","span_id":"0b1d83d5cd5db45d","request_id":"a98fe176-c2be-41c1-94f2-aa2fc5f99e47","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/arrive","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":3}
-{"time":"2026-12-10T11:52:44.284Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"1b63d308abaebfbebc890b6e2dbccd4e","span_id":"beb58b481ca20445","request_id":"a95ea64d-10a7-4bb0-b0cd-17fb3bec7c18","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/start","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":3}
-{"time":"2026-12-10T11:52:44.286Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"21d6a5f1b5143b5a64776445a1857e2a","span_id":"ffb205df9b04adb5","request_id":"61e47838-ecdc-434d-b030-f47de9d6b869","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/start","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":1}
-{"time":"2026-12-10T11:52:44.287Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"行程已开始，不能普通取消","trace_id":"2c68a84909b8a9f2d19821efe1c211ff","span_id":"de45d7e7cff3050f","req
-uest_id":"7c34c003-cb2a-4782-acd0-2ee9f09f507c","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e4
-7/cancel","status":409,"code":"TRIP_ALREADY_STARTED","duration_ms":1}
-{"time":"2026-12-10T11:52:44.292Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"b3b9627c796234f5d285dabe9d676ec6","span_id":"227dcb6f5faa422f","request_id":"ac8e4f04-5571-477d-87fe-41a5326cf907","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/finish","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":3}
-{"time":"2026-12-10T11:52:44.296Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"97cdc5574ea5261f8b2daa6e4a9ad95f","span_id":"aaa4d05cb7e2184c","request_id":"3a5084ac-2804-4bb5-8919-f9a20b078aa6","method":"POST","path":"/orders/ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47/finish","status":200,"order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","duration_ms":1}
-{"time":"2026-12-10T11:52:44.300Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","job_id":"resolve:asg_0e6242fb-4549-401d-a5cb-45180386bc7d:ACCEPTED","type":"RESOLVE_OFFER"}
-{"time":"2026-12-10T11:52:44.302Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_retry","message":"job_retry","order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","job_id":"release:asg_0e6242fb-4549-401d-a5cb-45180386bc7d","code":"DRIVER_DOWN","attempt":1}
-{"time":"2026-12-10T11:52:44.334Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_7268b10a-7864-4d1b-a9db-ea51dd9f8e47","job_id":"release:asg_0e6242fb-4549-401d-a5cb-45180386bc7d","type":"RELEASE_DRIVER"}
 # Subtest: Component: lifecycle retries preserve timestamps and fare; failed release resumes after restart
-ok 55 - Component: lifecycle retries preserve timestamps and fare; failed release resumes after restart
+ok 67 - Component: lifecycle retries preserve timestamps and fare; failed release resumes after restart
   ---
-  duration_ms: 129.7467
+  duration_ms: 10.55425
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.367Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"cf4b1bc6d093743fc92bbaaeb856a422","span_id":"cbd61a220b4c7c8d","request_id":"74224565-c4a6-49c7-b11d-260c34370678","method":"POST","path":"/orders","status":201,"order_id":"ord_6dad2949-1010-433c-b197-5419090fb337","duration_ms":3}
-{"time":"2026-12-10T11:52:44.373Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_retry","message":"job_retry","trace_id":"97678f6243435093dfad2c2a61498155","span_id":"df4bb28e7505008f","order_id":"ord_6dad2949-1010-433c-b197-5419090fb337","job_id":"reserve:asg_b8a66920-8fc4-4f22-ae9e-d16b84eac9a3","code":"RESPONSE_LOST","attempt":1}
-{"time":"2026-12-10T11:52:44.373Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"97678f6243435093dfad2c2a61498155","span_id":"df4bb28e7505008f","request_id":"fe7ef53f-e585-4a0c-bdc7-657a628e657a","method":"POST","path":"/internal/orders/ord_6dad2949-1010-433c-b197-5419090fb337/accept","status":202,"order_id":"ord_6dad2949-1010-433c-b197-5419090fb337","duration_ms":4}
-{"time":"2026-12-10T11:52:44.387Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_6dad2949-1010-433c-b197-5419090fb337","job_id":"reserve:asg_b8a66920-8fc4-4f22-ae9e-d16b84eac9a3","type":"RESERVE_DRIVER"}
 # Subtest: Component: lost successful reserve response is retried from persisted progress after restart
-ok 56 - Component: lost successful reserve response is retried from persisted progress after restart
+ok 68 - Component: lost successful reserve response is retried from persisted progress after restart
   ---
-  duration_ms: 62.4637
+  duration_ms: 4.89575
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.429Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"389b4924a6200e3a3e85ddde2eb184d9","span_id":"973f5e01f027d941","request_id":"0a549b5a-02b8-4949-b392-1052c9c499a2","method":"POST","path":"/orders","status":201,"order_id":"ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d","duration_ms":3}
-{"time":"2026-12-10T11:52:44.437Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"b39f0774bafcb5c69ca72718fcb8fff7","span_id":"99bfde40409d2784","request_id":"ef84762f-5eb9-4c29-994a-bcc07e0b9dae","method":"POST","path":"/orders/ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d/cancel","status":200,"order_id":"ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d","duration_ms":2}
-{"time":"2026-12-10T11:52:44.439Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","trace_id":"2366056722e9986ad70c1e1e354b0070","span_id":"3889c4c33824be13","order_id":"ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d","job_id":"reserve:asg_6efc0fb4-d2f5-4dba-a764-482f16a4c586","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:44.440Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"2366056722e9986ad70c1e1e354b0070","span_id":"3889c4c33824be13","request_id":"f05e6256-cb83-43fb-aece-c921a66d8fcb","method":"POST","path":"/internal/orders/ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d/accept","status":200,"order_id":"ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d","duration_ms":9}
-{"time":"2026-12-10T11:52:44.444Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_a4a18eb8-fdc7-4a1d-9d97-c0a6d929987d","job_id":"release:asg_6efc0fb4-d2f5-4dba-a764-482f16a4c586","type":"RELEASE_DRIVER"}
 # Subtest: Component: cancelling while reservation is in flight wins over late order confirmation
-ok 57 - Component: cancelling while reservation is in flight wins over late order confirmation
+ok 69 - Component: cancelling while reservation is in flight wins over late order confirmation
   ---
-  duration_ms: 60.2395
+  duration_ms: 4.359167
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.503Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"9453a0b83173bfaa8ea92152c3e61a73","span_id":"8c68298fa8b2bf2c","request_id":"da63de02-3c53-404b-a9c8-d90c170b9027","method":"POST","path":"/orders","status":201,"order_id":"ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b","duration_ms":3}
-{"time":"2026-12-10T11:52:44.509Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","trace_id":"2db62d8b68b8902770fc44726e222f63","span_id":"260ef385e4b9ffea","order_id":"ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b","job_id":"reserve:asg_2fd55280-b511-49d9-9601-c95e17600df0","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:44.510Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"2db62d8b68b8902770fc44726e222f63","span_id":"260ef385e4b9ffea","request_id":"09c63a37-be33-438d-a475-ebf41b9bb5e5","method":"POST","path":"/internal/orders/ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b/accept","status":200,"order_id":"ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b","duration_ms":5}
-{"time":"2026-12-10T11:52:44.514Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b","job_id":"release:asg_2fd55280-b511-49d9-9601-c95e17600df0","type":"RELEASE_DRIVER"}
-{"time":"2026-12-10T11:52:44.516Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","order_id":"ord_626e5d9e-5e4d-4e74-99e5-e8a036a70d1b","job_id":"resolve:asg_2fd55280-b511-49d9-9601-c95e17600df0:FAILED","type":"RESOLVE_OFFER"}
 # Subtest: Component: a rejected driver reservation restores matching with persisted compensation
-ok 58 - Component: a rejected driver reservation restores matching with persisted compensation
+ok 70 - Component: a rejected driver reservation restores matching with persisted compensation
   ---
-  duration_ms: 68.729
+  duration_ms: 4.071833
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.570Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"2ed3d4b92de8f04a6deaa418dc9c81ee","span_id":"2c62bc497deecd08","request_id":"4a0f015f-a0db-40b2-bd68-7765e7101c9c","method":"POST","path":"/orders","status":201,"order_id":"ord_ec111232-bcfe-4b55-8878-6e85ecfefd03","duration_ms":3}
-{"time":"2026-12-10T11:52:44.581Z","level":"error","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":
-"request_error","message":"simulated disk transaction failure","trace_id":"03e9641696fa3da41fa179e14a5c6937","span_id":
-"aa8c6454fd4153c0","request_id":"a3c826d3-dd62-487f-8e10-0cd35d2010b1","method":"POST","path":"/orders/ord_ec111232-bcf
-e-4b55-8878-6e85ecfefd03/cancel","status":500,"code":"ERR_SQLITE_ERROR","duration_ms":2}
 # Subtest: Component: database rollback prevents state without its outbox event
-ok 59 - Component: database rollback prevents state without its outbox event
+ok 71 - Component: database rollback prevents state without its outbox event
   ---
-  duration_ms: 57.4262
+  duration_ms: 2.822917
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.618Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"6cfca9533bf69a8fe8f0c19ad99ba266","span_id":"1099217e11f837eb","request_id":"5fe6bad8-4ebc-42d9-8e5e-e3456d871cef","method":"POST","path":"/orders","status":201,"order_id":"ord_01a01733-0952-4ad7-a267-2985c1a59d45","duration_ms":3}
-{"time":"2026-12-10T11:52:44.627Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"job_done","message":"job_done","trace_id":"abc8498db075cd403521097b560f0987","span_id":"3f1ed5ce34152ffb","order_id":"ord_01a01733-0952-4ad7-a267-2985c1a59d45","job_id":"reserve:asg_a9237793-c5e1-4ea0-83a3-458ab4277db3","type":"RESERVE_DRIVER"}
-{"time":"2026-12-10T11:52:44.628Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"abc8498db075cd403521097b560f0987","span_id":"3f1ed5ce34152ffb","request_id":"cfcb6b0f-b4eb-40d8-b1d3-57fcb4b63785","method":"POST","path":"/internal/orders/ord_01a01733-0952-4ad7-a267-2985c1a59d45/accept","status":200,"order_id":"ord_01a01733-0952-4ad7-a267-2985c1a59d45","duration_ms":6}
-{"time":"2026-12-10T11:52:44.632Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"37f58e78b952b2c662e6c8c68e07a561","span_id":"f3ce6d8486ad1f4a","request_id":"4cabf8cf-0881-4afb-9f5e-b74c2b203c05","method":"POST","path":"/orders/ord_01a01733-0952-4ad7-a267-2985c1a59d45/arrive","status":200,"order_id":"ord_01a01733-0952-4ad7-a267-2985c1a59d45","duration_ms":3}
-{"time":"2026-12-10T11:52:44.636Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"78b17197ab8ce2a80b473947bb84e6e9","span_id":"122767075a14f554","request_id":"ebcd4796-13b6-4bb2-9f05-cef247a99126","method":"POST","path":"/orders/ord_01a01733-0952-4ad7-a267-2985c1a59d45/cancel","status":200,"order_id":"ord_01a01733-0952-4ad7-a267-2985c1a59d45","duration_ms":3}
-{"time":"2026-12-10T11:52:44.638Z","level":"warn","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"
-request_error","message":"请先确认到达上车点，再开始行程","trace_id":"66d828ee36a18248c581ddd41507db5a","span_id":"0da716ebf682d384","
-request_id":"5a5e6c43-2d13-4682-8319-8b723bc23868","method":"POST","path":"/orders/ord_01a01733-0952-4ad7-a267-2985c1a5
-9d45/start","status":409,"code":"INVALID_STATE","duration_ms":1}
-{"time":"2026-12-10T11:52:44.668Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-5","version":5,"applied":true}
-{"time":"2026-12-10T11:52:44.670Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-1","version":1,"applied":false}
-{"time":"2026-12-10T11:52:44.672Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-3","version":3,"applied":false}
 # Subtest: Component: concurrent cancel and start yield exactly one legal outcome
-ok 60 - Component: concurrent cancel and start yield exactly one legal outcome
+ok 72 - Component: concurrent cancel and start yield exactly one legal outcome
   ---
-  duration_ms: 55.8679
+  duration_ms: 4.531708
   type: 'test'
   ...
 # Subtest: Order aggregate preserves the full lifecycle and first effective timestamps
-ok 61 - Order aggregate preserves the full lifecycle and first effective timestamps
+ok 73 - Order aggregate preserves the full lifecycle and first effective timestamps
   ---
-  duration_ms: 0.8144
+  duration_ms: 0.091834
   type: 'test'
   ...
 # Subtest: Order enforces owner, assigned driver, and state restrictions
-ok 62 - Order enforces owner, assigned driver, and state restrictions
+ok 74 - Order enforces owner, assigned driver, and state restrictions
   ---
-  duration_ms: 0.7864
+  duration_ms: 0.118541
   type: 'test'
   ...
 # Subtest: Cancellation remains allowed after acceptance and arrival, never after boarding
-ok 63 - Cancellation remains allowed after acceptance and arrival, never after boarding
+ok 75 - Cancellation remains allowed after acceptance and arrival, never after boarding
   ---
-  duration_ms: 0.6221
+  duration_ms: 0.0835
   type: 'test'
   ...
 # Subtest: Cancelled assignment cannot be revived by a late confirmation
-ok 64 - Cancelled assignment cannot be revived by a late confirmation
+ok 76 - Cancelled assignment cannot be revived by a late confirmation
   ---
-  duration_ms: 0.2365
+  duration_ms: 0.045041
   type: 'test'
   ...
 # Subtest: Only the current assignment can succeed or be rejected
-ok 65 - Only the current assignment can succeed or be rejected
+ok 77 - Only the current assignment can succeed or be rejected
   ---
-  duration_ms: 0.1988
+  duration_ms: 0.036584
   type: 'test'
   ...
 # Subtest: Aggregate rejects invalid fare values and does not alter metering
-ok 66 - Aggregate rejects invalid fare values and does not alter metering
+ok 78 - Aggregate rejects invalid fare values and does not alter metering
   ---
-  duration_ms: 0.329
+  duration_ms: 0.06925
   type: 'test'
   ...
 # Subtest: Application retries creation with the same operation key without another pricing call
-ok 67 - Application retries creation with the same operation key without another pricing call
+ok 79 - Application retries creation with the same operation key without another pricing call
   ---
-  duration_ms: 1.1629
+  duration_ms: 0.1295
   type: 'test'
   ...
 # Subtest: Application validates quote ownership, expiry, and request identifier before creating
-ok 68 - Application validates quote ownership, expiry, and request identifier before creating
+ok 80 - Application validates quote ownership, expiry, and request identifier before creating
   ---
-  duration_ms: 0.6073
+  duration_ms: 0.0935
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.678Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"c79eb1f726c253bbda666f54da6c01d9","span_id":"6dbb454ed9d87b5b","order_id":"ord-projection","result":"full","partial":false,"driver_id":"driver-1","duration_ms":1}
-{"time":"2026-12-10T11:52:44.690Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"driver_retry","message":"down","trace_id":"f55d9713e7ce613fbeb9d838ece944db","span_id":"a9bc0cd1c57227bc","driver_id":"driver-1","attempt":1,"code":"Error"}
-{"time":"2026-12-10T11:52:44.803Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"driver_fallback","message":"driver_fallback","trace_id":"f55d9713e7ce613fbeb9d838ece944db","span_id":"a9bc0cd1c57227bc","driver_id":"driver-1","attempts":2,"elapsed_ms":113,"circuit":"CLOSED"}
-{"time":"2026-12-10T11:52:44.803Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"f55d9713e7ce613fbeb9d838ece944db","span_id":"a9bc0cd1c57227bc","order_id":"ord-projection","result":"partial","partial":true,"driver_id":"driver-1","duration_ms":114,"attempts":2,"circuit":"CLOSED","warning":"DRIVER_UNAVAILABLE"}
-{"time":"2026-12-10T11:52:44.825Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-3","version":3,"applied":true}
 # Subtest: CQRS: full snapshot events tolerate duplicates, gaps, and older versions after newer state
-ok 69 - CQRS: full snapshot events tolerate duplicates, gaps, and older versions after newer state
+ok 81 - CQRS: full snapshot events tolerate duplicates, gaps, and older versions after newer state
   ---
-  duration_ms: 157.1815
+  duration_ms: 105.803375
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.830Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"021308cdbe8d75b274d91a95c304c50c","span_id":"7467cc9950c19951","order_id":"ord-projection","result":"full","partial":false,"driver_id":"driver-1","duration_ms":0}
-{"time":"2026-12-10T11:52:44.833Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"driver_retry","message":"down","trace_id":"d3ba398295240d0441644f4f9ed90356","span_id":"f0ba25cb1d454909","driver_id":"driver-1","attempt":1,"code":"Error"}
-{"time":"2026-12-10T11:52:44.940Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"driver_fallback","message":"driver_fallback","trace_id":"d3ba398295240d0441644f4f9ed90356","span_id":"f0ba25cb1d454909","driver_id":"driver-1","attempts":2,"elapsed_ms":107,"circuit":"CLOSED"}
-{"time":"2026-12-10T11:52:44.940Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"d3ba398295240d0441644f4f9ed90356","span_id":"f0ba25cb1d454909","order_id":"ord-projection","result":"partial","partial":true,"driver_id":"driver-1","duration_ms":107,"attempts":2,"circuit":"CLOSED","warning":"DRIVER_UNAVAILABLE"}
 # Subtest: CQRS: dependency failure keeps the persisted order and explicitly marks partial response
-ok 70 - CQRS: dependency failure keeps the persisted order and explicitly marks partial response
+ok 82 - CQRS: dependency failure keeps the persisted order and explicitly marks partial response
   ---
-  duration_ms: 139.6334
+  duration_ms: 107.865583
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:44.966Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-1","version":1,"applied":true}
-{"time":"2026-12-10T11:52:44.969Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"0e24c8983e49cd69c0e3b3e953e3dbb6","span_id":"7cbc2576a43dac2a","order_id":"ord-projection","result":"sync_pending","partial":false,"driver_id":null,"duration_ms":0}
-{"time":"2026-12-10T11:52:44.970Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-5","version":5,"applied":true}
-{"time":"2026-12-10T11:52:44.973Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"08dcecf313bb37b6c3a98ec116b38f26","span_id":"5c7b6eeffcce30a3","order_id":"ord-projection","result":"full","partial":false,"driver_id":"driver-1","duration_ms":1}
-{"time":"2026-12-10T11:52:45.002Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"event_projected","message":"event_projected","order_id":"ord-projection","event_id":"evt-3","version":3,"applied":true}
+# Subtest: CQRS: a transient Driver 500 is retried once and returns a complete order
+ok 83 - CQRS: a transient Driver 500 is retried once and returns a complete order
+  ---
+  duration_ms: 108.236083
+  type: 'test'
+  ...
 # Subtest: CQRS: minimum version exposes sync delay without falsifying newer state
-ok 71 - CQRS: minimum version exposes sync delay without falsifying newer state
+ok 84 - CQRS: minimum version exposes sync delay without falsifying newer state
   ---
-  duration_ms: 32.9258
+  duration_ms: 13.626875
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:45.007Z","level":"warn","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","act
-ion":"request_error","message":"只能查询自己的订单","trace_id":"fe75edb934f5b28bd97f6b647d861437","span_id":"fb698185d4764084","
-request_id":"27fa50e2-41e5-414d-94da-96ef56a69b26","method":"GET","path":"/orders/ord-projection","status":403,"code":"
-NOT_YOUR_ORDER","duration_ms":1}
-{"time":"2026-12-10T11:52:45.011Z","level":"warn","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","act
-ion":"request_error","message":"只能查询自己的订单","trace_id":"ddb159c59fdec08ef1d8f87fb5044901","span_id":"35a065cf6fc5cb34","
-request_id":"1da81d36-159b-4250-9037-deca266778e0","method":"GET","path":"/orders/ord-projection","status":403,"code":"
-NOT_YOUR_ORDER","duration_ms":1}
-{"time":"2026-12-10T11:52:45.013Z","level":"info","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","action":"query_result","message":"query_result","trace_id":"293fd90e9893eefb8ade047de799a462","span_id":"6e336a0b566f1618","order_id":"ord-projection","result":"full","partial":false,"driver_id":"driver-1","duration_ms":1}
-{"time":"2026-12-10T11:52:45.020Z","level":"warn","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","act
-ion":"request_error","message":"内部调用认证失败","trace_id":"1b98c11349abc169fb396fd3ecb863da","span_id":"0e730685642b83a0","r
-equest_id":"ce465609-2ed5-45e6-b50d-a48fe7f5cde8","method":"POST","path":"/internal/events","status":401,"code":"UNAUTH
-ORIZED","duration_ms":0}
 # Subtest: CQRS: passenger and driver ownership plus history isolation are enforced at backend
-ok 72 - CQRS: passenger and driver ownership plus history isolation are enforced at backend
+ok 85 - CQRS: passenger and driver ownership plus history isolation are enforced at backend
   ---
-  duration_ms: 45.9259
+  duration_ms: 9.886041
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:45.049Z","level":"warn","service":"order-query","instance":"order-DESKTOP-KAIKQB9-58502","act
-ion":"request_error","message":"订单事件格式不正确","trace_id":"a07c7330affcbc31efc8a05d8594b7b4","span_id":"af8b97d6fa7ccd36","
-request_id":"8b3a4f11-98a5-474c-b006-230439f013be","method":"POST","path":"/internal/events","status":400,"code":"INVAL
-ID_EVENT","duration_ms":1}
 # Subtest: CQRS: malformed event rolls back without consuming its event id
-ok 73 - CQRS: malformed event rolls back without consuming its event id
+ok 86 - CQRS: malformed event rolls back without consuming its event id
   ---
-  duration_ms: 29.5299
+  duration_ms: 4.2145
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:45.062Z","level":"info","service":"order","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"432065c14eebc0b7e20a8a049364952f","span_id":"dee7b7bb31e4c3fa","instance_id":"order-1","address":"127.0.0.1","port":3101}
-{"time":"2026-12-10T11:52:45.062Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"432065c14eebc0b7e20a8a049364952f","span_id":"dee7b7bb31e4c3fa","request_id":"0ae8f372-5cb1-4f95-8768-4b63b1534862","method":"PUT","path":"/v1/instances/order-1","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:45.066Z","level":"warn","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action
-":"request_error","message":"实例 ID 已绑定到其他地址或服务","trace_id":"b3467bfb9c4e59bbd0053ae77dbcf0a3","span_id":"28580d8a9f9504
-72","request_id":"6a210e35-c25f-4b0b-a357-1f43097ccbb9","method":"PUT","path":"/v1/instances/order-1","status":409,"cod
-e":"INSTANCE_CONFLICT","duration_ms":1}
-{"time":"2026-12-10T11:52:45.068Z","level":"warn","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action
-":"request_error","message":"服务名必须是小写字母、数字或连字符，长度 2–41","trace_id":"ac7ccb14f05504ae3798ab72cc384505","span_id":"be379f
-88331b3c2b","request_id":"7c5b38e5-1b03-48b3-9ef6-3cb06c1b452a","method":"PUT","path":"/v1/instances/bad","status":400,
-"code":"INVALID_SERVICE","duration_ms":1}
-{"time":"2026-12-10T11:52:45.070Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_deregistered","message":"instance_deregistered","trace_id":"1201b61890804a92af4205bb4b246d8e","span_id":"48d708b77ea5750d","instance_id":"order-1"}
-{"time":"2026-12-10T11:52:45.070Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"1201b61890804a92af4205bb4b246d8e","span_id":"48d708b77ea5750d","request_id":"f991cdf3-1bec-4ca0-87e5-f73d99e02d60","method":"DELETE","path":"/v1/instances/order-1","status":200,"duration_ms":1}
+# Subtest: CQRS: malformed or mismatched driver profiles explicitly degrade the response
+ok 87 - CQRS: malformed or mismatched driver profiles explicitly degrade the response
+  ---
+  duration_ms: 6.691333
+  type: 'test'
+  ...
+# Subtest: CQRS: a missing occupancy field is not treated as an available driver with no order
+ok 88 - CQRS: a missing occupancy field is not treated as an available driver with no order
+  ---
+  duration_ms: 1.86525
+  type: 'test'
+  ...
+# Subtest: CQRS: driver fallback orders trips by creation time rather than unrelated aggregate versions
+ok 89 - CQRS: driver fallback orders trips by creation time rather than unrelated aggregate versions
+  ---
+  duration_ms: 1.672167
+  type: 'test'
+  ...
+# Subtest: CQRS: only the current half-open probe can complete recovery under concurrent reads
+ok 90 - CQRS: only the current half-open probe can complete recovery under concurrent reads
+  ---
+  duration_ms: 99.844333
+  type: 'test'
+  ...
+# Subtest: CQRS: a failed half-open probe reopens the circuit after one dependency attempt
+ok 91 - CQRS: a failed half-open probe reopens the circuit after one dependency attempt
+  ---
+  duration_ms: 200.523791
+  type: 'test'
+  ...
 # Subtest: Registry: register, refresh, catalog and deregister update discovery results
-ok 74 - Registry: register, refresh, catalog and deregister update discovery results
+ok 92 - Registry: register, refresh, catalog and deregister update discovery results
   ---
-  duration_ms: 19.215
+  duration_ms: 15.356416
   type: 'test'
   ...
-{"time":"2026-12-10T11:52:45.080Z","level":"warn","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action
-":"request_error","message":"内部调用认证失败","trace_id":"70dce1bd0204f965a0674cfc3b1c648a","span_id":"e661562e2325f55d","requ
-est_id":"ca3dea7e-3c03-4fef-a0a7-dfd4b1d56b46","method":"PUT","path":"/v1/instances/x","status":401,"code":"UNAUTHORIZE
-D","duration_ms":1}
-{"time":"2026-12-10T11:52:45.083Z","level":"info","service":"driver","instance":"order-DESKTOP-KAIKQB9-58502","action":"instance_registered","message":"instance_registered","trace_id":"7f169009f1015581fb1ad96c0d9a0fad","span_id":"380877a6f3502e36","instance_id":"stale","address":"127.0.0.1","port":3103}
-{"time":"2026-12-10T11:52:45.084Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"request","message":"request","trace_id":"7f169009f1015581fb1ad96c0d9a0fad","span_id":"380877a6f3502e36","request_id":"2befca77-7384-4553-bc0c-021b1dce5a5f","method":"PUT","path":"/v1/instances/stale","status":200,"duration_ms":1}
-{"time":"2026-12-10T11:52:46.084Z","level":"info","service":"registry","instance":"order-DESKTOP-KAIKQB9-58502","action":"expired","message":"expired","instances":["stale"]}
 # Subtest: Registry: registration requires the internal token and leases expire without heartbeats
-ok 75 - Registry: registration requires the internal token and leases expire without heartbeats
+ok 93 - Registry: registration requires the internal token and leases expire without heartbeats
   ---
-  duration_ms: 1323.1133
+  duration_ms: 1307.532042
   type: 'test'
   ...
-1..75
-# tests 82
+1..93
+# tests 101
 # suites 0
-# pass 82
+# pass 101
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 9138.4424
+# duration_ms 6816.11525

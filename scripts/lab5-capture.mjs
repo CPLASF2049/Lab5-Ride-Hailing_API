@@ -1,20 +1,31 @@
 import { spawn } from 'node:child_process';
-import { mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const browserPath = process.env.BROWSER_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const grafana = process.env.GRAFANA_URL || 'http://127.0.0.1:3000';
+if (existsSync(path.join(root, '.env'))) process.loadEnvFile(path.join(root, '.env'));
+const stage = process.argv[2] || 'recovery';
+if (!['baseline', 'fault', 'recovery', 'explore'].includes(stage)) throw new Error('Use baseline, fault, recovery or explore');
+const browserPath = process.env.BROWSER_PATH || [
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome', '/usr/bin/chromium',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+].find(existsSync);
+if (!browserPath) throw new Error('Set BROWSER_PATH to a Chrome or Edge executable');
+const grafana = process.env.GRAFANA_URL || 'http://127.0.0.1:' + (process.env.GRAFANA_PORT || 3000);
 const port = Number(process.env.BROWSER_DEBUG_PORT || 9333);
-const runtime = path.join(root, '.runtime', `grafana-shot-${process.pid}`);
-const output = path.join(root, 'docs', 'images');
-mkdirSync(runtime, { recursive: true });
+const output = path.resolve(root, process.env.LAB5_IMAGE_DIR || '.runtime/lab5/images');
+const evidence = path.resolve(root, process.env.LAB5_EVIDENCE_DIR || '.runtime/lab5');
 mkdirSync(output, { recursive: true });
+mkdirSync(path.join(root, '.runtime'), { recursive: true });
+const runtime = mkdtempSync(path.join(root, '.runtime', 'grafana-shot-'));
 const logFile = openSync(path.join(runtime, 'edge.log'), 'a');
 const browser = spawn(browserPath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', `--remote-debugging-port=${port}`, `--user-data-dir=${path.join(runtime, 'profile')}`, 'about:blank'], { stdio: ['ignore', logFile, logFile], windowsHide: true });
 
+closeSync(logFile);
+const exited = new Promise(resolve => browser.once('close', resolve));
 let socket; let seq = 0; const pending = new Map();
 function command(method, params = {}, sessionId) {
   return new Promise((resolve, reject) => {
@@ -39,7 +50,7 @@ async function shot(url, file, waitMs, readyExpression, clickText) {
   const { sessionId } = await command('Target.attachToTarget', { targetId, flatten: true });
   await command('Runtime.enable', {}, sessionId);
   await command('Page.enable', {}, sessionId);
-  await command('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false }, sessionId);
+  await command('Emulation.setDeviceMetricsOverride', { width: 1600, height: file.includes('dashboard') ? 1126 : 1000, deviceScaleFactor: 1, mobile: false }, sessionId);
   await command('Page.navigate', { url }, sessionId);
   if (readyExpression) await until(sessionId, readyExpression, file);
   await delay(waitMs);
@@ -72,20 +83,26 @@ try {
     }
   });
 
-  const dashboardUrl = `${grafana}/d/lab5-observability/lab5?kiosk&from=now-15m&to=now&refresh=10s`;
   const files = [];
-  files.push(await shot(dashboardUrl, 'grafana-dashboard.png', 9000, `document.readyState === 'complete'`));
-  files.push(await shot(`${grafana}/alerting/list`, 'grafana-alerts.png', 5000));
-  const lokiQuery = encodeURIComponent(JSON.stringify({ datasource: 'loki', queries: [{ refId: 'A', expr: '{service="order-query"} | json | action="query_result"' }], range: { from: 'now-30m', to: 'now' } }));
-  files.push(await shot(`${grafana}/explore?left=${lokiQuery}`, 'grafana-logs.png', 7000));
-  const evidenceFile = path.join(root, 'docs', 'evidence', 'lab5-fault.json');
-  if (readFileSync(evidenceFile, 'utf8')) {
-    const evidence = JSON.parse(readFileSync(evidenceFile, 'utf8'));
-    const traceId = evidence.phases?.fault?.trace?.trace_id;
-    if (traceId) {
-      const traceQuery = encodeURIComponent(JSON.stringify({ datasource: 'tempo', queries: [{ refId: 'A', queryType: 'traceql', query: `{ trace:id = "${traceId}" }` }], range: { from: 'now-1h', to: 'now' } }));
-      files.push(await shot(`${grafana}/explore?left=${traceQuery}`, 'grafana-trace.png', 6000, null, traceId.slice(0, 8)));
-    }
+  const end = Number(process.env.CAPTURE_END_MS);
+  const window = end ? ('from=' + (end - 150000) + '&to=' + end) : 'from=now-3m&to=now';
+  const dashboardUrl = grafana + '/d/lab5-observability/lab5?kiosk&' + window;
+  if (stage === 'baseline' || stage === 'fault') {
+    const name = stage === 'baseline' ? 'grafana-dashboard.png' : 'grafana-dashboard-fault.png';
+    files.push(await shot(dashboardUrl, name, 4500, "document.body?.innerText.includes('订单详情请求速率')"));
+  }
+  if (stage === 'fault' || stage === 'recovery') {
+    const name = stage === 'fault' ? 'grafana-alerts-firing.png' : 'grafana-alerts-normal.png';
+    files.push(await shot(grafana + '/alerting/grafana/lab5-order-query-slo/view', name, 5500));
+  }
+  if (stage === 'explore') {
+    const { phases } = JSON.parse(readFileSync(path.join(evidence, 'lab5-fault.json'), 'utf8'));
+    const id = phases.fault.trace.trace_id;
+    const range = { from: String(Date.parse(phases.fault.started_at) - 60000), to: String(Date.parse(phases.fault.snapshot.captured_at) + 60000) };
+    const explore = (datasource, query) => grafana + '/explore?schemaVersion=1&orgId=1&panes=' +
+      encodeURIComponent(JSON.stringify({ lab: { datasource, queries: [{ refId: 'A', ...query }], range } }));
+    files.push(await shot(explore('loki', { expr: phases.fault.logql }), 'grafana-logs.png', 6500));
+    files.push(await shot(explore('tempo', { queryType: 'traceql', query: id }), 'grafana-trace.png', 7500));
   }
   console.log(JSON.stringify({ captured: files }, null, 2));
 } catch (error) {
@@ -94,4 +111,6 @@ try {
 } finally {
   if (socket?.readyState === WebSocket.OPEN) { try { await command('Browser.close'); } catch {} socket.close(); }
   browser.kill();
+  await exited;
+  rmSync(runtime, { recursive: true, force: true, maxRetries: 3 });
 }

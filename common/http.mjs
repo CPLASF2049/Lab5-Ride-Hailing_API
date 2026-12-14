@@ -1,5 +1,6 @@
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
+import { readBody, parseJsonObject } from './body.mjs';
 import { verify, verifyInternal } from './auth.mjs';
 import { AppError as HttpError } from './errors.mjs';
 import { log } from './log.mjs';
@@ -15,10 +16,12 @@ export function createServer({ service, routes, onClose }) {
   const compiled = routes.map(route => ({ ...route, parts: route.path.split('/').filter(Boolean) }));
   const server = http.createServer(async (req, res) => {
     const started = process.hrtime.bigint();
-    const requestUrl = new URL(req.url, 'http://localhost');
+    let requestUrl;
+    try { requestUrl = new URL(req.url, 'http://localhost'); }
+    catch { res.writeHead(400); return res.end(); }
     if (req.method === 'GET' && requestUrl.pathname === '/metrics') {
       res.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8', 'Cache-Control': 'no-store' });
-      return res.end(renderMetrics());
+      return res.end(await renderMetrics());
     }
     const requestId = /^[\w-]{1,80}$/.test(req.headers['x-request-id'] || '') ? req.headers['x-request-id'] : randomUUID();
     const parent = parseTraceparent(req.headers.traceparent);
@@ -31,6 +34,8 @@ export function createServer({ service, routes, onClose }) {
     });
     let routePath = 'unmatched';
     let status = 500;
+    let route, responseBody, failure;
+    let params = {};
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('X-Request-ID', requestId);
     res.setHeader('X-Instance', process.env.INSTANCE_ID || `${service}-${process.pid}`);
@@ -40,10 +45,13 @@ export function createServer({ service, routes, onClose }) {
     await withSpan(span, async () => {
       try {
         const url = requestUrl;
-        const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
-        const route = compiled.find(r => r.method === req.method && r.parts.length === parts.length && r.parts.every((v, i) => v.startsWith(':') || v === parts[i]));
+        let parts;
+        try { parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent); }
+        catch { throw new HttpError(400, 'INVALID_PATH', '请求路径无效'); }
+        route = compiled.find(r => r.method === req.method && r.parts.length === parts.length && r.parts.every((v, i) => v.startsWith(':') || v === parts[i]));
         if (!route) throw new HttpError(404, 'NOT_FOUND', '接口不存在');
         routePath = route.path;
+        params = Object.fromEntries(route.parts.flatMap((v, i) => v.startsWith(':') ? [[v.slice(1), parts[i]]] : []));
         const actor = verify(req.headers.authorization);
         if (route.role === 'INTERNAL') {
           if (!verifyInternal(req.headers['x-internal-token'])) throw new HttpError(401, 'UNAUTHORIZED', '内部调用认证失败');
@@ -51,34 +59,18 @@ export function createServer({ service, routes, onClose }) {
           if (!actor) throw new HttpError(401, 'UNAUTHORIZED', '请先选择账号登录');
           if (route.role !== 'ANY' && actor.role !== route.role) throw new HttpError(403, 'FORBIDDEN', '当前身份无权执行此操作');
         }
-        let raw = ''; let bytes = 0;
-        for await (const chunk of req) {
-          bytes += chunk.length;
-          if (bytes > 65536) throw new HttpError(413, 'BODY_TOO_LARGE', '请求内容过大');
-          raw += chunk;
-        }
-        let body = {};
-        if (raw) {
-          try { body = JSON.parse(raw); } catch { throw new HttpError(400, 'INVALID_JSON', '请求内容须为有效 JSON'); }
-          if (!body || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'INVALID_BODY', '请求内容须为 JSON 对象');
-        }
-        const params = Object.fromEntries(route.parts.flatMap((v, i) => v.startsWith(':') ? [[v.slice(1), parts[i]]] : []));
+        const body = parseJsonObject(await readBody(req));
         const result = await route.handler({ req, res, params, query: url.searchParams, body, actor, requestId, span, startedAt: started });
         const responseStatus = result?.[responseTag] ? result.status : 200;
-        const responseBody = result?.[responseTag] ? result.body : result ?? {};
+        responseBody = result?.[responseTag] ? result.body : result ?? {};
         status = responseStatus;
         res.writeHead(status);
         res.end(JSON.stringify(responseBody));
         const orderId = responseBody.order?.id || body.order_id || body.aggregate_id || (service === 'order' ? params.id : undefined);
         addAttributes(span, { 'order.id': orderId, 'http.route': routePath });
-        endSpan(span, {
-          status: status >= 500 ? 'ERROR' : 'OK',
-          name: `${req.method} ${routePath}`,
-          attributes: { 'http.status_code': status, 'http.route': routePath, ...(orderId ? { 'order.id': orderId } : {}) },
-        });
-        recordHttpRequest(service, req.method, routePath, status, seconds(started));
         if (req.method !== 'GET') log(service, 'request', { request_id: requestId, method: req.method, path: url.pathname, status, order_id: orderId, duration_ms: Math.round(seconds(started) * 1000) });
       } catch (error) {
+        failure = error;
         status = error.status || 500;
         if (!res.headersSent) {
           if (error.headers && typeof error.headers === 'object') {
@@ -87,13 +79,16 @@ export function createServer({ service, routes, onClose }) {
           res.writeHead(status);
         }
         res.end(JSON.stringify({ error: { code: error.code || 'INTERNAL_ERROR', message: status === 500 ? '服务暂时无法完成请求' : error.message, ...(error.details ? { details: error.details } : {}) }, request_id: requestId }));
-        endSpan(span, {
-          status: status >= 500 ? 'ERROR' : 'OK',
-          name: `${req.method} ${routePath}`,
-          attributes: { 'http.status_code': status, 'http.route': routePath, 'error.code': error.code, 'error.type': error.name },
-        });
-        recordHttpRequest(service, req.method, routePath, status, seconds(started));
         log(service, 'request_error', { level: status >= 500 ? 'error' : 'warn', request_id: requestId, method: req.method, path: req.url, status, code: error.code, message: error.message, duration_ms: Math.round(seconds(started) * 1000) });
+      } finally {
+        const elapsed = seconds(started);
+        recordHttpRequest(service, req.method, routePath, status, elapsed);
+        route?.observe?.({ status, elapsed, span, params, body: responseBody, error: failure });
+        endSpan(span, {
+          status: status >= 500 ? 'ERROR' : 'OK', name: req.method + ' ' + routePath,
+          attributes: { 'http.status_code': status, 'http.route': routePath,
+            ...(failure ? { 'error.code': failure.code, 'error.type': failure.name } : {}) },
+        });
       }
     });
   });

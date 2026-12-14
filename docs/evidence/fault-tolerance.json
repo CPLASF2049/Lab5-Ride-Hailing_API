@@ -1,0 +1,133 @@
+{
+  "executed_at": "2026-12-14T12:09:19.175Z",
+  "api": "GET /orders/:id（直连 order-query，对应网关 GET /api/orders/:id）",
+  "parameters": {
+    "driver_timeout_ms": 250,
+    "max_attempts": 2,
+    "retry_backoff_ms": 100,
+    "slow_delay_ms": 900,
+    "circuit_failure_threshold": 3,
+    "circuit_window_ms": 10000,
+    "circuit_open_ms": 1200,
+    "rate_capacity": 3,
+    "rate_refill_per_second": 1
+  },
+  "results": {
+    "normal": {
+      "status": 200,
+      "partial": false,
+      "driver": "王师傅",
+      "elapsed_ms": 14,
+      "driver_calls": 1
+    },
+    "timeout": {
+      "status": 200,
+      "partial": true,
+      "warning": "DRIVER_UNAVAILABLE",
+      "elapsed_ms": 608,
+      "attempts": 2,
+      "timeout_ms": 250,
+      "driver_calls": 2
+    },
+    "transient": {
+      "status": 200,
+      "partial": false,
+      "driver": "王师傅",
+      "driver_statuses": [
+        500,
+        200
+      ],
+      "attempts": 2,
+      "retry_interval_ms": 103,
+      "elapsed_ms": 105,
+      "circuit": "CLOSED"
+    },
+    "breaker": {
+      "failures": [
+        {
+          "status": 200,
+          "warning": "DRIVER_UNAVAILABLE",
+          "circuit": "CLOSED",
+          "attempts": 2
+        },
+        {
+          "status": 200,
+          "warning": "DRIVER_UNAVAILABLE",
+          "circuit": "CLOSED",
+          "attempts": 2
+        },
+        {
+          "status": 200,
+          "warning": "CIRCUIT_OPEN",
+          "circuit": "OPEN",
+          "attempts": 2
+        }
+      ],
+      "open_state": "OPEN",
+      "rejected_request": {
+        "status": 200,
+        "warning": "CIRCUIT_OPEN",
+        "elapsed_ms": 1
+      },
+      "driver_calls_before_open": 11,
+      "driver_calls_after_open": 11,
+      "counters": {
+        "success": 2,
+        "failure": 4,
+        "rejected": 1,
+        "opened": 1,
+        "half_open": 0,
+        "closed": 0
+      }
+    },
+    "recovery": {
+      "status": 200,
+      "partial": false,
+      "driver": "王师傅",
+      "circuit": "CLOSED",
+      "open_ms": 1200,
+      "counters": {
+        "success": 3,
+        "failure": 4,
+        "rejected": 1,
+        "opened": 1,
+        "half_open": 1,
+        "closed": 1
+      }
+    },
+    "rate_limit": {
+      "capacity": 3,
+      "refill_per_second": 1,
+      "rapid": [
+        {
+          "status": 200,
+          "retry_after": null
+        },
+        {
+          "status": 200,
+          "retry_after": null
+        },
+        {
+          "status": 200,
+          "retry_after": null
+        },
+        {
+          "status": 429,
+          "retry_after": "1"
+        },
+        {
+          "status": 429,
+          "retry_after": "1"
+        },
+        {
+          "status": 429,
+          "retry_after": "1"
+        }
+      ],
+      "after_wait": {
+        "status": 200,
+        "retry_after": null
+      }
+    }
+  }
+}

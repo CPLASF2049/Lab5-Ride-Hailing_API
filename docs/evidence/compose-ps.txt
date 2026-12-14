@@ -1,14 +1,14 @@
-﻿NAME                              SERVICE          STATUS
-lab5-rideshare-dispatch-1         dispatch         Up 9 minutes (healthy)
-lab5-rideshare-driver-1           driver           Up 9 minutes (healthy)
-lab5-rideshare-gateway-1          gateway          Up 9 minutes (healthy)
-lab5-rideshare-grafana-1          grafana          Up 26 seconds
-lab5-rideshare-loki-1             loki             Up 53 minutes
-lab5-rideshare-order-1            order            Up 9 minutes (healthy)
-lab5-rideshare-order-query-1      order-query      Up 9 minutes (healthy)
-lab5-rideshare-otel-collector-1   otel-collector   Up About an hour
-lab5-rideshare-pricing-1          pricing          Up 9 minutes (healthy)
-lab5-rideshare-prometheus-1       prometheus       Up 15 minutes
-lab5-rideshare-promtail-1         promtail         Up 51 minutes
-lab5-rideshare-registry-1         registry         Up 10 minutes (healthy)
-lab5-rideshare-tempo-1            tempo            Up About an hour
+NAME                              SERVICE          STATUS
+lab5-rideshare-dispatch-1         dispatch         Up 3 minutes (healthy)
+lab5-rideshare-driver-1           driver           Up 3 minutes (healthy)
+lab5-rideshare-gateway-1          gateway          Up 3 minutes (healthy)
+lab5-rideshare-grafana-1          grafana          Up 4 minutes
+lab5-rideshare-loki-1             loki             Up 6 minutes
+lab5-rideshare-order-1            order            Up 3 minutes (healthy)
+lab5-rideshare-order-query-1      order-query      Up 3 minutes (healthy)
+lab5-rideshare-otel-collector-1   otel-collector   Up 6 minutes
+lab5-rideshare-pricing-1          pricing          Up 3 minutes (healthy)
+lab5-rideshare-prometheus-1       prometheus       Up 6 minutes
+lab5-rideshare-promtail-1         promtail         Up 6 minutes
+lab5-rideshare-registry-1         registry         Up 3 minutes (healthy)
+lab5-rideshare-tempo-1            tempo            Up 6 minutes

@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-12-14T12:09:12.302Z",
+  "finished_at": "2026-12-14T12:09:15.336Z",
+  "node": "v25.8.0",
+  "environment": "Node factories bound to independent HTTP ports and isolated persistent databases; real service RPC; fault injection exists only in this runner",
+  "timings": {
+    "offer_ttl_ms": 800,
+    "overall_wait_ms": 5000
+  },
+  "passed": 11,
+  "failed": 0,
+  "results": [
+    {
+      "name": "五个业务服务健康、预设身份和网关隔离",
+      "status": "PASS",
+      "duration_ms": 21,
+      "business_services": 5,
+      "transport": "real HTTP",
+      "databases": "five isolated SQLite files"
+    },
+    {
+      "name": "完整主流程、忙时下线、费用与历史查询",
+      "status": "PASS",
+      "duration_ms": 30,
+      "order_id": "ord_b66bbe47-bae6-4b56-8a1e-8b0d2e505940",
+      "final_amount_cents": 2700
+    },
+    {
+      "name": "已到达后取消、重新叫车、旧接单与旧释放均无害",
+      "status": "PASS",
+      "duration_ms": 34,
+      "cancelled_order_id": "ord_414c63c7-6287-4e47-87cb-6201f73f836f",
+      "rebooked_order_id": "ord_0408b4ea-cac1-4577-9a05-9d15dcde9b00"
+    },
+    {
+      "name": "拒单顺序重派且全部拒绝后有明确失败结果",
+      "status": "PASS",
+      "duration_ms": 9,
+      "order_id": "ord_7af28a79-c2cd-4aea-a533-dc4241c73c65",
+      "tried_drivers": 2
+    },
+    {
+      "name": "派单等待中重启、超时重派及迟到接单被拒绝",
+      "status": "PASS",
+      "duration_ms": 1733,
+      "order_id": "ord_980f9023-ef1d-4c81-9b48-b5e018fe9f38"
+    },
+    {
+      "name": "无人可用立即终止，不无限等待",
+      "status": "PASS",
+      "duration_ms": 13,
+      "order_id": "ord_8880455a-cbd9-4bae-8dee-59445679b147"
+    },
+    {
+      "name": "两个订单竞争同一司机，只有一份有效占用",
+      "status": "PASS",
+      "duration_ms": 37,
+      "winning_order_id": "ord_fb0fdc2c-b9c6-4f49-a8cd-3c13c2ee267b",
+      "competing_order_ids": [
+        "ord_e872dd56-001d-43b2-a074-80a8009174d1",
+        "ord_fb0fdc2c-b9c6-4f49-a8cd-3c13c2ee267b"
+      ]
+    },
+    {
+      "name": "派单后司机下线，在最终占用时拒绝接单",
+      "status": "PASS",
+      "duration_ms": 17,
+      "order_id": "ord_0398af8b-cbda-4b93-829f-6601709ae031"
+    },
+    {
+      "name": "司机占用已提交但HTTP响应丢失，重启订单服务后幂等恢复",
+      "status": "PASS",
+      "duration_ms": 340,
+      "order_id": "ord_b2859e13-6c69-431b-9d19-9b74c7a850e6",
+      "dropped_reply_after_commit": true
+    },
+    {
+      "name": "查询服务停机期间写入、Outbox持久化与重启后自动补投",
+      "status": "PASS",
+      "duration_ms": 338,
+      "order_id": "ord_44f29b96-105e-4e05-99ae-951bd3325969",
+      "retained_pending_events": 2
+    },
+    {
+      "name": "组合查询依赖降级、完成后待释放任务跨服务重启恢复",
+      "status": "PASS",
+      "duration_ms": 441,
+      "order_id": "ord_44f29b96-105e-4e05-99ae-951bd3325969",
+      "recovered_release": true
+    }
+  ]
+}

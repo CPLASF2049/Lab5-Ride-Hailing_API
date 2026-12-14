@@ -1,199 +1,862 @@
 {
-  "started_at": "2026-12-10T11:39:27.443Z",
-  "order_id": "ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
-  "fault": "driver profile delay 2000ms",
+  "started_at": "2026-12-14T12:06:57.721Z",
+  "fault": "Driver profile delay 2000 ms",
+  "gateway": "http://127.0.0.1:8083",
+  "expressions": {
+    "slo_full_ratio_1m": "sum(rate(order_query_slo_total{outcome=\"good\"}[1m])) / (sum(rate(order_query_slo_total[1m])) > 0)",
+    "request_rate_1m": "sum(rate(http_requests_total{service=\"order-query\",route=\"/orders/:id\"}[1m]))",
+    "avg_latency_seconds": "sum(rate(http_request_duration_seconds_sum{service=\"order-query\",route=\"/orders/:id\"}[1m])) / sum(rate(http_request_duration_seconds_count{service=\"order-query\",route=\"/orders/:id\"}[1m]))",
+    "p95_latency_seconds": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{service=\"order-query\",route=\"/orders/:id\"}[1m])))",
+    "http_5xx_ratio_1m": "(sum(rate(http_requests_total{service=\"order-query\",route=\"/orders/:id\",status=~\"5..\"}[1m])) or vector(0)) / sum(rate(http_requests_total{service=\"order-query\",route=\"/orders/:id\"}[1m]))",
+    "partial_rate_1m": "sum(rate(order_query_requests_total{route=\"/orders/:id\",result=\"partial\"}[1m])) or vector(0)",
+    "circuit_open_rate_1m": "sum(rate(order_query_requests_total{route=\"/orders/:id\",result=\"circuit_open\"}[1m])) or vector(0)",
+    "driver_timeout_rate_1m": "sum(rate(dependency_requests_total{service=\"order-query\",target=\"driver\",outcome=\"timeout\"}[1m])) or vector(0)",
+    "rss_bytes": "process_resident_memory_bytes{service=\"order-query\"}",
+    "cpu_cores": "rate(process_cpu_seconds_total{service=\"order-query\"}[1m])"
+  },
   "phases": {
     "baseline": {
+      "started_at": "2026-12-14T12:07:00.091Z",
       "load": {
-        "requests": 234,
-        "ok": 234,
+        "requests": 584,
         "partial": 0,
-        "failed": 0,
+        "short_circuits": 0,
         "partial_ratio": 0,
-        "client_p50_ms": 16,
-        "client_p95_ms": 35,
-        "client_max_ms": 51,
-        "sample_trace_id": "7d74c768a5047f3c95505f854b2b5463",
-        "slowest_trace_id": "aa7f78053eec9544fa17462ee18943e3",
-        "slowest_elapsed_ms": 51
+        "client_p95_ms": 22,
+        "client_max_ms": 40
       },
       "snapshot": {
-        "label": "baseline",
-        "captured_at": "2026-12-10T11:39:45.014Z",
+        "captured_at": "2026-12-14T12:08:00.312Z",
         "slo_full_ratio_1m": 1,
-        "request_rate_1m": 4.103067230492299,
-        "p95_latency_seconds": 0.01973269637079035,
-        "full_ratio_5m": 1,
-        "partial_rate_1m": null,
-        "circuit_open_rate_1m": null,
-        "driver_failure_rate_1m": null,
-        "driver_timeout_rate_1m": null,
-        "rss_bytes": null,
-        "alerts": []
-      }
-    },
-    "fault": {
-      "load": {
-        "requests": 1145,
-        "ok": 1145,
-        "partial": 1145,
-        "failed": 0,
-        "partial_ratio": 1,
-        "client_p50_ms": 7,
-        "client_p95_ms": 42,
-        "client_max_ms": 1362,
-        "sample_trace_id": "fc7d95e5e6b962eaad16347e394bfe26",
-        "slowest_trace_id": "d294c714b97901217432470f294c0d45",
-        "slowest_elapsed_ms": 1362
-      },
-      "snapshot": {
-        "label": "fault",
-        "captured_at": "2026-12-10T11:41:03.548Z",
-        "slo_full_ratio_1m": 0,
-        "request_rate_1m": 15.746313435278289,
-        "p95_latency_seconds": 0.009636876114568519,
-        "full_ratio_5m": 0.17276162180358204,
+        "request_rate_1m": 9.672375549980002,
+        "avg_latency_seconds": 0.005062311346649411,
+        "p95_latency_seconds": 0.009895927601809955,
+        "http_5xx_ratio_1m": 0,
         "partial_rate_1m": 0,
-        "circuit_open_rate_1m": 15.746313435278289,
-        "driver_failure_rate_1m": 0.21819371965743586,
-        "driver_timeout_rate_1m": 0.43638743931487173,
-        "rss_bytes": null,
+        "circuit_open_rate_1m": 0,
+        "driver_timeout_rate_1m": 0,
+        "rss_bytes": 122040320,
+        "cpu_cores": 0.047034289662194105,
         "alerts": [
           {
             "name": "OrderQuerySLOBreach",
-            "state": "active",
-            "service": "order-query",
-            "summary": "订单详情完整查询占比低于 SLO 99%"
+            "state": "inactive",
+            "lastEvaluation": "2026-12-14T12:07:40Z",
+            "health": "ok"
+          },
+          {
+            "name": "OrderQueryP95LatencyHigh",
+            "state": "inactive",
+            "lastEvaluation": "2026-12-14T12:07:40Z",
+            "health": "ok"
           }
         ]
       },
-      "fault_response": "{\"fault\":{\"delay_ms\":2000,\"fail\":false}}",
-      "alert_fired": [
+      "history": [
         {
-          "name": "OrderQuerySLOBreach",
-          "state": "active",
-          "service": "order-query",
-          "summary": "订单详情完整查询占比低于 SLO 99%"
+          "time": "2026-12-14T12:07:05.095Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:06:40Z"
+        },
+        {
+          "time": "2026-12-14T12:07:10.116Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:06:40Z"
+        },
+        {
+          "time": "2026-12-14T12:07:15.132Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:20.150Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:25.176Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:30.206Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:35.227Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:40.241Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:10Z"
+        },
+        {
+          "time": "2026-12-14T12:07:45.252Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
+        },
+        {
+          "time": "2026-12-14T12:07:50.270Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
+        },
+        {
+          "time": "2026-12-14T12:07:55.288Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
+        },
+        {
+          "time": "2026-12-14T12:08:00.312Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
         }
       ],
+      "sample": {
+        "started": 1797250020092,
+        "elapsed_ms": 10,
+        "trace_id": "ba498bb40df45584650db5a5c43bb359",
+        "status": 200,
+        "partial": false
+      },
       "trace": {
-        "trace_id": "d294c714b97901217432470f294c0d45",
-        "client_elapsed_ms": 1362,
+        "trace_id": "ba498bb40df45584650db5a5c43bb359",
+        "client_elapsed_ms": 10,
         "spans": [
           {
-            "service": "driver",
-            "name": "GET /internal/drivers/:id",
-            "span_id": "KqUtvD5e1a8=",
-            "parent": "dgLiHJn1V6c=",
-            "duration_ms": 2007,
-            "status": "STATUS_CODE_OK",
-            "http_status": "200"
-          },
-          {
-            "service": "driver",
-            "name": "GET /internal/drivers/:id",
-            "span_id": "TM4HCarxJAo=",
-            "parent": "gaM0Ps7WLFc=",
-            "duration_ms": 2002,
-            "status": "STATUS_CODE_OK",
-            "http_status": "200"
-          },
-          {
-            "service": "gateway",
-            "name": "GET order-query:orders",
-            "span_id": "rO+r1/Z3M00=",
+            "trace_id": "ba498bb40df45584650db5a5c43bb359",
+            "span_id": "159683fe75c30937",
             "parent": null,
-            "duration_ms": 1332,
-            "status": "STATUS_CODE_OK",
-            "http_status": "200"
-          },
-          {
             "service": "gateway",
-            "name": "GET order-query/orders/ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
-            "span_id": "G1A7tUsgVg0=",
-            "parent": "rO+r1/Z3M00=",
-            "duration_ms": 1330,
-            "status": "STATUS_CODE_OK",
+            "name": "GET /api/orders/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250020092000000",
+            "duration_ms": 6.725166,
+            "status": "OK",
             "http_status": "200"
           },
           {
+            "trace_id": "ba498bb40df45584650db5a5c43bb359",
+            "span_id": "cd36a2d8ff569fec",
+            "parent": "159683fe75c30937",
+            "service": "gateway",
+            "name": "GET order-query /orders/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250020093000000",
+            "duration_ms": 5.238125,
+            "status": "UNSET",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "ba498bb40df45584650db5a5c43bb359",
+            "span_id": "a448fbfe12e62e97",
+            "parent": "cd36a2d8ff569fec",
             "service": "order-query",
             "name": "GET /orders/:id",
-            "span_id": "y4Kx9GhPmUc=",
-            "parent": "rO+r1/Z3M00=",
-            "duration_ms": 1312,
-            "status": "STATUS_CODE_OK",
-            "order_id": "ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4",
-            "result": "circuit_open",
+            "kind": "SERVER",
+            "start_ns": "1797250020094000000",
+            "duration_ms": 4.593417,
+            "status": "OK",
+            "http_status": "200",
+            "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+            "result": "full",
+            "slo": "good"
+          },
+          {
+            "trace_id": "ba498bb40df45584650db5a5c43bb359",
+            "span_id": "6fbba8e6e475be93",
+            "parent": "3c049d15d23073f9",
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250020096000000",
+            "duration_ms": 0.927958,
+            "status": "OK",
+            "http_status": "200",
+            "delay_ms": "0"
+          },
+          {
+            "trace_id": "ba498bb40df45584650db5a5c43bb359",
+            "span_id": "3c049d15d23073f9",
+            "parent": "a448fbfe12e62e97",
+            "service": "order-query",
+            "name": "GET driver /internal/drivers/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250020096000000",
+            "duration_ms": 1.994833,
+            "status": "UNSET",
             "http_status": "200"
-          },
-          {
-            "service": "order-query",
-            "name": "GET driver/internal/drivers/driver-1",
-            "span_id": "gaM0Ps7WLFc=",
-            "parent": "y4Kx9GhPmUc=",
-            "duration_ms": 602,
-            "status": "STATUS_CODE_ERROR",
-            "http_status": "0",
-            "error": "TimeoutError"
-          },
-          {
-            "service": "order-query",
-            "name": "GET driver/internal/drivers/driver-1",
-            "span_id": "dgLiHJn1V6c=",
-            "parent": "y4Kx9GhPmUc=",
-            "duration_ms": 601,
-            "status": "STATUS_CODE_ERROR",
-            "http_status": "0",
-            "error": "TimeoutError"
           }
         ]
       },
+      "logql": "{cluster=\"lab5\",service=~\"gateway|order-query|driver\"} | json | trace_id=\"ba498bb40df45584650db5a5c43bb359\"",
       "logs": [
         {
-          "ts": "1796902844759000000",
-          "line": "{\"time\":\"2026-12-10T11:40:44.759Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"driver_fallback\",\"message\":\"driver_fallback\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"driver_id\":\"driver-1\",\"code\":\"DEPENDENCY_UNAVAILABLE\",\"attempts\":2,\"elapsed_ms\":1304,\"circuit\":\"OPEN\"}"
+          "driver_id": "driver-1",
+          "delay_ms": 0,
+          "fail": false,
+          "time": "2026-12-14T12:07:00.097Z",
+          "level": "info",
+          "service": "driver",
+          "instance": "driver-eed4ca5a0ae4-3103",
+          "action": "profile_lookup",
+          "message": "profile_lookup",
+          "trace_id": "ba498bb40df45584650db5a5c43bb359",
+          "span_id": "6fbba8e6e475be93"
         },
         {
-          "ts": "1796902844057000000",
-          "line": "{\"time\":\"2026-12-10T11:40:44.057Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"driver_retry\",\"message\":\"服务 driver 暂时不可用，请稍后重试\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"driver_id\":\"driver-1\",\"attempt\":1,\"code\":\"DEPENDENCY_UNAVAILABLE\"}"
+          "status": 200,
+          "request_id": "df6c995c-c06f-45a3-9c4b-a1e698f256cc",
+          "target": "order-query-aed1ffc94776-3102",
+          "time": "2026-12-14T12:07:00.099Z",
+          "level": "info",
+          "service": "gateway",
+          "instance": "gateway-fea1fcbfd877-8083",
+          "action": "order_detail",
+          "message": "order_detail",
+          "trace_id": "ba498bb40df45584650db5a5c43bb359",
+          "span_id": "159683fe75c30937"
         },
         {
-          "ts": "1796902844759000000",
-          "line": "{\"time\":\"2026-12-10T11:40:44.759Z\",\"level\":\"info\",\"service\":\"order-query\",\"instance\":\"order-query-22c615373caa-3102\",\"action\":\"query_result\",\"message\":\"query_result\",\"trace_id\":\"d294c714b97901217432470f294c0d45\",\"span_id\":\"cb82b1f4684f9947\",\"order_id\":\"ord_0e6ae508-78ee-4c2f-99da-1a1487f434b4\",\"result\":\"circuit_open\",\"partial\":true,\"driver_id\":\"driver-1\",\"duration_ms\":1305,\"attempts\":2,\"circuit\":\"OPEN\",\"warning\":\"CIRCUIT_OPEN\"}"
+          "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+          "status": 200,
+          "result": "full",
+          "slo": "good",
+          "partial": false,
+          "driver_id": "driver-1",
+          "duration_ms": 4,
+          "time": "2026-12-14T12:07:00.099Z",
+          "level": "info",
+          "service": "order-query",
+          "instance": "order-query-aed1ffc94776-3102",
+          "action": "query_result",
+          "message": "query_result",
+          "trace_id": "ba498bb40df45584650db5a5c43bb359",
+          "span_id": "a448fbfe12e62e97"
+        }
+      ]
+    },
+    "fault": {
+      "started_at": "2026-12-14T12:08:00.698Z",
+      "load": {
+        "requests": 704,
+        "partial": 704,
+        "short_circuits": 688,
+        "partial_ratio": 1,
+        "client_p95_ms": 12,
+        "client_max_ms": 1313
+      },
+      "snapshot": {
+        "captured_at": "2026-12-14T12:09:16.036Z",
+        "slo_full_ratio_1m": 0,
+        "request_rate_1m": 9.63653884616084,
+        "avg_latency_seconds": 0.007483845464150952,
+        "p95_latency_seconds": 0.004804389312977099,
+        "http_5xx_ratio_1m": 0,
+        "partial_rate_1m": 0.10909289259804725,
+        "circuit_open_rate_1m": 9.527445953562793,
+        "driver_timeout_rate_1m": 0.10909289259804725,
+        "rss_bytes": 125366272,
+        "cpu_cores": 0.022187439771632195,
+        "alerts": [
+          {
+            "name": "OrderQuerySLOBreach",
+            "state": "firing",
+            "lastEvaluation": "2026-12-14T12:09:10Z",
+            "health": "ok"
+          },
+          {
+            "name": "OrderQueryP95LatencyHigh",
+            "state": "inactive",
+            "lastEvaluation": "2026-12-14T12:09:10Z",
+            "health": "ok"
+          }
+        ]
+      },
+      "history": [
+        {
+          "time": "2026-12-14T12:08:05.699Z",
+          "sli": 0.9924534157332222,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
+        },
+        {
+          "time": "2026-12-14T12:08:10.724Z",
+          "sli": 0.9014657120794954,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:07:40Z"
+        },
+        {
+          "time": "2026-12-14T12:08:15.752Z",
+          "sli": 0.8127781474236128,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:20.780Z",
+          "sli": 0.7185032141043778,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:25.803Z",
+          "sli": 0.6274496554607577,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:30.832Z",
+          "sli": 0.5287639758177273,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:35.855Z",
+          "sli": 0.4304355276611676,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:40.875Z",
+          "sli": 0.33483717419475234,
+          "state": "pending",
+          "lastEvaluation": "2026-12-14T12:08:10Z"
+        },
+        {
+          "time": "2026-12-14T12:08:45.897Z",
+          "sli": 0.2362785316511388,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:08:50.922Z",
+          "sli": 0.13925261619146145,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:08:55.947Z",
+          "sli": 0.04109449713862441,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:00.969Z",
+          "sli": 0,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:06.000Z",
+          "sli": 0,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:11.015Z",
+          "sli": 0,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:08:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:16.036Z",
+          "sli": 0,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        }
+      ],
+      "sample": {
+        "started": 1797250080698,
+        "elapsed_ms": 1308,
+        "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+        "status": 200,
+        "partial": true,
+        "warning": "DRIVER_UNAVAILABLE",
+        "attempts": 2
+      },
+      "trace": {
+        "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+        "client_elapsed_ms": 1308,
+        "spans": [
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "b5375dd56fc3244a",
+            "parent": "870f291a597190b8",
+            "service": "gateway",
+            "name": "GET order-query /orders/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250080698000000",
+            "duration_ms": 1305.89175,
+            "status": "UNSET",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "870f291a597190b8",
+            "parent": null,
+            "service": "gateway",
+            "name": "GET /api/orders/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250080698000000",
+            "duration_ms": 1306.581959,
+            "status": "OK",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "901f125c43379cf8",
+            "parent": "11582e3baf017671",
+            "service": "order-query",
+            "name": "GET driver /internal/drivers/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250080699000000",
+            "duration_ms": 601.281084,
+            "status": "ERROR",
+            "error": "The operation was aborted due to timeout"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "11582e3baf017671",
+            "parent": "b5375dd56fc3244a",
+            "service": "order-query",
+            "name": "GET /orders/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250080699000000",
+            "duration_ms": 1305.499417,
+            "status": "OK",
+            "http_status": "200",
+            "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+            "result": "partial",
+            "slo": "bad",
+            "attempts": "2"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "eff1ffc3b65d148f",
+            "parent": "901f125c43379cf8",
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250080699000000",
+            "duration_ms": 2000.630959,
+            "status": "OK",
+            "http_status": "200",
+            "delay_ms": "2000"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "3e76ac2cf871a60c",
+            "parent": "11582e3baf017671",
+            "service": "order-query",
+            "name": "GET driver /internal/drivers/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250081403000000",
+            "duration_ms": 599.976667,
+            "status": "ERROR",
+            "error": "The operation was aborted due to timeout"
+          },
+          {
+            "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+            "span_id": "ec5207f684248abd",
+            "parent": "3e76ac2cf871a60c",
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250081406000000",
+            "duration_ms": 2001.962917,
+            "status": "OK",
+            "http_status": "200",
+            "delay_ms": "2000"
+          }
+        ]
+      },
+      "logql": "{cluster=\"lab5\",service=~\"gateway|order-query|driver\"} | json | trace_id=\"503e471c1bdb0625a009f3d7ffe6d888\"",
+      "logs": [
+        {
+          "driver_id": "driver-1",
+          "delay_ms": 2000,
+          "fail": false,
+          "time": "2026-12-14T12:08:00.699Z",
+          "level": "warn",
+          "service": "driver",
+          "instance": "driver-eed4ca5a0ae4-3103",
+          "action": "profile_fault",
+          "message": "profile_fault",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "eff1ffc3b65d148f"
+        },
+        {
+          "cause": "TimeoutError",
+          "driver_id": "driver-1",
+          "attempt": 1,
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "time": "2026-12-14T12:08:01.301Z",
+          "level": "warn",
+          "service": "order-query",
+          "instance": "order-query-aed1ffc94776-3102",
+          "action": "driver_retry",
+          "message": "服务 driver 暂时不可用，请稍后重试",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "11582e3baf017671"
+        },
+        {
+          "driver_id": "driver-1",
+          "delay_ms": 2000,
+          "fail": false,
+          "time": "2026-12-14T12:08:01.406Z",
+          "level": "warn",
+          "service": "driver",
+          "instance": "driver-eed4ca5a0ae4-3103",
+          "action": "profile_fault",
+          "message": "profile_fault",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "ec5207f684248abd"
+        },
+        {
+          "cause": "TimeoutError",
+          "driver_id": "driver-1",
+          "code": "DEPENDENCY_UNAVAILABLE",
+          "attempts": 2,
+          "elapsed_ms": 1304,
+          "circuit": "CLOSED",
+          "time": "2026-12-14T12:08:02.003Z",
+          "level": "warn",
+          "service": "order-query",
+          "instance": "order-query-aed1ffc94776-3102",
+          "action": "driver_fallback",
+          "message": "driver_fallback",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "11582e3baf017671"
+        },
+        {
+          "status": 200,
+          "request_id": "9cb9375b-19e1-4dd1-9858-3a1c5867fd69",
+          "target": "order-query-aed1ffc94776-3102",
+          "time": "2026-12-14T12:08:02.004Z",
+          "level": "info",
+          "service": "gateway",
+          "instance": "gateway-fea1fcbfd877-8083",
+          "action": "order_detail",
+          "message": "order_detail",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "870f291a597190b8"
+        },
+        {
+          "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+          "status": 200,
+          "result": "partial",
+          "slo": "bad",
+          "partial": true,
+          "driver_id": "driver-1",
+          "duration_ms": 1306,
+          "attempts": 2,
+          "circuit": "CLOSED",
+          "warning": "DRIVER_UNAVAILABLE",
+          "time": "2026-12-14T12:08:02.004Z",
+          "level": "warn",
+          "service": "order-query",
+          "instance": "order-query-aed1ffc94776-3102",
+          "action": "query_result",
+          "message": "query_result",
+          "trace_id": "503e471c1bdb0625a009f3d7ffe6d888",
+          "span_id": "11582e3baf017671"
         }
       ]
     },
     "recovery": {
+      "started_at": "2026-12-14T12:09:16.336Z",
       "load": {
-        "requests": 961,
-        "ok": 961,
-        "partial": 0,
-        "failed": 0,
-        "partial_ratio": 0,
-        "client_p50_ms": 8,
-        "client_p95_ms": 14,
-        "client_max_ms": 40,
-        "sample_trace_id": "727edbadbd729e0d79744b0d18555d8c",
-        "slowest_trace_id": "7bb4157c94a574360305ea5da4a660c4",
-        "slowest_elapsed_ms": 40
+        "requests": 884,
+        "partial": 55,
+        "short_circuits": 55,
+        "partial_ratio": 0.06221719457013575,
+        "client_p95_ms": 15,
+        "client_max_ms": 24
       },
       "snapshot": {
-        "label": "recovery-final",
-        "captured_at": "2026-12-10T11:42:35.313Z",
+        "captured_at": "2026-12-14T12:10:46.528Z",
         "slo_full_ratio_1m": 1,
-        "request_rate_1m": 8.309846349668152,
-        "p95_latency_seconds": 0.00902267961077341,
-        "full_ratio_5m": 0.5108340347396542,
+        "request_rate_1m": 9.852935809947818,
+        "avg_latency_seconds": 0.003505092340740817,
+        "p95_latency_seconds": 0.00860215053763441,
+        "http_5xx_ratio_1m": 0,
         "partial_rate_1m": 0,
         "circuit_open_rate_1m": 0,
-        "driver_failure_rate_1m": 0,
         "driver_timeout_rate_1m": 0,
-        "rss_bytes": null,
-        "alerts": []
+        "rss_bytes": 134426624,
+        "cpu_cores": 0.03196646352589134,
+        "alerts": [
+          {
+            "name": "OrderQuerySLOBreach",
+            "state": "inactive",
+            "lastEvaluation": "2026-12-14T12:10:40Z",
+            "health": "ok"
+          },
+          {
+            "name": "OrderQueryP95LatencyHigh",
+            "state": "inactive",
+            "lastEvaluation": "2026-12-14T12:10:40Z",
+            "health": "ok"
+          }
+        ]
       },
-      "alert_resolved": true
+      "history": [
+        {
+          "time": "2026-12-14T12:09:21.337Z",
+          "sli": 0,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        },
+        {
+          "time": "2026-12-14T12:09:26.350Z",
+          "sli": 0.024667931688804556,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        },
+        {
+          "time": "2026-12-14T12:09:31.371Z",
+          "sli": 0.12218045112781954,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        },
+        {
+          "time": "2026-12-14T12:09:36.400Z",
+          "sli": 0.21200750469043153,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        },
+        {
+          "time": "2026-12-14T12:09:41.229Z",
+          "sli": 0.30377358490566037,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:10Z"
+        },
+        {
+          "time": "2026-12-14T12:09:46.252Z",
+          "sli": 0.39359698681732574,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:51.275Z",
+          "sli": 0.4839924670433145,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:09:56.295Z",
+          "sli": 0.5797373358348968,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:10:01.320Z",
+          "sli": 0.6697936210131332,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:10:06.338Z",
+          "sli": 0.7584269662921348,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:10:11.359Z",
+          "sli": 0.8467289719626169,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:09:40Z"
+        },
+        {
+          "time": "2026-12-14T12:10:16.388Z",
+          "sli": 0.9351851851851851,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:21.411Z",
+          "sli": 1,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:26.433Z",
+          "sli": 1,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:31.455Z",
+          "sli": 1,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:36.486Z",
+          "sli": 1,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:41.506Z",
+          "sli": 1,
+          "state": "firing",
+          "lastEvaluation": "2026-12-14T12:10:10Z"
+        },
+        {
+          "time": "2026-12-14T12:10:46.528Z",
+          "sli": 1,
+          "state": "inactive",
+          "lastEvaluation": "2026-12-14T12:10:40Z"
+        }
+      ],
+      "sample": {
+        "started": 1797250161621,
+        "elapsed_ms": 4,
+        "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+        "status": 200,
+        "partial": false
+      },
+      "trace": {
+        "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+        "client_elapsed_ms": 4,
+        "spans": [
+          {
+            "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+            "span_id": "323f99c21a9d50d0",
+            "parent": "e325334ff1daf6d8",
+            "service": "gateway",
+            "name": "GET order-query /orders/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250161621000000",
+            "duration_ms": 2.595167,
+            "status": "UNSET",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+            "span_id": "e325334ff1daf6d8",
+            "parent": null,
+            "service": "gateway",
+            "name": "GET /api/orders/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250161621000000",
+            "duration_ms": 3.101375,
+            "status": "OK",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+            "span_id": "e782b0164426a136",
+            "parent": "323f99c21a9d50d0",
+            "service": "order-query",
+            "name": "GET /orders/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250161621000000",
+            "duration_ms": 2.259625,
+            "status": "OK",
+            "http_status": "200",
+            "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+            "result": "full",
+            "slo": "good"
+          },
+          {
+            "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+            "span_id": "847e1c1322a546ce",
+            "parent": "e782b0164426a136",
+            "service": "order-query",
+            "name": "GET driver /internal/drivers/:id",
+            "kind": "CLIENT",
+            "start_ns": "1797250161622000000",
+            "duration_ms": 0.711666,
+            "status": "UNSET",
+            "http_status": "200"
+          },
+          {
+            "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+            "span_id": "9f954b8f5f1515d1",
+            "parent": "847e1c1322a546ce",
+            "service": "driver",
+            "name": "GET /internal/drivers/:id",
+            "kind": "SERVER",
+            "start_ns": "1797250161623000000",
+            "duration_ms": 0.322375,
+            "status": "OK",
+            "http_status": "200",
+            "delay_ms": "0"
+          }
+        ]
+      },
+      "logql": "{cluster=\"lab5\",service=~\"gateway|order-query|driver\"} | json | trace_id=\"a0d0ad64078f2ead93a8506940b01fa9\"",
+      "logs": [
+        {
+          "driver_id": "driver-1",
+          "delay_ms": 0,
+          "fail": false,
+          "time": "2026-12-14T12:09:21.623Z",
+          "level": "info",
+          "service": "driver",
+          "instance": "driver-eed4ca5a0ae4-3103",
+          "action": "profile_lookup",
+          "message": "profile_lookup",
+          "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+          "span_id": "9f954b8f5f1515d1"
+        },
+        {
+          "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+          "status": 200,
+          "result": "full",
+          "slo": "good",
+          "partial": false,
+          "driver_id": "driver-1",
+          "duration_ms": 2,
+          "time": "2026-12-14T12:09:21.623Z",
+          "level": "info",
+          "service": "order-query",
+          "instance": "order-query-aed1ffc94776-3102",
+          "action": "query_result",
+          "message": "query_result",
+          "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+          "span_id": "e782b0164426a136"
+        },
+        {
+          "status": 200,
+          "request_id": "706c7b8b-f3b7-47cc-ad1c-94db942946c1",
+          "target": "order-query-aed1ffc94776-3102",
+          "time": "2026-12-14T12:09:21.624Z",
+          "level": "info",
+          "service": "gateway",
+          "instance": "gateway-fea1fcbfd877-8083",
+          "action": "order_detail",
+          "message": "order_detail",
+          "trace_id": "a0d0ad64078f2ead93a8506940b01fa9",
+          "span_id": "e325334ff1daf6d8"
+        }
+      ]
     }
   },
-  "finished_at": "2026-12-10T11:42:36.372Z"
+  "order_id": "ord_2f508d73-9895-4ad7-b6a3-76cd5dd9fb2c",
+  "injected": {
+    "delay_ms": 2000,
+    "fail": false
+  },
+  "restored": {
+    "delay_ms": 0,
+    "fail": false
+  },
+  "finished_at": "2026-12-14T12:10:46.652Z"
 }

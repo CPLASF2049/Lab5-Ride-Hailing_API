@@ -1,4 +1,5 @@
 import { createServer, HttpError, log } from '../../common/http.mjs';
+import { addAttributes } from '../../common/telemetry.mjs';
 import { openDb, migrate, transaction, now } from '../../common/db.mjs';
 
 const SEED_DRIVERS = [
@@ -20,9 +21,13 @@ export function createDriver({ dbPath = ':memory:' } = {}) {
     delay_ms: Number(process.env.FAULT_DELAY_MS || 0),
     fail: process.env.FAULT_FAIL === 'true',
   };
-  async function applyFault() {
-    if (fault.delay_ms > 0) await sleep(fault.delay_ms);
-    if (fault.fail) throw new HttpError(500, 'DRIVER_FAULT', '司机资料服务模拟故障');
+  async function applyFault(span, id) {
+    const { delay_ms, fail } = fault;
+    addAttributes(span, { 'driver.id': id, 'fault.delay_ms': delay_ms, 'fault.fail': fail });
+    const injected = delay_ms > 0 || fail;
+    log('driver', injected ? 'profile_fault' : 'profile_lookup', { level: injected ? 'warn' : 'info', driver_id: id, delay_ms, fail });
+    if (delay_ms > 0) await sleep(delay_ms);
+    if (fail) throw new HttpError(500, 'DRIVER_FAULT', '司机资料服务模拟故障');
   }
   const db = openDb(dbPath);
   migrate(db, `
@@ -101,8 +106,8 @@ export function createDriver({ dbPath = ':memory:' } = {}) {
     { method: 'GET', path: '/internal/drivers', role: 'INTERNAL', handler: () => ({
       drivers: db.prepare('SELECT id FROM drivers ORDER BY id').all().map(({ id }) => getDriver(id)),
     }) },
-    { method: 'GET', path: '/internal/drivers/:id', role: 'INTERNAL', handler: async ({ params }) => {
-      await applyFault();
+    { method: 'GET', path: '/internal/drivers/:id', role: 'INTERNAL', handler: async ({ params, span }) => {
+      await applyFault(span, params.id);
       return { driver: getDriver(params.id) };
     } },
     { method: 'GET', path: '/internal/fault', role: 'INTERNAL', handler: () => ({ fault }) },

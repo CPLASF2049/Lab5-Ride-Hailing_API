@@ -42,7 +42,7 @@ for (const { name, folder, service } of specs) {
     env: {
       ...process.env,
       HOST: host, PORT: String(ports[name]), INSTANCE_PORT: String(ports[name]),
-      SERVICE_NAME: service, INSTANCE_ADDRESS: '127.0.0.1', REGISTRY_URL: registryUrl,
+      SERVICE_NAME: service, OTEL_SERVICE_NAME: service, INSTANCE_ADDRESS: '127.0.0.1', REGISTRY_URL: registryUrl,
       DB_PATH: path.join(dataDirectory, `${name}.sqlite`),
     },
   });
@@ -55,5 +55,5 @@ writeFileSync(path.join(root, '.runtime', 'processes.json'), JSON.stringify({
   started_at: new Date().toISOString(), supervisor_pid: process.pid, registry: registryUrl,
   services: children.map(({ name, child }) => ({ name, pid: child.pid, port: ports[name] })),
 }, null, 2));
-console.log(`沪行 Lab4 已启动：注册中心 ${registryUrl}、5 个业务进程、网关。浏览器：http://localhost:${ports.gateway} ；Ctrl+C 停止，数据保留。`);
+console.log(`沪行 Lab5 已启动：注册中心 ${registryUrl}、5 个业务进程、网关。浏览器：http://localhost:${ports.gateway} ；Ctrl+C 停止，数据保留。`);
 process.on('SIGINT', stop); process.on('SIGTERM', stop); process.on('exit', stop);

@@ -1,5 +1,5 @@
 import { AppError } from './errors.mjs';
-import { endSpan, startSpan, traceparentHeader, withSpan } from './telemetry.mjs';
+import { serviceFetch } from './telemetry.mjs';
 import { recordDependencyRequest } from './metrics.mjs';
 
 const normalise = url => (url || '').replace(/\/$/, '');
@@ -78,24 +78,14 @@ export class Discovery {
     let lastError;
     for (let attempt = 0; attempt < attempts; attempt++) {
       const instance = instances[instanceUrl ? 0 : (start + attempt) % instances.length];
-      const clientSpan = startSpan(`${method} ${service}${path}`, {
-        kind: 'CLIENT',
-        attributes: {
-          'http.method': method, 'http.url': `${instance.url}${path}`, 'http.route': path,
-          'peer.service': service, 'net.peer.name': instance.id || instance.url,
-          'server.address': instance.address, 'server.port': instance.port,
-        },
-      });
       const started = process.hrtime.bigint();
       try {
-        const response = await withSpan(clientSpan, async () => {
-          const traceparent = traceparentHeader();
-          return fetch(`${instance.url}${path}`, {
-            method,
-            headers: { 'Content-Type': 'application/json', 'X-Internal-Token': this.internalToken, ...(traceparent ? { traceparent } : {}), ...headers },
-            body: body === undefined ? undefined : JSON.stringify(body),
-            signal: AbortSignal.timeout(timeoutMs),
-          });
+        const route = path.split('?')[0].replace(/(\/internal\/(?:drivers|orders|offers|estimates)\/)[^/]+/, '$1:id');
+        const response = await serviceFetch(service, instance.id, route, instance.url + path, {
+          method,
+          headers: { 'Content-Type': 'application/json', 'X-Internal-Token': this.internalToken, ...headers },
+          body: body === undefined ? undefined : JSON.stringify(body),
+          signal: AbortSignal.timeout(timeoutMs),
         });
         const text = await response.text();
         let data = {};
@@ -107,18 +97,10 @@ export class Discovery {
           error.retryable = response.status >= 500;
           throw error;
         }
-        endSpan(clientSpan, { status: 'OK', attributes: { 'http.status_code': response.status } });
         recordDependencyRequest(this.serviceName || 'unknown', service, 'success', seconds(started));
         this.cursor.set(service, (start + attempt + 1) % instances.length);
         return { data, instance };
       } catch (error) {
-        endSpan(clientSpan, {
-          status: 'ERROR',
-          attributes: {
-            'http.status_code': error.status || 0,
-            'error.type': error.name, 'error.code': error.code,
-          },
-        });
         const outcome = /timeout|abort/i.test(`${error.name} ${error.code}`) ? 'timeout' : error.status ? 'http_error' : 'error';
         recordDependencyRequest(this.serviceName || 'unknown', service, outcome, seconds(started));
         lastError = error;

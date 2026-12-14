@@ -7,13 +7,13 @@ import { accounts, login, verify } from '../../common/auth.mjs';
 import { Discovery } from '../../common/discovery.mjs';
 import { RateLimiter } from '../../common/resilience.mjs';
 import { log } from '../../common/log.mjs';
-import { endSpan, enterSpan, parseTraceparent, startSpan, traceparentHeader } from '../../common/telemetry.mjs';
+import { readBody, parseJsonObject } from '../../common/body.mjs';
+import { endSpan, withSpan, parseTraceparent, startSpan, serviceFetch } from '../../common/telemetry.mjs';
 import { recordDependencyRequest, recordHttpRequest, renderMetrics } from '../../common/metrics.mjs';
 
 const seconds = started => Number(process.hrtime.bigint() - started) / 1e9;
 
 const FRONTEND_DIR = fileURLToPath(new URL('../../frontend/', import.meta.url));
-const MAX_BODY_BYTES = 64 * 1024;
 const ASSETS = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
@@ -52,17 +52,6 @@ function json(res, status, body, requestId, extraHeaders = {}) {
 
 function fail(status, code, message) {
   return Object.assign(new Error(message), { status, code });
-}
-
-async function readBody(req) {
-  const chunks = [];
-  let length = 0;
-  for await (const chunk of req) {
-    length += chunk.length;
-    if (length > MAX_BODY_BYTES) throw fail(413, 'BODY_TOO_LARGE', '请求内容过大');
-    chunks.push(chunk);
-  }
-  return Buffer.concat(chunks);
 }
 
 function authorize(req, role) {
@@ -104,40 +93,39 @@ export function createGateway(options = {}) {
     return [...instances.slice(start), ...instances.slice(0, start)];
   }
 
+  function normalizedPath(path) {
+    return path.replace(/^\/(orders|offers)\/(?!current$|history$|estimate$)[^/]+/, '/$1/:id');
+  }
+
   async function proxy(service, businessPath, search, req, headers, body) {
     const instances = await listOrdered(service);
     if (!instances.length) throw fail(503, 'NO_INSTANCE', `服务 ${service} 当前没有可用实例`);
     // Reads fail over to another replica; writes stay on one target to avoid duplicate side effects.
     const targets = ['GET', 'HEAD'].includes(req.method) ? instances : instances.slice(0, 1);
-    let lastError;
+    let lastError, queryUnavailable;
     for (let attempt = 0; attempt < targets.length; attempt++) {
       const instance = targets[attempt];
-      const clientSpan = startSpan(`${req.method} ${service}${businessPath}`, {
-        kind: 'CLIENT',
-        attributes: {
-          'http.method': req.method, 'http.url': `${instance.url}${businessPath}${search}`,
-          'peer.service': service, 'net.peer.name': instance.id, 'server.address': instance.address, 'server.port': instance.port,
-        },
-      });
       const clientStarted = process.hrtime.bigint();
       try {
-        const traceparent = traceparentHeader();
-        const upstream = await fetch(new URL(`${businessPath}${search}`, instance.url), {
-          method: req.method,
-          headers: { ...headers, ...(traceparent ? { traceparent } : {}) },
-          body, signal: AbortSignal.timeout(timeoutMs), redirect: 'error',
+        const target = new URL(businessPath + search, instance.url);
+        const upstream = await serviceFetch(service, instance.id, normalizedPath(businessPath), target, {
+          method: req.method, headers, body, signal: AbortSignal.timeout(timeoutMs), redirect: 'error',
         });
-        endSpan(clientSpan, { status: upstream.status >= 500 ? 'ERROR' : 'OK', attributes: { 'http.status_code': upstream.status } });
+        const candidate = { upstream, instance, result: await upstream.text() };
         recordDependencyRequest('gateway', service, upstream.status >= 500 ? 'http_error' : 'success', seconds(clientStarted));
+        if (service === 'order-query' && upstream.status === 503) {
+          queryUnavailable = candidate;
+          continue;
+        }
         if (attempt > 0) log('gateway', 'instance_failover', { service, instance: instance.id, attempt: attempt + 1 });
-        return { upstream, instance };
+        return candidate;
       } catch (error) {
-        endSpan(clientSpan, { status: 'ERROR', attributes: { 'error.type': error.name } });
         recordDependencyRequest('gateway', service, /timeout|abort/i.test(error.name) ? 'timeout' : 'error', seconds(clientStarted));
         lastError = error;
         log('gateway', 'instance_unreachable', { level: 'warn', service, instance: instance.id, code: error.name });
       }
     }
+    if (queryUnavailable) return queryUnavailable;
     const timedOut = lastError?.name === 'TimeoutError' || lastError?.name === 'AbortError';
     throw fail(timedOut ? 504 : 502, timedOut ? 'UPSTREAM_TIMEOUT' : 'SERVICE_UNAVAILABLE',
       timedOut ? '请求确认超时，请稍后刷新查看结果' : '服务暂时无法连接，请稍后重试');
@@ -145,17 +133,22 @@ export function createGateway(options = {}) {
 
   const server = createServer(async (req, res) => {
     const started = process.hrtime.bigint();
-    const observedUrl = new URL(req.url || '/', 'http://gateway.local');
+    let observedUrl;
+    try { observedUrl = new URL(req.url || '/', 'http://gateway.local'); }
+    catch { return json(res, 400, { error: { code: 'INVALID_PATH' } }, randomUUID()); }
     if (req.method === 'GET' && observedUrl.pathname === '/metrics') {
       res.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4; charset=utf-8', 'Cache-Control': 'no-store' });
-      return res.end(renderMetrics());
+      return res.end(await renderMetrics());
     }
     const parent = parseTraceparent(req.headers.traceparent);
     const span = startSpan(`${req.method} ${observedUrl.pathname}`, {
       kind: 'SERVER', parent,
       attributes: { 'http.method': req.method, 'http.target': observedUrl.pathname, 'service.name': 'gateway' },
     });
-    enterSpan(span);
+    return withSpan(span, () => handleRequest(req, res, span, started));
+  });
+
+  async function handleRequest(req, res, span, started) {
     res.setHeader('X-Trace-Id', span.traceId);
     let routeKey = 'gateway';
     res.once('finish', () => {
@@ -194,11 +187,8 @@ export function createGateway(options = {}) {
       }
       if (path === '/api/auth/login' && req.method === 'POST') {
         routeKey = 'auth';
-        const raw = await readBody(req);
-        let body;
-        try { body = JSON.parse(raw.toString('utf8')); }
-        catch { throw fail(400, 'INVALID_JSON', '请提交有效的 JSON 请求'); }
-        if (!body || typeof body.account_id !== 'string') {
+        const body = parseJsonObject(await readBody(req), { allowEmpty: false });
+        if (typeof body.account_id !== 'string') {
           throw fail(400, 'INVALID_ACCOUNT', '请选择有效的账号');
         }
         return json(res, 200, await login(body.account_id), requestId);
@@ -233,7 +223,7 @@ export function createGateway(options = {}) {
             knownPath ? '此接口不支持该操作' : '接口不存在');
         }
         const [, , service, role] = route;
-        routeKey = `${service}:${businessPath.split('/')[1] || 'root'}`;
+        routeKey = '/api' + normalizedPath(businessPath);
         authorize(req, role);
         if (!limiter.take(req.socket.remoteAddress || 'unknown')) {
           throw Object.assign(fail(429, 'RATE_LIMITED', '请求过于频繁，请稍后重试'), { retryAfter: true });
@@ -245,13 +235,10 @@ export function createGateway(options = {}) {
         if (!['GET', 'HEAD'].includes(req.method)) {
           body = await readBody(req);
           headers['Content-Type'] = 'application/json';
-          if (body.length) {
-            try { JSON.parse(body.toString('utf8')); }
-            catch { throw fail(400, 'INVALID_JSON', '请提交有效的 JSON 请求'); }
-          }
+          parseJsonObject(body);
         }
-        const { upstream, instance } = await proxy(service, businessPath, url.search, req, headers, body);
-        const result = await upstream.text();
+        const { upstream, instance, result } = await proxy(service, businessPath, url.search, req, headers, body);
+        if (routeKey === '/api/orders/:id') log('gateway', 'order_detail', { status: upstream.status, request_id: requestId, target: instance.id });
         if (result.length) {
           try { JSON.parse(result); }
           catch { throw fail(502, 'INVALID_UPSTREAM_RESPONSE', '服务暂时无法返回结果，请稍后重试'); }
@@ -299,7 +286,7 @@ export function createGateway(options = {}) {
       json(res, known ? status : 500, body, requestId, error.retryAfter ? { 'Retry-After': '1' } : {});
       if (status >= 500 || !known) log('gateway', 'request_error', { request_id: requestId, path: req.url, status, code: error.code });
     }
-  });
+  }
   server.requestTimeout = 15_000;
   server.headersTimeout = 10_000;
   return {

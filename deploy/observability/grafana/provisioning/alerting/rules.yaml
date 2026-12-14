@@ -17,7 +17,7 @@ groups:
             datasourceUid: prometheus
             model:
               editorMode: code
-              expr: sum(rate(order_query_slo_total{outcome="good"}[1m])) / clamp_min(sum(rate(order_query_slo_total[1m])), 0.001)
+              expr: sum(rate(order_query_slo_total{outcome="good"}[1m])) / (sum(rate(order_query_slo_total[1m])) > 0)
               instant: true
               intervalMs: 1000
               legendFormat: __auto
@@ -46,11 +46,12 @@ groups:
         labels:
           severity: warning
           service: order-query
+          route: /orders/:id
           slo: full_query_ratio
         annotations:
           summary: 订单详情完整查询占比低于 SLO 99%
-          description: 最近 1 分钟完整查询占比为 {{ $values.A }}，低于目标 0.99；请检查 order-query 对 driver-service 的依赖。
-        noDataState: NoData
+          description: 最近 1 分钟完整查询占比为 {{ $values.A.Value }}，低于目标 0.99；请检查 order-query 对 driver-service 的依赖。
+        noDataState: OK
         execErrState: Error
         isPaused: false
 
@@ -94,10 +95,11 @@ groups:
         labels:
           severity: warning
           service: order-query
+          route: /orders/:id
           slo: latency
         annotations:
           summary: 订单详情 P95 延迟超过 1.5 秒
-          description: 最近 5 分钟 P95 延迟为 {{ $values.A }} 秒，目标为 1.5 秒以内。
-        noDataState: NoData
+          description: 最近 5 分钟 P95 延迟为 {{ $values.A.Value }} 秒，目标为 1.5 秒以内。
+        noDataState: OK
         execErrState: Error
         isPaused: false

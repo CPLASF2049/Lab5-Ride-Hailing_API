@@ -1,7 +1,8 @@
 FROM node:24-alpine
 WORKDIR /app
 RUN mkdir -p /data && chown node:node /data /app
-COPY --chown=node:node package.json ./
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 COPY --chown=node:node common ./common
 COPY --chown=node:node services ./services
 COPY --chown=node:node frontend ./frontend

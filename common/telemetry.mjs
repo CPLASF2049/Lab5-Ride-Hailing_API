@@ -1,138 +1,64 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { randomBytes } from 'node:crypto';
+import os from 'node:os';
+import { context, createContextKey, propagation, ROOT_CONTEXT, SpanKind, SpanStatusCode, trace } from '@opentelemetry/api';
+import { NodeTracerProvider, BatchSpanProcessor } from '@opentelemetry/sdk-trace-node';
+import { resourceFromAttributes } from '@opentelemetry/resources';
+import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http';
+import { registerInstrumentations } from '@opentelemetry/instrumentation';
+import { UndiciInstrumentation } from '@opentelemetry/instrumentation-undici';
 
-/**
- * Lightweight OpenTelemetry-compatible tracing for the Node services.
- *
- * The HTTP server and the service-discovery client create spans automatically;
- * business code only adds attributes and result information. Spans are exported
- * as OTLP/HTTP JSON to the OpenTelemetry Collector, which forwards them to Tempo.
- */
-const storage = new AsyncLocalStorage();
-const config = {
-  service: process.env.OTEL_SERVICE_NAME || process.env.SERVICE_NAME || 'unknown-service',
-  instance: process.env.INSTANCE_ID || `${process.env.OTEL_SERVICE_NAME || 'service'}-${process.pid}`,
-  endpoint: (process.env.OTEL_EXPORTER_OTLP_ENDPOINT || '').replace(/\/$/, ''),
-  enabled: Boolean(process.env.OTEL_EXPORTER_OTLP_ENDPOINT) && process.env.OTEL_TRACES_EXPORTER !== 'none',
+const service = process.env.OTEL_SERVICE_NAME || process.env.SERVICE_NAME || 'local';
+export const instanceId = process.env.INSTANCE_ID || [service, os.hostname(), process.env.PORT || process.pid].join('-');
+const enabled = Boolean(process.env.OTEL_EXPORTER_OTLP_ENDPOINT) && process.env.OTEL_TRACES_EXPORTER !== 'none';
+const provider = new NodeTracerProvider({
+  resource: resourceFromAttributes({ 'service.name': service, 'service.instance.id': instanceId }),
+  spanProcessors: enabled ? [new BatchSpanProcessor(new OTLPTraceExporter({ timeoutMillis: 3000 }), {
+    scheduledDelayMillis: 400, maxExportBatchSize: 200,
+  })] : [],
+});
+provider.register();
+const tracer = trace.getTracer('huxing-http');
+const peerKey = createContextKey('huxing.peer');
+
+// Undici owns the CLIENT span and traceparent injection. Only instrument the
+// service clients, keeping probes, registry heartbeats and exporters separate.
+registerInstrumentations({ instrumentations: [new UndiciInstrumentation({
+  ignoreRequestHook: () => !context.active().getValue(peerKey),
+  requestHook(span, request) {
+    const { target, instance, route, signal } = context.active().getValue(peerKey);
+    span.updateName([request.method, target, route].join(' '));
+    span.setAttributes({ 'peer.service': target, 'peer.instance': instance });
+    signal?.addEventListener('abort', () => {
+      if (span.isRecording()) span.setAttribute('error.type', signal.reason?.name || 'AbortError');
+    }, { once: true });
+  },
+})] });
+
+export function serviceFetch(target, instance, route, url, options) {
+  const peer = { target, instance, route, signal: options.signal };
+  return context.with(context.active().setValue(peerKey, peer), () => fetch(url, options));
+}
+
+export const currentSpan = () => trace.getActiveSpan()?.spanContext();
+export const parseTraceparent = value => {
+  const parent = propagation.extract(ROOT_CONTEXT, { traceparent: value });
+  const remote = trace.getSpanContext(parent);
+  return remote ? { traceId: remote.traceId, parentSpanId: remote.spanId, context: parent } : null;
 };
-const pending = [];
-let flushTimer = null;
-let exportFailures = 0;
-let exportedSpans = 0;
-const hex = bytes => randomBytes(bytes).toString('hex');
-const KIND = { INTERNAL: 1, SERVER: 2, CLIENT: 3 };
 
-export const currentSpan = () => storage.getStore() || null;
-export const currentTraceId = () => storage.getStore()?.traceId || null;
-
-export function parseTraceparent(value) {
-  const match = /^([0-9a-f]{2})-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/.exec(String(value || '').trim());
-  if (!match || match[1] === 'ff' || /^0{32}$/.test(match[2]) || /^0{16}$/.test(match[3])) return null;
-  return { traceId: match[2], parentSpanId: match[3], sampled: (parseInt(match[4], 16) & 1) === 1 };
+export function startSpan(name, { kind = 'INTERNAL', attributes = {}, parent } = {}) {
+  // Never inherit an unrelated in-process request at an HTTP server boundary.
+  const ctx = parent?.context ?? (kind === 'SERVER' ? ROOT_CONTEXT : context.active());
+  const sdk = tracer.startSpan(name, { kind: SpanKind[kind], attributes }, ctx);
+  return { sdk, ...sdk.spanContext(), parentSpanId: trace.getSpanContext(ctx)?.spanId ?? null };
 }
 
-export function traceparentHeader() {
-  const span = currentSpan();
-  return span ? `00-${span.traceId}-${span.spanId}-01` : null;
-}
-
-export function startSpan(name, { kind = 'INTERNAL', attributes = {}, parent = null } = {}) {
-  const active = parent || storage.getStore();
-  const span = {
-    traceId: active?.traceId || hex(16),
-    spanId: hex(8),
-    parentSpanId: active?.spanId || active?.parentSpanId || null,
-    name,
-    kind: KIND[kind] || KIND.INTERNAL,
-    start: BigInt(Date.now()) * 1_000_000n,
-    attributes: { ...attributes },
-    status: 'UNSET',
-    service: config.service,
-    instance: config.instance,
-  };
-  return span;
-}
-
-export function withSpan(span, fn) {
-  return storage.run(span, fn);
-}
-
-export function enterSpan(span) {
-  storage.enterWith(span);
-}
-
-export function addAttributes(span, attributes) {
-  if (span) Object.assign(span.attributes, attributes);
-}
-
+export const withSpan = (span, fn) => context.with(trace.setSpan(context.active(), span.sdk), fn);
+export const addAttributes = (span, attributes) => span?.sdk.setAttributes(attributes);
 export function endSpan(span, { status = 'OK', attributes = {}, name } = {}) {
-  if (!span || span.ended) return;
-  span.end = BigInt(Date.now()) * 1_000_000n;
-  span.status = status;
-  if (name) span.name = name;
-  Object.assign(span.attributes, attributes);
-  span.ended = true;
-  if (!config.enabled) return;
-  pending.push(span);
-  if (!flushTimer) flushTimer = setInterval(() => void flush(), 400);
-  if (pending.length >= 200) void flush();
+  if (name) span.sdk.updateName(name);
+  span.sdk.setAttributes(attributes);
+  span.sdk.setStatus({ code: status === 'ERROR' ? SpanStatusCode.ERROR : SpanStatusCode.OK });
+  span.sdk.end();
 }
 
-function attributeValue(value) {
-  if (typeof value === 'number' && Number.isInteger(value)) return { intValue: String(value) };
-  if (typeof value === 'boolean') return { boolValue: value };
-  return { stringValue: String(value) };
-}
-
-function toOtlp(span) {
-  const attributes = Object.entries(span.attributes)
-    .filter(([, value]) => value !== undefined && value !== null)
-    .map(([key, value]) => ({ key, value: attributeValue(value) }));
-  return {
-    traceId: span.traceId,
-    spanId: span.spanId,
-    ...(span.parentSpanId ? { parentSpanId: span.parentSpanId } : {}),
-    name: span.name,
-    kind: span.kind,
-    startTimeUnixNano: String(span.start),
-    endTimeUnixNano: String(span.end),
-    attributes,
-    status: { code: span.status === 'ERROR' ? 2 : 1 },
-  };
-}
-
-export async function flush() {
-  if (!config.enabled || !pending.length) return;
-  const batch = pending.splice(0, pending.length);
-  const payload = {
-    resourceSpans: [{
-      resource: {
-        attributes: [
-          { key: 'service.name', value: { stringValue: config.service } },
-          { key: 'service.instance.id', value: { stringValue: config.instance } },
-          { key: 'telemetry.sdk.name', value: { stringValue: 'huxing-node' } },
-          { key: 'telemetry.sdk.language', value: { stringValue: 'nodejs' } },
-        ],
-      },
-      scopeSpans: [{ scope: { name: 'huxing-http', version: '1.0.0' }, spans: batch.map(toOtlp) }],
-    }],
-  };
-  try {
-    const response = await fetch(`${config.endpoint}/v1/traces`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(3000),
-    });
-    if (!response.ok) throw new Error(`collector HTTP ${response.status}`);
-    exportedSpans += batch.length;
-    exportFailures = 0;
-  } catch (error) {
-    exportFailures++;
-    if (exportFailures === 1) console.error(JSON.stringify({ time: new Date().toISOString(), level: 'error', service: config.service, action: 'trace_export_failed', message: error.message }));
-  }
-}
-
-export function telemetrySnapshot() {
-  return { enabled: config.enabled, service: config.service, instance: config.instance, endpoint: config.endpoint, pending: pending.length, exported_spans: exportedSpans, export_failures: exportFailures };
-}
+if (enabled) process.once('beforeExit', () => provider.shutdown().catch(error => console.error(error.message)));

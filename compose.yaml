@@ -28,6 +28,7 @@ services:
       <<: *env
       PORT: 8500
       DB_PATH: ":memory:"
+      SERVICE_NAME: registry
       OTEL_SERVICE_NAME: registry
     ports: ["127.0.0.1:${REGISTRY_PORT:-8500}:8500"]
 
@@ -56,6 +57,7 @@ services:
       DRIVER_TIMEOUT_MS: ${DRIVER_TIMEOUT_MS:-600}
       DRIVER_ATTEMPTS: ${DRIVER_ATTEMPTS:-2}
       CIRCUIT_FAILURE_THRESHOLD: ${CIRCUIT_FAILURE_THRESHOLD:-5}
+      CIRCUIT_WINDOW_MS: ${CIRCUIT_WINDOW_MS:-10000}
       CIRCUIT_OPEN_MS: ${CIRCUIT_OPEN_MS:-8000}
       QUERY_RATE_CAPACITY: ${QUERY_RATE_CAPACITY:-60}
       QUERY_RATE_REFILL: ${QUERY_RATE_REFILL:-30}
@@ -74,6 +76,7 @@ services:
       SERVICE_NAME: driver
       OTEL_SERVICE_NAME: driver
       DB_PATH: /data/driver.sqlite
+      FAULT_FAIL: ${FAULT_FAIL:-false}
       FAULT_DELAY_MS: ${FAULT_DELAY_MS:-0}
     volumes: ["driver-data:/data"]
     depends_on:
@@ -153,7 +156,10 @@ services:
 
   promtail:
     image: grafana/promtail:3.1.1
-    command: ["-config.file=/etc/promtail/promtail.yaml"]
+    command: ["-config.file=/etc/promtail/promtail.yaml", "-config.expand-env=true"]
+    environment:
+      LAB5_PROJECT: ${COMPOSE_PROJECT_NAME:-lab5-rideshare}
+      DOCKER_API_VERSION: "1.44"
     volumes:
       - ./deploy/observability/promtail.yaml:/etc/promtail/promtail.yaml:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -180,14 +186,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: lab5-grafana:11.2.0
-    build:
-      context: ./deploy/grafana
-    # The upstream image's /run.sh relies on busybox; run the verified amd64
-    # Grafana binary directly so the container is independent of that shell.
-    entrypoint: ["/usr/share/grafana/bin/grafana"]
-    command: ["server", "--homepath=/usr/share/grafana", "--config=/etc/grafana/grafana.ini"]
-    user: "0"
+    image: grafana/grafana:11.2.0
     environment:
       GF_PATHS_PROVISIONING: /etc/grafana/provisioning
       GF_PATHS_DATA: /var/lib/grafana

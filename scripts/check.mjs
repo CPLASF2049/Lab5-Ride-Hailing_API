@@ -1,6 +1,8 @@
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { expressions, validateTrace } from './lab5-evidence.mjs';
 import { spawnSync } from 'node:child_process';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -19,13 +21,29 @@ function walk(dir) {
   }
 }
 walk(root);
-for (const file of ['README.md','report-lab5.md','docs/architecture.png','docs/data-model.png','compose.yaml','deploy/observability/prometheus.yaml','deploy/observability/grafana/dashboards/lab5-observability.json','deploy/observability/grafana/provisioning/alerting/rules.yaml','contracts/driver-profile.pact.json','frontend/vendor/leaflet/LICENSE']) {
+for (const file of ['README.md','report-lab5.md','package-lock.json','scripts/lab5-demo.mjs','scripts/lab5-evidence.mjs','docs/evidence/lab5-fault.json','docs/data-model.png','compose.yaml','deploy/observability/prometheus.yaml','deploy/observability/grafana/dashboards/lab5-observability.json','deploy/observability/grafana/provisioning/alerting/rules.yaml','contracts/driver-profile.pact.json','frontend/vendor/leaflet/LICENSE']) {
   if (!existsSync(path.join(root, file))) throw new Error(`Missing deliverable: ${file}`);
 }
 const dashboard = JSON.parse(readFileSync(path.join(root, 'deploy/observability/grafana/dashboards/lab5-observability.json'), 'utf8'));
 if (!dashboard.uid || !Array.isArray(dashboard.panels) || dashboard.panels.length < 6) throw new Error('Grafana dashboard is incomplete');
 const alertRules = readFileSync(path.join(root, 'deploy/observability/grafana/provisioning/alerting/rules.yaml'), 'utf8');
 if (!alertRules.includes('order_query_slo_total') || !alertRules.includes('for: 30s')) throw new Error('SLO alert rule is missing');
+if (!alertRules.includes(expressions.slo_full_ratio_1m) || !dashboard.panels.some(p => p.targets.some(t => t.expr === expressions.slo_full_ratio_1m))) {
+  throw new Error('The experiment, dashboard and Grafana rule must use the same SLI');
+}
+// Check the archived run without requiring a live stack or retained Tempo data.
+const run = JSON.parse(readFileSync(path.join(root, 'docs/evidence/lab5-fault.json'), 'utf8'));
+assert.equal(run.expressions.slo_full_ratio_1m, expressions.slo_full_ratio_1m);
+for (const stage of ['baseline', 'fault', 'recovery']) {
+  const { trace, logs, sample, snapshot, load } = run.phases[stage];
+  const fault = stage === 'fault';
+  assert.equal(trace.trace_id, sample.trace_id);
+  validateTrace(trace.trace_id, trace.spans, logs, fault, run.order_id);
+  assert.equal(snapshot.alerts.find(a => a.name === 'OrderQuerySLOBreach')?.state, fault ? 'firing' : 'inactive');
+  assert.ok(snapshot.slo_full_ratio_1m !== null && (fault ? snapshot.slo_full_ratio_1m < 0.99 : snapshot.slo_full_ratio_1m >= 0.99));
+  assert.ok(load.requests > 0 && load.short_circuits <= load.partial && load.partial <= load.requests);
+}
+assert.deepEqual(run.restored, { delay_ms: 0, fail: false });
 const contract = JSON.parse(readFileSync(path.join(root, 'contracts', 'driver-profile.pact.json'), 'utf8'));
 if (!Array.isArray(contract.interactions) || contract.interactions.length < 2) throw new Error('Pact contract needs at least two interactions');
 for (const interaction of contract.interactions) {

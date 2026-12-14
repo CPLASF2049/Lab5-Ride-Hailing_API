@@ -12,7 +12,7 @@
 
 **观测范围**　乘客调用 `GET /api/orders/{id}`，网关转给 `order-query` 的 `GET /orders/:id`。查询服务读取订单投影，已接单时经 `GET /internal/drivers/:id` 获取司机资料。选择这一接口是因为用户可能拿到可用的订单状态，却无法查看接单司机的信息。
 
-本次从 [Lab 5 仓库基线 11d7e03](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/11d7e03a8ecf34630a5c99df2ec429f0fa0dadbb) 出发，合入本地 Lab 4 `e1c6bd7` 的相关修复。部署、分工和版本说明见 [README](README.md)。以 [Compose 配置](compose.yaml)启动单实例查询服务，使用 [13 个容器](docs/evidence/compose-ps.txt)。下文时间为北京时间，原始 JSON 使用 UTC，时间戳以 `Z` 结尾。[实验数据](docs/evidence/lab5-fault.json)按 `baseline`、`fault`、`recovery` 保存同一订单的三组证据。
+本次从 [Lab 5 仓库基线 11d7e03](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/11d7e03a8ecf34630a5c99df2ec429f0fa0dadbb) 出发，合入本地 Lab 4 `e1c6bd7` 的相关修复。本报告对应的代码与实验记录见提交 [5017b1e](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/5017b1e9c5ed191824072de1764e4359df3746af)。部署、分工和版本说明见 [README](README.md)。以 [Compose 配置](compose.yaml)启动单实例查询服务，使用 [13 个容器](docs/evidence/compose-ps.txt)。下文时间为北京时间，原始 JSON 使用 UTC，时间戳以 `Z` 结尾。[实验数据](docs/evidence/lab5-fault.json)按 `baseline`、`fault`、`recovery` 保存同一订单的三组证据。
 
 ## 一、日志采集与检索
 

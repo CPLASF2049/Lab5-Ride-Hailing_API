@@ -12,7 +12,7 @@
 | 李思源 | 26213050248 | 业务指标、日志规范、测试与报告、部署复核 |
 | 陈星岩 | 26113050014 | Lab 4 回归、跨服务追踪与 SLI 核对、容器验收、报告数据核对 |
 
-分工沿用 Lab 4 与 Lab 5 骨架中的小组安排，提交前由小组核对。仓库为 [CPLASF2049/Lab5-Ride-Hailing_API](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API)。骨架初始提交为 [54c2c8d](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/54c2c8d)，本次基于 [11d7e03](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/11d7e03a8ecf34630a5c99df2ec429f0fa0dadbb) 完善，并合入本地 Lab 4 `e1c6bd7` 的相关修复。以上提交号仅标识基线。课程 CodeArts 地址和本次最终提交号待提交后补录。
+分工沿用 Lab 4 与 Lab 5 骨架中的小组安排，提交前由小组核对。仓库为 [CPLASF2049/Lab5-Ride-Hailing_API](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API)。骨架初始提交为 [54c2c8d](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/54c2c8d)，本次基于 [11d7e03](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/11d7e03a8ecf34630a5c99df2ec429f0fa0dadbb) 完善，并合入本地 Lab 4 `e1c6bd7` 的相关修复。本次实现、测试和故障实验记录见提交 [5017b1e](https://github.com/CPLASF2049/Lab5-Ride-Hailing_API/commit/5017b1e9c5ed191824072de1764e4359df3746af)。
 
 ## 启动与访问
 
